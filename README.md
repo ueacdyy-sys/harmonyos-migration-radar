@@ -1,12 +1,12 @@
 # 鸿蒙迁移雷达 CLI
 
-本项目是一个本地 CLI 扫描器，不是网页表单。它扫描真实项目目录，读取真实文件，自动识别 Android / HarmonyOS / Flutter / React Native / uni-app / WebView 混合项目的迁移、上架、商业化和真机测试风险。
+面向 Android / HarmonyOS / Flutter / React Native / uni-app / WebView 混合项目的迁移和上架前检查。命令直接扫描真实项目目录，读取源码、配置、依赖、权限、隐私材料和构建证据，输出风险、证据、优先级和行动清单。
 
-第一性原理判断：鸿蒙生态扩张的瓶颈不是“缺一个展示页”，而是开发者迁移时面对的不可控成本。工具要做的是把不可控成本变成证据、规则、优先级和行动清单。
+核心判断：鸿蒙生态扩张的瓶颈不是“缺一个展示页”，而是开发者迁移时面对的不可控成本。迁移门禁应把不可控成本转成可复核证据、稳定规则、优先级和下一步动作。
 
 ## 公开阻塞说明
 
-当前版本已经加入真实本地工具链门禁，但不会把构建成功、HDB/ADB 连接、USB 序列号或静态扫描结果冒充为 HarmonyOS 真机上线验收。签名、Profile、`hdc` 真机、安装启动、权限弹窗和隐私材料的硬阻塞见 [BLOCKERS.zh-CN.md](BLOCKERS.zh-CN.md)。
+HarmonyOS / HarmonyOS NEXT 上线前必须分别验证签名、Profile、`hdc` 真机、安装启动、权限弹窗和隐私材料。构建成功、HDB/ADB 连接、USB 序列号或静态扫描结果不能替代真机上线验收。详细证据口径见 [BLOCKERS.zh-CN.md](BLOCKERS.zh-CN.md)。
 
 ## 快速使用
 
