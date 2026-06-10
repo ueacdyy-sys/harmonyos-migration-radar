@@ -114,6 +114,47 @@ function copyDirSync(source, target) {
   }
 }
 
+function writeJson5Project(projectPath, options = {}) {
+  fs.mkdirSync(path.join(projectPath, "AppScope", "resources", "base", "profile"), { recursive: true });
+  const signingConfigs = options.signing
+    ? `[{ name: "default", material: { certpath: "debug.cer", storeFile: "debug.p12", profile: "debug.p7b", keyAlias: "debugKey" } }]`
+    : "[]";
+  fs.writeFileSync(path.join(projectPath, "build-profile.json5"), `{
+    app: {
+      signingConfigs: ${signingConfigs},
+      products: [{ name: "default", signingConfig: "default", compatibleSdkVersion: "5.0.0(12)", runtimeOS: "HarmonyOS" }]
+    },
+    modules: [{ name: "entry", srcPath: "./entry" }]
+  }`, "utf-8");
+  if (options.signing) {
+    fs.writeFileSync(path.join(projectPath, "debug.cer"), "mock cert\n", "utf-8");
+    fs.writeFileSync(path.join(projectPath, "debug.p12"), "mock store\n", "utf-8");
+    fs.writeFileSync(path.join(projectPath, "debug.p7b"), "mock profile\n", "utf-8");
+  }
+  if (options.privacyProfile) {
+    fs.writeFileSync(path.join(projectPath, "AppScope", "resources", "base", "profile", "pac.json5"), "{ privacy: true }\n", "utf-8");
+  }
+}
+
+function writeFakeSdkHome(root) {
+  const defaultRoot = path.join(root, "default");
+  for (const component of ["toolchains", "ets", "js", "native", "previewer"]) {
+    const dir = path.join(defaultRoot, "openharmony", component);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "oh-uni-package.json"), `{"apiVersion":"24","path":"${component}"}`, "utf-8");
+  }
+  for (const component of ["toolchains", "ets", "native"]) {
+    const dir = path.join(defaultRoot, "hms", component);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "uni-package.json"), `{"apiVersion":"24","path":"${component}"}`, "utf-8");
+  }
+  fs.writeFileSync(path.join(defaultRoot, "sdk-pkg.json"), '{"data":{"apiVersion":"24"}}', "utf-8");
+}
+
+function writeCmd(file, content) {
+  fs.writeFileSync(file, `@echo off\r\n${content}\r\n`, "utf-8");
+}
+
 function expectedSourceSummary(sources) {
   const types = {};
   const strengths = new Set();
@@ -172,6 +213,178 @@ test("doctor returns stable JSON", () => {
   assert.deepEqual(checks.get("sources.coverage_gate").details.failedChecks, []);
 });
 
+test("toolchain diagnoses project gates without requiring external tools", () => {
+  const tempDir = makeTempDir();
+  try {
+    writeJson5Project(tempDir);
+    const result = run(["toolchain", tempDir, "--json"], {
+      env: { ...process.env, PATH: "", DEVECO_SDK_HOME: "" }
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const payload = JSON.parse(result.stdout);
+    assert.equal(payload.ok, true);
+    assert.equal(payload.schemaVersion, "toolchain-validation.v1");
+    assert.equal(payload.offline, true);
+    assert.equal(payload.authRequired, false);
+    const checks = new Map(payload.checks.map((check) => [check.id, check]));
+    assert.equal(checks.get("project.path").status, "pass");
+    assert.equal(checks.get("project.build_profile").status, "pass");
+    assert.equal(checks.get("sdk.deveco_sdk_home").status, "warn");
+    assert.equal(checks.get("hvigor.available").status, "warn");
+    assert.equal(checks.get("hdc.available").status, "warn");
+    assert.equal(checks.get("signing.configured").status, "warn");
+    assert.equal(checks.get("privacy.profile_source").status, "warn");
+    assert.equal(payload.summary.failed, 0);
+    assert.ok(payload.limits.some((item) => item.includes("permission prompt")));
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+});
+
+test("toolchain hard gates signing and privacy requirements", () => {
+  const tempDir = makeTempDir();
+  try {
+    writeJson5Project(tempDir);
+    const result = run(["toolchain", tempDir, "--json", "--require-signing", "--require-privacy-profile"], {
+      env: { ...process.env, PATH: "", DEVECO_SDK_HOME: "" }
+    });
+    assert.equal(result.status, 2, result.stderr);
+    const payload = JSON.parse(result.stdout);
+    assert.equal(payload.ok, false);
+    const checks = new Map(payload.checks.map((check) => [check.id, check]));
+    assert.equal(checks.get("signing.configured").status, "fail");
+    assert.equal(checks.get("privacy.profile_source").status, "fail");
+    assert.ok(checks.get("signing.configured").details.unresolvedProductRefs.includes("default"));
+    assert.ok(payload.recommendations.some((item) => item.includes("signingConfigs")));
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+});
+
+test("toolchain runs mocked Hvigor and hdc gates", () => {
+  const tempDir = makeTempDir();
+  try {
+    const project = path.join(tempDir, "project");
+    const tools = path.join(tempDir, "tools");
+    const sdkHome = path.join(tempDir, "sdk");
+    fs.mkdirSync(project, { recursive: true });
+    fs.mkdirSync(tools, { recursive: true });
+    writeJson5Project(project, { signing: true, privacyProfile: true });
+    writeFakeSdkHome(sdkHome);
+
+    const hvigor = path.join(tools, "hvigorw.cmd");
+    const hdc = path.join(tools, "hdc.cmd");
+    writeCmd(hvigor, "echo mock hvigor %*\r\nexit /b 0");
+    writeCmd(hdc, "if \"%1\"==\"list\" echo SERIAL1 USB Ready device\r\nif \"%1\"==\"shell\" echo harmonyos-radar-device-probe\r\nexit /b 0");
+
+    const result = run([
+      "toolchain",
+      project,
+      "--json",
+      "--hvigor",
+      hvigor,
+      "--hdc",
+      hdc,
+      "--deveco-sdk-home",
+      sdkHome,
+      "--node-home",
+      tools,
+      "--task",
+      "assembleApp",
+      "--require-build",
+      "--require-device",
+      "--require-signing",
+      "--require-privacy-profile"
+    ], {
+      env: { ...process.env, PATH: tools, DEVECO_SDK_HOME: sdkHome }
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const payload = JSON.parse(result.stdout);
+    assert.equal(payload.ok, true);
+    const checks = new Map(payload.checks.map((check) => [check.id, check]));
+    for (const checkId of ["sdk.deveco_sdk_home", "hvigor.available", "hvigor.task", "hdc.available", "hdc.targets", "device.shell_probe", "signing.configured", "privacy.profile_source"]) {
+      assert.equal(checks.get(checkId).status, "pass", `toolchain check should pass: ${checkId}`);
+    }
+    assert.equal(payload.commands.length, 3);
+    assert.ok(payload.commands.some((command) => command.id === "hvigor.task" && command.stdoutTail.includes("mock hvigor")));
+    assert.equal(payload.toolchain.sdk.compatibleLayout, true);
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+});
+
+test("toolchain fails install gate when required artifact is not provided", () => {
+  const tempDir = makeTempDir();
+  try {
+    writeJson5Project(tempDir);
+    const result = run(["toolchain", tempDir, "--json", "--require-install"], {
+      env: { ...process.env, PATH: "", DEVECO_SDK_HOME: "" }
+    });
+    assert.equal(result.status, 2, result.stderr);
+    const payload = JSON.parse(result.stdout);
+    assert.equal(payload.ok, false);
+    assert.equal(payload.requested.requireInstall, true);
+    const checks = new Map(payload.checks.map((check) => [check.id, check]));
+    assert.equal(checks.get("device.install").status, "fail");
+    assert.equal(checks.get("hdc.available").status, "fail");
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+});
+
+test("toolchain runs mocked install launch and permission evidence gates", () => {
+  const tempDir = makeTempDir();
+  try {
+    const project = path.join(tempDir, "project");
+    const tools = path.join(tempDir, "tools");
+    const artifact = path.join(project, "build", "outputs", "default", "mock-signed.app");
+    const evidence = path.join(project, "evidence", "permission-prompt.txt");
+    fs.mkdirSync(path.dirname(artifact), { recursive: true });
+    fs.mkdirSync(path.dirname(evidence), { recursive: true });
+    fs.mkdirSync(tools, { recursive: true });
+    writeJson5Project(project, { signing: true, privacyProfile: true });
+    fs.writeFileSync(artifact, "signed app placeholder\n", "utf-8");
+    fs.writeFileSync(evidence, "permission prompt evidence placeholder\n", "utf-8");
+
+    const hdc = path.join(tools, "hdc.cmd");
+    writeCmd(hdc, "if \"%1\"==\"list\" echo SERIAL1 USB Ready device\r\nif \"%1\"==\"shell\" echo harmonyos-radar-device-probe\r\nif \"%1\"==\"install\" echo install success\r\nexit /b 0");
+
+    const result = run([
+      "toolchain",
+      project,
+      "--json",
+      "--hdc",
+      hdc,
+      "--install",
+      artifact,
+      "--launch-bundle",
+      "com.example.app",
+      "--launch-ability",
+      "EntryAbility",
+      "--permission-evidence",
+      evidence,
+      "--require-device",
+      "--require-install",
+      "--require-launch",
+      "--require-permission-evidence"
+    ], {
+      env: { ...process.env, PATH: tools, DEVECO_SDK_HOME: "" }
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const payload = JSON.parse(result.stdout);
+    assert.equal(payload.ok, true);
+    const checks = new Map(payload.checks.map((check) => [check.id, check]));
+    for (const checkId of ["hdc.available", "hdc.targets", "device.shell_probe", "device.install_artifact", "device.install", "device.launch", "device.permission_evidence"]) {
+      assert.equal(checks.get(checkId).status, "pass", `toolchain check should pass: ${checkId}`);
+    }
+    assert.equal(payload.commands.length, 4);
+    assert.ok(payload.commands.some((command) => command.id === "hdc.install"));
+    assert.ok(payload.commands.some((command) => command.id === "hdc.launch"));
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+});
+
 test("manifest returns package boundary, command surface and evidence gate", () => {
   const result = run(["manifest", "--json"]);
   assert.equal(result.status, 0, result.stderr);
@@ -184,7 +397,7 @@ test("manifest returns package boundary, command surface and evidence gate", () 
   assert.equal(payload.license, PACKAGE.license);
   assert.equal(payload.engines.node, PACKAGE.engines.node);
   const commandNames = payload.commands.map((command) => command.name);
-  for (const command of ["doctor", "manifest", "roadmap", "profile", "compare", "history", "portfolio", "init", "verify", "scan", "materials", "rules", "sources", "sources verify", "sources coverage", "explain"]) {
+  for (const command of ["doctor", "manifest", "roadmap", "profile", "compare", "history", "portfolio", "init", "verify", "toolchain", "scan", "materials", "rules", "sources", "sources verify", "sources coverage", "explain"]) {
     assert.ok(commandNames.includes(command), `manifest missing command: ${command}`);
   }
   assert.ok(payload.commands.every((command) => command.usage.startsWith("harmonyos-radar ")));
@@ -481,6 +694,9 @@ test("top-level help and version commands are stable", () => {
   assert.match(help.stdout, /\[--fail-on-owner-gaps\]/);
   assert.match(help.stdout, /\[--owners <owners\.json>\]/);
   assert.match(help.stdout, /\[--owners-template\]/);
+  assert.match(help.stdout, /harmonyos-radar toolchain <projectPath>/);
+  assert.match(help.stdout, /\[--install <artifact>\] \[--launch-bundle <bundleName>\] \[--launch-ability <abilityName>\] \[--permission-evidence <file>\]/);
+  assert.match(help.stdout, /\[--require-build\] \[--require-hvigor\] \[--require-device\] \[--require-signing\] \[--require-privacy-profile\] \[--require-install\] \[--require-launch\] \[--require-permission-evidence\] \[--probe-device-shell\]/);
   assert.match(help.stdout, /harmonyos-radar scan <projectPath>/);
   assert.match(help.stdout, /harmonyos-radar manifest \[--json\]/);
   assert.match(help.stdout, /harmonyos-radar roadmap \[--json\] \[--format json\|markdown\] \[--out <file>\]/);

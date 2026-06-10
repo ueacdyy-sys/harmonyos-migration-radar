@@ -4,6 +4,10 @@
 
 第一性原理判断：鸿蒙生态扩张的瓶颈不是“缺一个展示页”，而是开发者迁移时面对的不可控成本。工具要做的是把不可控成本变成证据、规则、优先级和行动清单。
 
+## 公开阻塞说明
+
+当前版本已经加入真实本地工具链门禁，但不会把构建成功、HDB/ADB 连接、USB 序列号或静态扫描结果冒充为 HarmonyOS 真机上线验收。签名、Profile、`hdc` 真机、安装启动、权限弹窗和隐私材料的硬阻塞见 [BLOCKERS.zh-CN.md](BLOCKERS.zh-CN.md)。
+
 ## 快速使用
 
 ```powershell
@@ -18,6 +22,8 @@ node bin/harmonyos-radar.js version --json
 node bin/harmonyos-radar.js manifest --json
 node bin/harmonyos-radar.js roadmap --json
 node bin/harmonyos-radar.js profile examples/harmonyos-entry --json
+node bin/harmonyos-radar.js toolchain examples/harmonyos-entry --json
+node bin/harmonyos-radar.js toolchain C:\path\to\harmonyos-project --json --task assembleApp --require-build --require-device --require-signing --require-privacy-profile
 $radarTmp = Join-Path $env:TEMP "harmonyos-radar-smoke"
 New-Item -ItemType Directory -Force $radarTmp | Out-Null
 $radarProject = Join-Path $radarTmp "project"

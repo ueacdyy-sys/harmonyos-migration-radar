@@ -7,6 +7,7 @@
     "manifest_handoff",
     "project_profile",
     "real_project_scan",
+    "toolchain_validation",
     "report_compare",
     "local_history_index",
     "cross_project_history_aggregation",
@@ -156,6 +157,28 @@
       ],
       "nextActions": [
         "Broaden Android, ArkTS, dependency, and cross-platform rules with source-backed tests"
+      ]
+    },
+    {
+      "id": "toolchain_validation",
+      "title": "Local DevEco/Hvigor, hdc, signing and privacy gate",
+      "status": "shipped",
+      "requires": {
+        "commands": [
+          "toolchain"
+        ]
+      },
+      "evidence": [
+        "toolchain outputs schemaVersion toolchain-validation.v1 with project path, SDK layout, Hvigor availability, optional Hvigor task execution, hdc target listing, optional hdc shell probe, signingConfigs readiness and privacy/PAC source profile readiness",
+        "toolchain supports --task, --require-build, --require-hvigor, --require-device, --require-signing, --require-privacy-profile, --probe-device-shell, --hvigor, --hdc, --node-home and --deveco-sdk-home",
+        "toolchain hard gates return exit code 2 when required build, device, signing or privacy evidence is missing"
+      ],
+      "limits": [
+        "toolchain runs only requested local probes and never submits an app",
+        "a successful Hvigor build does not prove release signing, privacy compliance, store approval or runtime permission prompt behavior"
+      ],
+      "nextActions": [
+        "Use toolchain JSON as the local SDD gate before adding DevEco plugin or CI integrations, and keep missing device/signing/privacy proof explicit"
       ]
     },
     {
@@ -475,6 +498,7 @@
   "knownLimits": [
     "roadmap does not run npm test, npm pack, release smoke, release:check, DevEco Studio, Gradle, npm install, Flutter builds, or device tests",
     "scanner reads local files only and does not compile ArkTS or execute app runtime flows",
+    "toolchain can run requested local Hvigor and hdc probes, but it does not turn unsigned packages, unavailable devices or missing privacy source material into launch approval",
     "materials output prepares migration/submission checklists and static SDK source signals but does not execute SDKs, submit apps, prove compliance or bypass review",
     "hosted team dashboards, users, roles, shared workspaces, DevEco plugin, and Web/API/SaaS are not shipped in this CLI package",
     "source coverage proves current rule evidence coverage, not future ecosystem completeness or latest marketplace policy"

@@ -12,6 +12,8 @@ harmonyos-radar scan C:\path\to\project
 
 工具读取真实文件，自动推断技术栈、依赖、权限、配置、构建文件和上架风险。
 
+本轮新增真实工具链验收入口：`toolchain <projectPath>` 不再只读取静态文件，而是在用户显式要求时运行本地 Hvigor 任务、探测 hdc 目标、检查签名配置和隐私/PAC 源材料。它输出稳定 `toolchain-validation.v1` JSON，可作为 SDD 本地门禁。边界必须写清：构建成功不等于已签名、不等于隐私合规通过、不等于商店审核通过，也不等于真机权限弹窗已验收。
+
 本轮新增的产品判断：上架预检不只识别“存在什么”，也要识别“缺什么”。鸿蒙工程一旦出现 `oh-package.json5`、`module.json5`、`AppScope/app.json5` 等任一关键文件，就应进入鸿蒙配置完整性检查。
 
 下一层产品判断：只检查文件存在仍然不够。`AppScope/app.json5`、`build-profile.json5` 和隐私材料是上架前最容易造成返工的硬证据，工具必须做字段级与一致性检查。

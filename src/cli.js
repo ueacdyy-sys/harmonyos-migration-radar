@@ -35,6 +35,7 @@ const { buildProductRoadmap, renderRoadmap } = require("./roadmap");
 const { buildReportComparison, loadScanReport, renderCompare } = require("./compare");
 const { buildHistoryReport, renderHistory } = require("./history");
 const { buildPortfolioOwnersTemplate, buildPortfolioReport, renderPortfolio, writePortfolioBundle } = require("./portfolio");
+const { buildToolchainReport } = require("./toolchain");
 const { parseJsonLike } = require("./jsonLike");
 const packageManifest = require("../package.json");
 const productRoadmap = require("../data/product-roadmap.json");
@@ -278,6 +279,9 @@ async function runCli(argv) {
   if (parsed.command === "verify") {
     return runVerify(parsed);
   }
+  if (parsed.command === "toolchain") {
+    return runToolchain(parsed);
+  }
   if (parsed.command === "rules") {
     return runRules(parsed);
   }
@@ -424,6 +428,7 @@ function commandSurface() {
     { name: "portfolio", usage: "harmonyos-radar portfolio <historiesDir> [--json] [--format json|markdown|jsonl|csv|owner-workload-jsonl|owner-workload-csv|owner-readiness-jsonl|owner-readiness-csv] [--out <file>] [--bundle-out <dir>] [--force] [--fail-on high|critical] [--fail-on-owner-gaps] [--owners <owners.json>] [--owners-template]", kind: "portfolio_history", readsProject: false, writesFiles: "optional" },
     { name: "init", usage: "harmonyos-radar init [projectPath] [--json] [--config-out <file>] [--baseline-out <file>] [--ci github|gitee|all] [--force]", kind: "setup", readsProject: true, writesFiles: true },
     { name: "verify", usage: "harmonyos-radar verify <projectPath> [--json] [--config <config.json>] [--baseline <report.json>] [--max-files <n>]", kind: "adoption_check", readsProject: true, writesFiles: false },
+    { name: "toolchain", usage: "harmonyos-radar toolchain <projectPath> [--json] [--hvigor <path>] [--hdc <path>] [--node-home <dir>] [--deveco-sdk-home <dir>] [--task <hvigorTask>] [--install <artifact>] [--launch-bundle <bundleName>] [--launch-ability <abilityName>] [--permission-evidence <file>] [--require-build] [--require-hvigor] [--require-device] [--require-signing] [--require-privacy-profile] [--require-install] [--require-launch] [--require-permission-evidence] [--probe-device-shell]", kind: "toolchain_validation", readsProject: true, writesFiles: false },
     { name: "scan", usage: "harmonyos-radar scan <projectPath> [--json] [--format json|markdown|sarif|action-plan] [--out <file>] [--config <config.json>] [--baseline <report.json>] [--fail-on high|critical] [--max-files <n>]", kind: "read", readsProject: true, writesFiles: "optional" },
     { name: "materials", usage: MATERIALS_USAGE, kind: "read", readsProject: true, writesFiles: "optional" },
     { name: "rules", usage: "harmonyos-radar rules [--json]", kind: "metadata", readsProject: false, writesFiles: false },
@@ -978,6 +983,36 @@ async function runVerify(options) {
   };
   output(payload, options);
   if (!payload.ok) process.exitCode = 2;
+}
+
+async function runToolchain(options) {
+  const target = options.positionals[0];
+  if (!target) throw new Error("toolchain requires <projectPath>");
+
+  const projectPath = path.resolve(process.cwd(), target);
+  const report = await buildToolchainReport(projectPath, {
+    hvigor: options.flags.hvigor || null,
+    hdc: options.flags.hdc || null,
+    nodeHome: options.flags.nodeHome || null,
+    devecoSdkHome: options.flags.devecoSdkHome || null,
+    task: options.flags.task || null,
+    install: options.flags.install || null,
+    launchBundle: options.flags.launchBundle || null,
+    launchAbility: options.flags.launchAbility || null,
+    permissionEvidence: options.flags.permissionEvidence || null,
+    requireBuild: Boolean(options.flags.requireBuild),
+    requireHvigor: Boolean(options.flags.requireHvigor),
+    requireDevice: Boolean(options.flags.requireDevice),
+    requireSigning: Boolean(options.flags.requireSigning),
+    requirePrivacyProfile: Boolean(options.flags.requirePrivacyProfile),
+    requireInstall: Boolean(options.flags.requireInstall),
+    requireLaunch: Boolean(options.flags.requireLaunch),
+    requirePermissionEvidence: Boolean(options.flags.requirePermissionEvidence),
+    probeDeviceShell: Boolean(options.flags.probeDeviceShell),
+    timeoutMs: options.flags.timeoutMs || null
+  });
+  output(report, options);
+  if (!report.ok) process.exitCode = 2;
 }
 
 async function ensureWritable(file, force) {
@@ -2339,6 +2374,82 @@ function parseArgs(argv) {
       result.flags.force = true;
       continue;
     }
+    if (arg === "--hvigor") {
+      result.flags.hvigor = requireValue(args, "--hvigor");
+      continue;
+    }
+    if (arg === "--hdc") {
+      result.flags.hdc = requireValue(args, "--hdc");
+      continue;
+    }
+    if (arg === "--node-home") {
+      result.flags.nodeHome = requireValue(args, "--node-home");
+      continue;
+    }
+    if (arg === "--deveco-sdk-home") {
+      result.flags.devecoSdkHome = requireValue(args, "--deveco-sdk-home");
+      continue;
+    }
+    if (arg === "--task") {
+      result.flags.task = requireValue(args, "--task");
+      continue;
+    }
+    if (arg === "--install") {
+      result.flags.install = requireValue(args, "--install");
+      continue;
+    }
+    if (arg === "--launch-bundle") {
+      result.flags.launchBundle = requireValue(args, "--launch-bundle");
+      continue;
+    }
+    if (arg === "--launch-ability") {
+      result.flags.launchAbility = requireValue(args, "--launch-ability");
+      continue;
+    }
+    if (arg === "--permission-evidence") {
+      result.flags.permissionEvidence = requireValue(args, "--permission-evidence");
+      continue;
+    }
+    if (arg === "--timeout-ms") {
+      result.flags.timeoutMs = requireValue(args, "--timeout-ms");
+      continue;
+    }
+    if (arg === "--require-build") {
+      result.flags.requireBuild = true;
+      continue;
+    }
+    if (arg === "--require-hvigor") {
+      result.flags.requireHvigor = true;
+      continue;
+    }
+    if (arg === "--require-device") {
+      result.flags.requireDevice = true;
+      continue;
+    }
+    if (arg === "--require-signing") {
+      result.flags.requireSigning = true;
+      continue;
+    }
+    if (arg === "--require-privacy-profile") {
+      result.flags.requirePrivacyProfile = true;
+      continue;
+    }
+    if (arg === "--require-install") {
+      result.flags.requireInstall = true;
+      continue;
+    }
+    if (arg === "--require-launch") {
+      result.flags.requireLaunch = true;
+      continue;
+    }
+    if (arg === "--require-permission-evidence") {
+      result.flags.requirePermissionEvidence = true;
+      continue;
+    }
+    if (arg === "--probe-device-shell") {
+      result.flags.probeDeviceShell = true;
+      continue;
+    }
     if (arg === "--max-files") {
       result.flags.maxFiles = requireValue(args, "--max-files");
       continue;
@@ -2375,6 +2486,7 @@ Usage:
   harmonyos-radar portfolio <historiesDir> [--json] [--format json|markdown|jsonl|csv|owner-workload-jsonl|owner-workload-csv|owner-readiness-jsonl|owner-readiness-csv] [--out <file>] [--bundle-out <dir>] [--force] [--fail-on high|critical] [--fail-on-owner-gaps] [--owners <owners.json>] [--owners-template]
   harmonyos-radar init [projectPath] [--json] [--config-out <file>] [--baseline-out <file>] [--ci github|gitee|all] [--force]
   harmonyos-radar verify <projectPath> [--json] [--config <config.json>] [--baseline <report.json>] [--max-files <n>]
+  harmonyos-radar toolchain <projectPath> [--json] [--hvigor <path>] [--hdc <path>] [--node-home <dir>] [--deveco-sdk-home <dir>] [--task <hvigorTask>] [--install <artifact>] [--launch-bundle <bundleName>] [--launch-ability <abilityName>] [--permission-evidence <file>] [--require-build] [--require-hvigor] [--require-device] [--require-signing] [--require-privacy-profile] [--require-install] [--require-launch] [--require-permission-evidence] [--probe-device-shell]
   harmonyos-radar rules [--json]
   harmonyos-radar sources [--json]
   harmonyos-radar sources verify [--json]
@@ -2401,6 +2513,9 @@ Examples:
   harmonyos-radar scan .
   harmonyos-radar init . --ci github --json
   harmonyos-radar verify . --json
+  harmonyos-radar toolchain . --json
+  harmonyos-radar toolchain . --json --task assembleApp --require-build --require-device --require-signing --require-privacy-profile
+  harmonyos-radar toolchain . --json --install build/outputs/default/app-default-signed.app --launch-bundle com.example.app --launch-ability EntryAbility --permission-evidence evidence/permission-prompt.png --require-install --require-launch --require-permission-evidence
   harmonyos-radar sources verify --json
   harmonyos-radar sources coverage --json --fail-on-gaps
   harmonyos-radar sources coverage --json --fail-on-gaps --out harmonyos-source-coverage.json

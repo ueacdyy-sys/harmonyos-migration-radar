@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.130.0 - 2026-06-10
+
+Release focus: add a real local toolchain gate instead of relying on static scan claims.
+
+- Added `harmonyos-radar toolchain <projectPath> --json` with stable `toolchain-validation.v1` output.
+- Added optional Hvigor execution via `--task <hvigorTask>` plus hard gates `--require-build`, `--require-hvigor`, `--require-device`, `--require-signing` and `--require-privacy-profile`.
+- Added explicit `--hvigor`, `--hdc`, `--node-home` and `--deveco-sdk-home` inputs so real DevEco/Hvigor command-line installations can be validated without guessing.
+- Added hdc target listing and optional shell probing via `--probe-device-shell`; unavailable shell access is treated as a real device-validation blocker.
+- Added signingConfigs and privacy/PAC source profile checks while preserving the boundary that a successful local build does not prove release signing, privacy compliance, store approval or runtime permission prompts.
+- Added `BLOCKERS.zh-CN.md` to publicly document the current signing/Profile/HDC/device-validation blockers in Chinese, including the boundary that HDB/ADB or USB serial evidence must not be treated as a HarmonyOS 5/NEXT HDC true-device pass.
+
 ## 0.129.0 - 2026-06-10
 
 Release focus: close ArkTS permission mapping gaps with local evidence metadata and a scriptable release gate.
