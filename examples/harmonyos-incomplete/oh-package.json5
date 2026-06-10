@@ -1,0 +1,8 @@
+{
+  // Deliberately incomplete HarmonyOS project: used to prove missing config checks.
+  "name": "harmonyos-incomplete-sample",
+  "version": "0.1.0",
+  "dependencies": {
+    "@ohos/axios": "2.2.0",
+  },
+}

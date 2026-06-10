@@ -1,0 +1,8 @@
+[2026-05-31 10:12:00] Hvigor ERROR: BUILD FAILED in 4s
+[2026-05-31 10:12:01] ERROR: Cannot find module.json5 under feature/src/main/module.json5
+[2026-05-31 10:12:02] ERROR: Cannot resolve resource $media:missing_icon in AppScope/app.json5
+[2026-05-31 10:12:03] ERROR: signingConfig release missing certificate file release.p12
+[2026-05-31 10:12:04] ERROR: ohpm dependency resolve failed for @ohos/image_picker
+[2026-05-31 10:12:05] ERROR: HarmonyOS SDK version 5.0.0 not found in DevEco toolchain
+[2026-05-31 10:12:06] ERROR: ArkTS compile failed: entry/src/main/ets/pages/Index.ets:12:5 TypeScript syntax error TS1005 ';' expected
+[2026-05-31 10:12:07] ERROR: HAP packaging failed: failed to generate entry-default-signed.hap in build output directory

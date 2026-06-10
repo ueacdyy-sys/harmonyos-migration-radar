@@ -1,0 +1,16 @@
+{
+  "app": {
+    "signingConfigs": [],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry"
+    }
+  ]
+}

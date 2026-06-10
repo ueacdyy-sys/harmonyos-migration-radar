@@ -1,0 +1,1280 @@
+[
+  {
+    "id": "official.harmonyos_sdk",
+    "type": "official",
+    "title": "HarmonyOS SDK",
+    "url": "https://developer.huawei.com/consumer/cn/sdk/",
+    "use": "确认 HarmonyOS SDK、工程能力和平台侧开发入口。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration"
+    ]
+  },
+  {
+    "id": "official.submit_app",
+    "type": "official",
+    "title": "提交 HarmonyOS 应用",
+    "url": "https://developer.huawei.com/consumer/cn/app/submit/",
+    "use": "确认上架提交、审核材料和发布流程相关规则。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "submission"
+    ]
+  },
+  {
+    "id": "official.huawei_iap",
+    "type": "official",
+    "title": "Huawei In-App Purchases",
+    "url": "https://developer.huawei.com/consumer/en/hms/huawei-iap/",
+    "use": "确认 IAP/订阅、商品、沙盒和平台商业化能力接入边界。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "commercial",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.harmonyos_iap_kit",
+    "type": "official",
+    "title": "HarmonyOS IAP Kit",
+    "url": "https://developer.huawei.com/consumer/cn/sdk/iap-kit",
+    "use": "确认 HarmonyOS ArkTS IAPKit、商品购买、购买确认/消耗、沙盒和平台商业化能力接入边界。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-06-07",
+    "scope": [
+      "commercial",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_play_billing",
+    "type": "official",
+    "title": "Google Play Billing Library integration",
+    "url": "https://developer.android.com/google/play/billing/integrate",
+    "use": "确认 Android BillingClient / Google Play Billing 依赖和购买流程属于 Android 源项目商业化迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "commercial",
+      "migration"
+    ]
+  },
+  {
+    "id": "official.developer_testing",
+    "type": "official",
+    "title": "HarmonyOS 开发者测试服务",
+    "url": "https://developer.huawei.com/consumer/cn/testing/get-started/",
+    "use": "支撑真机测试、兼容验证和提交前质量门判断。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "testing"
+    ]
+  },
+  {
+    "id": "official.harmonyos_http_request",
+    "type": "official",
+    "title": "HarmonyOS HTTP Request API",
+    "url": "https://developer.huawei.com/consumer/en/doc/harmonyos-references/js-apis-http",
+    "use": "确认 ArkTS @ohos.net.http / NetworkKit HTTP 请求、createHttp、request、响应和请求任务生命周期属于网络请求源事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-06-07",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.module_config",
+    "type": "official",
+    "title": "module.json5 配置文件",
+    "url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/module-configuration-file-V5",
+    "use": "确认 module.json5、权限、usedScene、Ability 和入口配置字段。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_manifest",
+    "type": "official",
+    "title": "Android app manifest overview",
+    "url": "https://developer.android.com/guide/topics/manifest/manifest-intro",
+    "use": "确认 AndroidManifest.xml 的包名、组件、intent-filter 和声明结构，作为 Android 迁移源事实依据。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration"
+    ]
+  },
+  {
+    "id": "official.firebase_fcm_android_receive",
+    "type": "official",
+    "title": "Firebase Cloud Messaging receive messages on Android",
+    "url": "https://firebase.google.com/docs/cloud-messaging/android/receive-messages",
+    "use": "确认 Android FirebaseMessagingService、onMessageReceived、onNewToken、短时处理和异步任务边界，作为推送 token、消息接收和韧性闭环证据依据。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-06-01",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.firebase_analytics_android",
+    "type": "official",
+    "title": "Firebase Analytics get started on Android",
+    "url": "https://firebase.google.com/docs/analytics/get-started?platform=android",
+    "use": "确认 Firebase Analytics Android 依赖、事件、用户属性和数据采集属于 Android 源项目统计/埋点迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-06-02",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.firebase_crashlytics_android",
+    "type": "official",
+    "title": "Firebase Crashlytics get started on Android",
+    "url": "https://firebase.google.com/docs/crashlytics/get-started?platform=android",
+    "use": "确认 Firebase Crashlytics Android 崩溃、非致命异常、日志和自定义 key 属于 Android 源项目诊断迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-06-02",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.google_mobile_ads_android",
+    "type": "official",
+    "title": "Google Mobile Ads SDK Android quick start",
+    "url": "https://developers.google.com/admob/android/quick-start",
+    "use": "确认 Google Mobile Ads / AdMob Android 依赖、广告位和广告 SDK 初始化属于 Android 源项目广告变现迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-06-02",
+    "scope": [
+      "migration",
+      "submission",
+      "commercial",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_ad_id",
+    "type": "official",
+    "title": "Android Advertising ID",
+    "url": "https://developer.android.com/identity/user-data/ad-id",
+    "use": "确认 Android 广告标识与广告/归因 SDK 的隐私和上架材料边界。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-06-02",
+    "scope": [
+      "submission",
+      "commercial",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_app_links",
+    "type": "official",
+    "title": "Android App Links",
+    "url": "https://developer.android.com/training/app-links",
+    "use": "确认 Android App Links、intent-filter data、scheme、host 和 autoVerify 的静态识别口径。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_sharing",
+    "type": "official",
+    "title": "Android Sharesheet and sending data to other apps",
+    "url": "https://developer.android.com/training/sharing/send",
+    "use": "确认 Android ACTION_SEND、ACTION_SEND_MULTIPLE、Sharesheet、EXTRA_TEXT/EXTRA_STREAM 和 FileProvider 分享的静态识别口径。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_common_intents",
+    "type": "official",
+    "title": "Android common intents",
+    "url": "https://developer.android.com/guide/components/intents-common",
+    "use": "确认 Android 常见 Intent action、MIME type、文件/文本分享和系统跳转属于迁移源事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_webview",
+    "type": "official",
+    "title": "Android WebView API reference",
+    "url": "https://developer.android.com/reference/android/webkit/WebView",
+    "use": "确认 Android WebView、loadUrl、evaluateJavascript、addJavascriptInterface 和下载监听等源项目 API 属于迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_webchromeclient",
+    "type": "official",
+    "title": "Android WebChromeClient API reference",
+    "url": "https://developer.android.com/reference/android/webkit/WebChromeClient",
+    "use": "确认 Android WebChromeClient、onShowFileChooser 和 WebView 文件上传回调的静态识别口径。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.harmonyos_arkweb",
+    "type": "official",
+    "title": "HarmonyOS ArkWeb development guide",
+    "url": "https://developer.huawei.com/consumer/en/doc/harmonyos-guides/arkweb",
+    "use": "确认鸿蒙侧 ArkWeb/Web 组件作为 Android WebView 迁移替代能力的官方入口。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.huawei_share_kit",
+    "type": "official",
+    "title": "Huawei Share Kit",
+    "url": "https://developer.huawei.com/consumer/en/hms/huawei-sharekit/",
+    "use": "确认鸿蒙/华为生态分享能力、跨应用分享和文件分享替代方案的官方能力入口。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_credential_manager",
+    "type": "official",
+    "title": "Android Credential Manager sign-in",
+    "url": "https://developer.android.com/identity/sign-in",
+    "use": "确认 Android Credential Manager、Google identity sign-in、凭据和登录回调属于 Android 源项目账号迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.huawei_account_kit",
+    "type": "official",
+    "title": "Huawei Account Kit",
+    "url": "https://developer.huawei.com/consumer/en/hms/huawei-accountkit/",
+    "use": "确认华为账号、授权登录、OAuth 2.0、头像/昵称/邮箱等账号资料迁移和合规材料边界。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_permissions",
+    "type": "official",
+    "title": "Permissions on Android",
+    "url": "https://developer.android.com/guide/topics/permissions/overview",
+    "use": "确认 Android 权限声明和敏感权限盘点口径，避免迁移时漏掉权限、隐私和用户授权路径。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "submission"
+    ]
+  },
+  {
+    "id": "official.android_location_updates",
+    "type": "official",
+    "title": "Android request location updates",
+    "url": "https://developer.android.com/develop/sensors-and-location/location/request-updates",
+    "use": "确认 Android FusedLocationProviderClient、getCurrentLocation、getLastLocation、requestLocationUpdates 和 LocationCallback 属于定位迁移源事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_location_permissions",
+    "type": "official",
+    "title": "Android location permissions",
+    "url": "https://developer.android.com/develop/sensors-and-location/location/permissions",
+    "use": "确认 Android 精确/粗略定位、后台定位和前台服务定位权限边界，作为迁移权限与隐私材料依据。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.huawei_location_kit",
+    "type": "official",
+    "title": "Huawei Location Kit",
+    "url": "https://developer.huawei.com/consumer/en/hms/huawei-locationkit/",
+    "use": "确认华为生态定位能力入口，作为 Android 定位 SDK 和地图定位能力迁移替代方案参考。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_maps_sdk",
+    "type": "official",
+    "title": "Maps and places on Android / Maps SDK for Android",
+    "url": "https://developer.android.com/training/maps/",
+    "use": "确认 Android Maps SDK、MapView/MapFragment、GoogleMap、Marker 和 Camera/Viewport 属于 Android 源项目地图迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-06-02",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.huawei_map_kit",
+    "type": "official",
+    "title": "Huawei Map Kit",
+    "url": "https://developer.huawei.com/consumer/en/hms/huawei-MapKit",
+    "use": "确认华为生态地图能力入口，作为 Android 地图 SDK、MapView 和地图交互迁移替代方案参考。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-06-02",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_background_tasks",
+    "type": "official",
+    "title": "Android background tasks guide",
+    "url": "https://developer.android.com/develop/background-work/background-tasks",
+    "use": "确认 Android 后台工作分类、持久任务、异步任务和调度 API 的官方边界，作为后台任务迁移源事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_workmanager",
+    "type": "official",
+    "title": "Android WorkManager",
+    "url": "https://developer.android.com/develop/background-work/background-tasks/persistent",
+    "use": "确认 WorkManager 一次性任务、周期任务、唯一任务、约束、重试和持久后台工作属于 Android 源项目迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_alarmmanager",
+    "type": "official",
+    "title": "Android schedule alarms",
+    "url": "https://developer.android.com/training/scheduling/alarms",
+    "use": "确认 AlarmManager、精确闹钟、SCHEDULE_EXACT_ALARM/USE_EXACT_ALARM、setExactAndAllowWhileIdle 和省电行为属于迁移风险事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_jobscheduler",
+    "type": "official",
+    "title": "Android JobScheduler",
+    "url": "https://developer.android.com/reference/android/app/job/JobScheduler",
+    "use": "确认 JobScheduler、JobInfo、JobService、网络/充电/空闲约束和 schedule 调用属于 Android 源项目后台调度迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.harmonyos_background_tasks",
+    "type": "official",
+    "title": "HarmonyOS Background Tasks Kit",
+    "url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/background-task-overview-V5",
+    "use": "确认鸿蒙侧后台任务能力、长时任务、延迟/提醒/后台模式等替代方案入口，用于 Android 后台调度迁移方案参考。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_photo_picker",
+    "type": "official",
+    "title": "Android Photo Picker",
+    "url": "https://developer.android.com/training/data-storage/shared/photo-picker",
+    "use": "确认 Android Photo Picker、PickVisualMedia、单选/多选图片视频选择和运行时权限差异属于 Android 源项目媒体选择迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_camera_intents",
+    "type": "official",
+    "title": "Android camera intents",
+    "url": "https://developer.android.com/media/camera/camera-intents",
+    "use": "确认 Android 系统相机 Intent、拍照/录像、输出 URI 和相机应用委托调用属于相机迁移源事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_camerax",
+    "type": "official",
+    "title": "Android CameraX architecture",
+    "url": "https://developer.android.com/media/camera/camerax/architecture",
+    "use": "确认 CameraX、Preview、ImageCapture、ImageAnalysis、生命周期绑定和设备兼容验证属于 Android 源项目相机运行时迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.harmonyos_camera_picker",
+    "type": "official",
+    "title": "HarmonyOS camera and photo picker guides",
+    "url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/photoaccesshelper-photoviewpicker-V5",
+    "use": "确认鸿蒙侧相册选择、媒体访问和相机/Picker 替代能力入口，作为 Android 相机/相册迁移方案参考。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_bluetooth_permissions",
+    "type": "official",
+    "title": "Android Bluetooth permissions",
+    "url": "https://developer.android.com/develop/connectivity/bluetooth/bt-permissions",
+    "use": "确认 Android 12+ 附近设备蓝牙权限、BLUETOOTH_SCAN/CONNECT/ADVERTISE 和旧版蓝牙权限属于设备能力迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_ble_overview",
+    "type": "official",
+    "title": "Android Bluetooth Low Energy overview",
+    "url": "https://developer.android.com/develop/connectivity/bluetooth/ble/ble-overview",
+    "use": "确认 Android BLE 扫描、GATT 连接、外设交互和设备兼容属于 Android 源项目设备能力迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_nfc",
+    "type": "official",
+    "title": "Android NFC basics",
+    "url": "https://developer.android.com/develop/connectivity/nfc",
+    "use": "确认 Android NFC、Tag dispatch、NDEF/TECH/TAG 处理和 NFC 权限属于设备能力迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.mlkit_barcode_scanning",
+    "type": "official",
+    "title": "ML Kit barcode scanning for Android",
+    "url": "https://developers.google.com/ml-kit/vision/barcode-scanning/android",
+    "use": "确认 ML Kit BarcodeScanning、BarcodeScanner 和相机输入扫码属于 Android 源项目设备能力与 SDK 替代迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.harmonyos_bluetooth",
+    "type": "official",
+    "title": "HarmonyOS Bluetooth guide",
+    "url": "https://developer.huawei.com/consumer/en/doc/harmonyos-guides/bluetooth-overview",
+    "use": "确认鸿蒙侧蓝牙/BLE 能力入口，作为 Android 蓝牙、BLE 扫描、GATT 和设备状态迁移方案参考。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.huawei_scan_kit",
+    "type": "official",
+    "title": "Huawei Scan Kit",
+    "url": "https://developer.huawei.com/consumer/en/hms/huawei-scankit/",
+    "use": "确认华为扫码能力入口，作为 Android ML Kit/ZXing 扫码链路迁移或替代方案参考。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_biometric_auth",
+    "type": "official",
+    "title": "Android biometric authentication",
+    "url": "https://developer.android.com/identity/sign-in/biometric-auth",
+    "use": "确认 Android BiometricPrompt、CryptoObject、认证回调和设备凭据回退属于 Android 源项目生物认证迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.android_keystore",
+    "type": "official",
+    "title": "Android Keystore system",
+    "url": "https://developer.android.com/privacy-and-security/keystore",
+    "use": "确认 AndroidKeyStore、KeyGenParameterSpec、密钥用途、用户认证绑定和硬件保护假设属于密钥迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.androidx_security_crypto",
+    "type": "official",
+    "title": "AndroidX Security Crypto",
+    "url": "https://developer.android.com/privacy-and-security/security-crypto",
+    "use": "确认 AndroidX Security Crypto、EncryptedSharedPreferences、MasterKey 和本地敏感数据加密存储属于迁移事实。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.harmonyos_user_authentication",
+    "type": "official",
+    "title": "HarmonyOS User Authentication",
+    "url": "https://developer.huawei.com/consumer/en/doc/harmonyos-guides/user-authentication-overview",
+    "use": "确认鸿蒙侧用户认证能力入口，作为 Android BiometricPrompt/FingerprintManager 迁移方案参考。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.harmonyos_huks",
+    "type": "official",
+    "title": "HarmonyOS HUKS key management",
+    "url": "https://developer.huawei.com/consumer/en/doc/harmonyos-guides/huks-key-import-dev-V5",
+    "use": "确认鸿蒙侧 HUKS 密钥管理能力入口，作为 Android Keystore、密钥导入/生成和用户认证绑定迁移方案参考。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "official.gradle_dependencies",
+    "type": "official",
+    "title": "Declaring dependencies in Gradle",
+    "url": "https://docs.gradle.org/current/userguide/declaring_dependencies.html",
+    "use": "确认 Gradle 依赖声明方式，用于从 Android 构建脚本中提取第三方 SDK 坐标。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration"
+    ]
+  },
+  {
+    "id": "official.npm_package_lock",
+    "type": "official",
+    "title": "npm package-lock.json",
+    "url": "https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json",
+    "use": "确认 npm lockfile 用于描述依赖树、支持重复安装和团队/CI 复现的口径。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "ci"
+    ]
+  },
+  {
+    "id": "official.pnpm_install_lockfile",
+    "type": "official",
+    "title": "pnpm install lockfile behavior",
+    "url": "https://pnpm.io/cli/install",
+    "use": "确认 pnpm-lock.yaml 与 frozen-lockfile 在 CI 安装中的复现作用。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "ci"
+    ]
+  },
+  {
+    "id": "official.yarn_lockfile",
+    "type": "official",
+    "title": "Yarn lockfile guidance",
+    "url": "https://yarnpkg.com/getting-started/qa#which-files-should-be-gitignored",
+    "use": "确认 yarn.lock 属于应保留的依赖解析证据，而不是临时产物。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "ci"
+    ]
+  },
+  {
+    "id": "official.dart_pub_lockfile",
+    "type": "official",
+    "title": "Dart pub lockfile",
+    "url": "https://dart.dev/tools/pub/glossary#lockfile",
+    "use": "确认 pubspec.lock 记录应用依赖解析结果，用于 Dart/Flutter 项目复现依赖树。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "ci"
+    ]
+  },
+  {
+    "id": "official.gradle_dependency_locking",
+    "type": "official",
+    "title": "Gradle dependency locking",
+    "url": "https://docs.gradle.org/current/userguide/dependency_locking.html",
+    "use": "确认 Gradle dependency locking 和 gradle.lockfile 对动态依赖解析复现的作用。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "ci"
+    ]
+  },
+  {
+    "id": "repository.harmonyos_samples",
+    "type": "repository",
+    "title": "HarmonyOS Samples",
+    "url": "https://gitee.com/harmonyos_samples",
+    "use": "对照官方样例工程结构、module 配置和资源目录组织。",
+    "evidenceStrength": "implementation",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration"
+    ]
+  },
+  {
+    "id": "repository.flutter_packages",
+    "type": "repository",
+    "title": "OpenHarmony-SIG flutter_packages Issues",
+    "url": "https://gitee.com/openharmony-sig/flutter_packages/issues",
+    "use": "跟踪 Flutter 插件在 OpenHarmony/HarmonyOS 迁移中的适配摩擦。",
+    "evidenceStrength": "implementation",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "repository.flutter_flutter",
+    "type": "repository",
+    "title": "OpenHarmony-SIG flutter_flutter Issues",
+    "url": "https://gitee.com/openharmony-sig/flutter_flutter/issues",
+    "use": "跟踪 Flutter 框架、构建、渲染、白屏和真机行为在 OpenHarmony/HarmonyOS 迁移中的问题。",
+    "evidenceStrength": "implementation",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "repository.react_native",
+    "type": "repository",
+    "title": "OpenHarmony-SIG ohos_react_native Issues",
+    "url": "https://gitee.com/openharmony-sig/ohos_react_native/issues",
+    "use": "跟踪 React Native 容器和原生模块迁移问题。",
+    "evidenceStrength": "implementation",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "repository.openharmony_docs_permission_issue",
+    "type": "repository",
+    "title": "OpenHarmony/docs Issue I98C24：module.json5 添加权限后 HAP 安装失败",
+    "url": "https://gitee.com/openharmony/docs/issues/I98C24",
+    "use": "补充 module.json5 权限声明、授权等级、安装/真机部署失败相关开发者反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "repository.openharmony_docs_app_icon_issue",
+    "type": "repository",
+    "title": "OpenHarmony/docs Issue I739MW：stage 模型 entry 图标配置疑问",
+    "url": "https://gitee.com/openharmony/docs/issues/I739MW",
+    "use": "补充应用图标、label、AppScope/app.json5 与 module 配置差异带来的上架/配置疑问。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "submission"
+    ]
+  },
+  {
+    "id": "repository.flutter_flutter_hvigor_build_issue",
+    "type": "repository",
+    "title": "OpenHarmony-SIG flutter_flutter Issue IAFLA5：Hvigor/DevEco 构建报错",
+    "url": "https://gitee.com/openharmony-sig/flutter_flutter/issues/IAFLA5",
+    "use": "补充 DevEco/Hvigor/build-profile 配置、SDK 组件和工程拓扑导致构建失败的真实 issue 反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.itying_permission_install_failure",
+    "type": "community",
+    "title": "IThome/IT营 HarmonyOS 权限声明后安装失败讨论",
+    "url": "https://bbs.itying.com/topic/677d88f951ce9c0219d58207",
+    "use": "补充开发者在添加 ohos.permission.PERMISSION_USED_STATS 等权限后安装失败、授权等级和测试路径的反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.itying_network_request_mobile",
+    "type": "community",
+    "title": "IT营 HarmonyOS NEXT 移动网络下 http.createHttp 请求失败讨论",
+    "url": "https://bbs.itying.com/topic/689d43ee33c18c755a130fb8",
+    "use": "补充开发者在 HarmonyOS NEXT 上使用 http.createHttp/request 时遇到移动网络、主机名解析、超时、错误恢复和真机网络差异的反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-06-07",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.v2ex_cross_platform_harmony",
+    "type": "community",
+    "title": "V2EX 新项目面向 HarmonyOS Next / Android / iOS 的技术选型讨论",
+    "url": "https://www.v2ex.com/t/1144348",
+    "use": "补充开发者在 Android、iOS 与 HarmonyOS Next 多端开发/迁移成本之间做技术选型的真实反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.csdn_android_harmony_migration",
+    "type": "community",
+    "title": "CSDN HarmonyOS NEXT Android 项目迁移经验文章",
+    "url": "https://harmonyosdev.csdn.net/69d9991054b52172bc68a7cf.html",
+    "use": "补充 Android 项目迁移到 HarmonyOS NEXT 时需要重构入口、权限、服务、数据和第三方 SDK 的开发者经验。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_app_links_production",
+    "type": "community",
+    "title": "Reddit Android App Links production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=app%20links%20intent-filter%20autoVerify&restrict_sr=1",
+    "use": "补充开发者对 Android App Links、intent-filter、域名验证和生产环境链接行为的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_auth_credential_manager",
+    "type": "community",
+    "title": "Reddit Android Credential Manager / Google Sign-In production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=Credential%20Manager%20Google%20Sign-In%20OAuth&restrict_sr=1",
+    "use": "补充开发者对 Android Credential Manager、Google Sign-In、OAuth 配置、设备服务差异和生产登录失败的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_share_fileprovider",
+    "type": "community",
+    "title": "Reddit Android share intent / FileProvider production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=ACTION_SEND%20FileProvider%20share%20intent&restrict_sr=1",
+    "use": "补充开发者对 Android 分享 Intent、FileProvider、EXTRA_STREAM、URI 授权和接收端兼容的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_webview_file_upload",
+    "type": "community",
+    "title": "Reddit Android WebView file upload / onShowFileChooser production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=WebView%20onShowFileChooser%20file%20upload&restrict_sr=1",
+    "use": "补充开发者对 Android WebView 文件上传、WebChromeClient、onShowFileChooser 和真机兼容问题的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_webview_jsbridge",
+    "type": "community",
+    "title": "Reddit Android WebView JSBridge / addJavascriptInterface production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=WebView%20addJavascriptInterface%20JavaScript%20bridge&restrict_sr=1",
+    "use": "补充开发者对 Android WebView JSBridge、JavaScript enablement、登录态和安全边界的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_background_location",
+    "type": "community",
+    "title": "Reddit Android background location / FusedLocationProviderClient production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=background%20location%20FusedLocationProviderClient&restrict_sr=1",
+    "use": "补充开发者对 Android 后台定位、前台服务、FusedLocationProviderClient、权限弹窗和生产定位稳定性的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_maps_sdk",
+    "type": "community",
+    "title": "Reddit Android Maps SDK / MapView production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=Google%20Maps%20SDK%20Android%20MapView%20blank%20map%20API%20key&restrict_sr=1",
+    "use": "补充开发者对 Android Google Maps SDK、MapView 生命周期、API key、空白地图、Marker/Camera 和生产设备差异的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-06-02",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_background_scheduling",
+    "type": "community",
+    "title": "Reddit Android WorkManager / AlarmManager / JobScheduler production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=WorkManager%20AlarmManager%20JobScheduler%20exact%20alarm%20background%20task&restrict_sr=1",
+    "use": "补充开发者对 Android WorkManager、AlarmManager、JobScheduler、精确闹钟、Doze/省电和生产后台任务触发不稳定的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_photo_picker",
+    "type": "community",
+    "title": "Reddit Android Photo Picker / CameraX production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=Photo%20Picker%20CameraX%20PickVisualMedia&restrict_sr=1",
+    "use": "补充开发者对 Android Photo Picker、CameraX、相册权限、设备兼容和生产相机/媒体选择问题的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "repository.openharmony_bluetooth_ble_connection_issue",
+    "type": "repository",
+    "title": "OpenHarmony Bluetooth/BLE connection issue search",
+    "url": "https://gitee.com/openharmony/issues?utf8=%E2%9C%93&q=Bluetooth%20BLE%20connect",
+    "use": "补充 OpenHarmony/HarmonyOS 蓝牙、BLE 连接、扫描和外设联调问题的真实 issue 反馈入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_ble_nfc_barcode",
+    "type": "community",
+    "title": "Reddit Android BLE / NFC / barcode production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=BLE%20BluetoothGatt%20NFC%20barcode%20scanner%20permissions&restrict_sr=1",
+    "use": "补充开发者对 Android BLE 扫描/GATT、NFC Tag、扫码相机权限、外设兼容和生产真机问题的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "repository.openharmony_huks_crypto_issue",
+    "type": "repository",
+    "title": "OpenHarmony HUKS / crypto issue search",
+    "url": "https://gitee.com/openharmony/issues?utf8=%E2%9C%93&q=HUKS%20crypto%20key",
+    "use": "补充 OpenHarmony/HarmonyOS HUKS、密钥、加密框架和安全存储迁移/联调问题的真实 issue 反馈入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_keystore_biometric",
+    "type": "community",
+    "title": "Reddit Android Keystore / BiometricPrompt production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=Android%20Keystore%20BiometricPrompt%20EncryptedSharedPreferences&restrict_sr=1",
+    "use": "补充开发者对 Android Keystore、BiometricPrompt、EncryptedSharedPreferences、密钥失效和生产认证异常路径的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-31",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.csdn_oh_package_dependency_management",
+    "type": "community",
+    "title": "CSDN HarmonyOS oh-package.json5 依赖管理与版本优化经验",
+    "url": "https://harmonyosdev.csdn.net/695e098a0846ec2c4c5ac314.html",
+    "use": "补充 oh-package.json5 依赖版本冲突、latest 不推荐生产、本地路径依赖和多模块依赖管理的开发者经验。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "ci"
+    ]
+  },
+  {
+    "id": "community.itying_oh_package_lock_changes",
+    "type": "community",
+    "title": "IT营 oh-package-lock.json5 频繁变化与团队 Git 维护讨论",
+    "url": "https://bbs.itying.com/topic/677a49cc51ce9c0219d56d01",
+    "use": "补充 oh-package-lock.json5 频繁变动、是否提交、团队依赖一致性和 CI/CD 依赖管理的真实反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "ci",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.itying_android_push_permission",
+    "type": "community",
+    "title": "IT营 Android 应用在鸿蒙 5 调用华为推送失败讨论",
+    "url": "https://bbs.itying.com/topic/69141a2fd2b84d0d45c862f7",
+    "use": "补充 AndroidManifest 推送权限、HarmonyOS 配置与 Android 源应用在鸿蒙设备上能力差异的真实反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_fcm_notification_delivery",
+    "type": "community",
+    "title": "Reddit Android Firebase Messaging / notification delivery production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=Firebase%20Messaging%20notification%20permission%20delivery%20onNewToken&restrict_sr=1",
+    "use": "补充开发者对 Android FCM token、通知权限、消息到达、前后台展示和生产推送稳定性的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-06-01",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.reddit_android_analytics_ads_crash",
+    "type": "community",
+    "title": "Reddit Android analytics / ads / crash SDK production discussion",
+    "url": "https://www.reddit.com/r/androiddev/search/?q=Firebase%20Analytics%20Crashlytics%20AdMob%20privacy%20advertising%20id&restrict_sr=1",
+    "use": "补充开发者对 Android Firebase Analytics、Crashlytics、AdMob、广告标识、隐私披露和生产数据采集问题的真实讨论入口。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-06-02",
+    "scope": [
+      "migration",
+      "submission",
+      "commercial",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.itying_location_release_permission",
+    "type": "community",
+    "title": "IT营 HarmonyOS NEXT 定位权限上线后不生效讨论",
+    "url": "https://bbs.itying.com/topic/68a8fc43cbbe9c0ebc52e109",
+    "use": "补充定位权限、后台定位、隐私申请和真机/上线环境差异带来的开发者反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "repository.openharmony_docs_fileio_permission_issue",
+    "type": "repository",
+    "title": "OpenHarmony/docs Issue I7JAMO：系统接口缺少权限说明反馈",
+    "url": "https://gitee.com/openharmony/docs/issues/I7JAMO",
+    "use": "补充文件/分布式文件接口文档缺少权限说明、开发者难以判断授权要求的真实 issue 反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.itying_flutter_image_picker_permission",
+    "type": "community",
+    "title": "IT营 Flutter image_picker 在 HarmonyOS 上权限与安装失败讨论",
+    "url": "https://bbs.itying.com/topic/67dfdb52687c4e0048a81488",
+    "use": "补充相册/图片选择、文件访问插件、权限声明和安装失败相关开发者反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "submission",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.dcloud_uniapp",
+    "type": "community",
+    "title": "DCloud uni-app 打通鸿蒙踩坑日记",
+    "url": "https://ask.dcloud.net.cn/article/42270",
+    "use": "补充 uni-app 插件、manifest 和跨端能力迁移的开发者反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "testing"
+    ]
+  },
+  {
+    "id": "community.v2ex_review_friction",
+    "type": "community",
+    "title": "V2EX 鸿蒙开发与审核抱怨讨论",
+    "url": "https://www.v2ex.com/t/1174403",
+    "use": "补充开发者对审核、权限、上架材料和迁移返工的真实反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "submission"
+    ]
+  },
+  {
+    "id": "community.v2ex_listing_failure",
+    "type": "community",
+    "title": "V2EX 独立开发周记 148：鸿蒙上架失败",
+    "url": "https://global.v2ex.com/t/1178870",
+    "use": "补充独立开发者上架失败和返工反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "submission"
+    ]
+  },
+  {
+    "id": "community.v2ex_iap_account",
+    "type": "community",
+    "title": "V2EX 独立开发周记 166：IAP 与账号接入摩擦",
+    "url": "https://www.v2ex.com/t/1207284",
+    "use": "补充 IAP、账号和商业化接入摩擦反馈。",
+    "evidenceStrength": "field_report",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "commercial",
+      "submission"
+    ]
+  },
+  {
+    "id": "internal.sdk_risk_matrix",
+    "type": "internal",
+    "title": "内置第三方 SDK 风险矩阵",
+    "url": "data/sdk-risk-matrix.json",
+    "use": "为支付、推送、地图、WebView、文件/相册、后台任务调度、蓝牙/BLE/NFC/扫码、生物认证/Keystore/加密存储、统计/埋点、崩溃诊断和广告变现等依赖提供可维护风险分类。",
+    "evidenceStrength": "heuristic",
+    "reviewedAt": "2026-06-02",
+    "scope": [
+      "migration",
+      "submission",
+      "commercial",
+      "testing"
+    ]
+  },
+  {
+    "id": "internal.research_source_index",
+    "type": "internal",
+    "title": "调研来源索引",
+    "url": "research/source_index.md",
+    "use": "记录本工具调研来源、筛选规则和后续采集口径。",
+    "evidenceStrength": "heuristic",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "migration",
+      "submission",
+      "commercial",
+      "testing"
+    ],
+    "productRefs": [
+      "research.source_index"
+    ]
+  },
+  {
+    "id": "official.github_actions",
+    "type": "official",
+    "title": "GitHub Actions workflow syntax",
+    "url": "https://docs.github.com/actions/reference/workflows-and-actions/workflow-syntax",
+    "use": "确认 GitHub Actions 工作流语法和 CI 接入方式。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "ci"
+    ],
+    "productRefs": [
+      "ci.github_workflow"
+    ]
+  },
+  {
+    "id": "official.gitee_go",
+    "type": "official",
+    "title": "Gitee Go YAML 配置文件",
+    "url": "https://gitee.com/help/articles/4293",
+    "use": "确认 Gitee Go 工作流配置方式。",
+    "evidenceStrength": "normative",
+    "reviewedAt": "2026-05-30",
+    "scope": [
+      "ci"
+    ],
+    "productRefs": [
+      "ci.gitee_workflow"
+    ]
+  }
+]

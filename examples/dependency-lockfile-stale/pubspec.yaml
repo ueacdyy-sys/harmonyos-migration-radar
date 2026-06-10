@@ -1,0 +1,3 @@
+name: dependency_lockfile_stale
+dependencies:
+  webview_flutter: ^4.0.0

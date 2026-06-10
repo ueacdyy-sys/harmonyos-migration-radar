@@ -1,0 +1,9 @@
+{
+  "name": "react-native-bridge",
+  "version": "1.0.0",
+  "dependencies": {
+    "react": "18.2.0",
+    "react-native": "0.72.0",
+    "react-native-webview": "13.6.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "harmonyos-version-risk",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cashier_alipay/cashiersdk": "^15.8.32",
+    "jpush-harmony": "latest",
+    "@ohos/axios": "file:../local-axios",
+    "@ohos/hypium": "1.0.6"
+  }
+}

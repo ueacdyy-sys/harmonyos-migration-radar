@@ -1,0 +1,514 @@
+{
+  "schemaVersion": "product-roadmap.v1",
+  "reviewedAt": "2026-06-10",
+  "requiredCapabilityIds": [
+    "release_packaging",
+    "doctor_health",
+    "manifest_handoff",
+    "project_profile",
+    "real_project_scan",
+    "report_compare",
+    "local_history_index",
+    "cross_project_history_aggregation",
+    "materials_generation",
+    "team_ci_adoption",
+    "source_evidence_gate",
+    "sarif_action_plan",
+    "android_migration_inventory",
+    "flutter_platform_channel_inventory",
+    "react_native_inventory",
+    "arkts_api_inventory",
+    "deveco_structure",
+    "deveco_plugin",
+    "team_history",
+    "web_api_saas"
+  ],
+  "capabilities": [
+    {
+      "id": "release_packaging",
+      "title": "Release packaging and installed smoke",
+      "status": "shipped",
+      "requires": {
+        "scripts": [
+          "pack:check",
+          "release:smoke",
+          "release:check"
+        ],
+        "packageFiles": [
+          "bin/",
+          "src/",
+          "data/",
+          "examples/",
+          "README.md",
+          "SPEC.md",
+          "REQUIREMENTS.md",
+          "TEST_PLAN.md"
+        ]
+      },
+      "evidence": [
+        "package.json files boundary is declared",
+        "pack:check script is defined",
+        "release:check script is defined",
+        "release:smoke script is defined",
+        "release smoke validates installed CLI JSON errors, closed stdout pipe handling, package files boundary, generated owners and evidence template artifact boundaries, portfolio owners schemaVersion invalid_config/historiesDir invalid_config/historiesDir trim/projectId trim/blank projectId invalid_config/duplicate projectId invalid_config/owner-team trim/missing-team gate/blank-team gate, React Native task exports, React Native task owner template/gate/schemaVersion invalid_config/projectPath invalid_config/missing-team/partial stale coverage, React Native task owner readiness JSONL/CSV exports, React Native owner gate task ID arrays, DevEco/Hvigor build-log task exports with first-failure triage, duplicate grouping and owner handoff lanes, DevEco/Hvigor build-log owner workload exports, DevEco/Hvigor build-log task owner template/gate/schemaVersion invalid_config/projectPath invalid_config/projectPath trim/taskId trim/duplicate taskId invalid_config/missing-team/blank-metadata/partial stale coverage, DevEco/Hvigor build-log task owner readiness JSONL/CSV exports, DevEco/Hvigor build-log task evidence template/gate/schemaVersion invalid_config/projectPath invalid_config/evidenceRefs scope invalid_config/partial stale/readiness JSONL/CSV exports, DevEco/Hvigor build-log task readiness gate missing/ready/partial/blocked paths, JSONL/CSV exports and ready bundle manifest, Android map SDK/MapView inventory, Google Play services Location matrix classification, Firebase Analytics/Crashlytics and Google Mobile Ads matrix classification, SDK runtime source signals for logEvent/setConsent/recordException/Crashlytics unsent report controls/MobileAds.initialize/loadAd/MobileAds.setRequestConfiguration/ads privacy controls, SDK operational handoff checklists with runtime signal links for analytics/crash/ads, SDK runtime validation ready counts and installed gap sample coverage for analytics collection toggle, crash collection toggle and applied ads request configuration, map validation issue coverage, map_sdk validation task exports, Android validation task exports, Android validation task readiness JSONL/CSV exports, Android validation task readiness gate missing/team-gap/blank-metadata/partial/ready paths, Android validation task owner template/gate/schemaVersion invalid_config/projectPath invalid_config/projectPath trim/taskId trim/duplicate taskId invalid_config/missing-team/blank-metadata/partial stale coverage, Android validation task owner readiness JSONL/CSV exports, Android validation task evidence template/gate/schemaVersion invalid_config/projectPath invalid_config/projectPath trim/evidenceRefs scope invalid_config/taskId trim/duplicate taskId invalid_config/blank-reviewer/partial stale coverage, Android validation task evidence readiness JSONL/CSV exports, materials handoff bundle structured gates plus SDK runtime, React Native owner gate counts, DevEco/Hvigor build-log task first-failure, duplicate grouping, owner lane counts, owner workload counts, build-log owner gate counts, build-log evidence gate counts and build-log readiness gate counts, portfolio/materials bundle repeat-write refusal, --force known-file rewrite, dirty-directory refusal, ArkTS microphone permission mapping, ArkTS network INTERNET permission mapping, ArkTS AccountKit account-auth materials handoff rows, ArkTS AccountKit account-auth closure validation signals/issues, ArkTS account validationReview issue handoff rows, ArkTS notificationManager notification/push validation signals/issues, ArkTS notification validationReview handoff rows, ArkTS geoLocationManager location closure validation signals/issues, ArkTS location validationReview handoff rows and location validation tasks without Android location misclassification, ArkTS WebView/ArkWeb validation signals/issues, ArkTS WebView validationReview handoff rows and WebView validation tasks without Android misclassification, ArkTS file/media fs/photoAccessHelper validation signals/issues, ArkTS storage validationReview handoff rows and storage_file validation tasks without Android storage misclassification, ArkTS camera/photoAccessHelper media picker validation signals/issues, ArkTS media validationReview handoff rows and media_picker validation tasks without Android media misclassification, ArkTS audio/getAudioManager microphone validation signals/issues, ArkTS audio validationReview handoff rows and audio_microphone validation tasks, ArkTS httpRequest.request network validation signals/issues, ArkTS network validationReview handoff rows and network_request validation tasks, ArkTS Bluetooth/BLE/NFC/barcode device-capability validation signals/issues, ArkTS device-capability validationReview handoff rows and device_capability validation tasks without Android device-capability misclassification, ArkTS IAP/Purchase Kit validation signals/issues, ArkTS IAP validationReview handoff rows and iap validation tasks without Android BillingClient misclassification, release gate definitions, changelog version alignment, and SDD document coverage",
+        "release smoke validates DevEco/Hvigor build-log readiness blocked-upstream dependency path with gate exit 2 and triageDependencyGapTaskCount",
+        "release smoke validates DevEco/Hvigor build-log readiness dependency gap task IDs and blocker task IDs from the installed CLI",
+        "release smoke validates DevEco/Hvigor build-log readiness ready and blocked state bucket task ID counts from the installed CLI",
+        "release smoke validates Android validation readiness ready, partial blocked and owner+evidence gap state bucket task ID counts from the installed CLI",
+        "release smoke validates DevEco/Hvigor build-log owner/evidence gate gap task ID counts from the installed CLI",
+        "release smoke validates Android validation owner/evidence gate gap task ID counts from the installed CLI",
+        "release smoke validates React Native task owner template placeholders, ready owner gate, missing-team gate, partial/stale owner readiness rows, JSONL/CSV exports, bundle gate disabled/ok state and generated artifact boundaries from the installed CLI",
+        "release smoke validates React Native task evidence template, placeholder/ready/blank reviewer/partial/blocked/stale evidence gates, invalid schema/projectPath/evidenceRefs boundaries, evidence readiness JSONL/CSV exports, owner+evidence readiness JSONL/CSV status boards, readiness gate state bucket task IDs and bundle evidence/readiness gate summaries from the installed CLI",
+        "release smoke validates installed Flutter hybrid scan/materials, Flutter Platform Channel task JSONL/CSV exports, Dart channel API surface signals, OHOS handler API surface signals, root-level ohos implementation evidence and Flutter task files in materials bundle",
+        "release smoke validates Flutter task owner templates, owner gate placeholder/ready/missing-team/partial-stale paths, wrong schema/projectPath invalid_config, Flutter owner readiness JSONL/CSV exports and bundle Flutter owner gate summaries from the installed CLI",
+        "release smoke validates Flutter task evidence templates, evidence gate placeholder/ready/blank-reviewer/partial-blocked-stale paths, wrong schema/projectPath/evidenceRefs invalid_config, Flutter evidence readiness JSONL/CSV exports and bundle Flutter evidence gate summaries from the installed CLI",
+        "release smoke validates Flutter owner+evidence readiness JSONL/CSV exports, readiness gate missing owner/evidence, ready, missing-team and partial/blocked paths, state bucket task IDs, summary counts and bundle Flutter readiness gate summaries from the installed CLI",
+        "release smoke validates Flutter channel contract JSONL/CSV exports, channel contract ready/gap counts, API surface matched/missing OHOS API surface states, task contract API surface back-links, bundle API surface counts and generated artifact boundaries from the installed CLI",
+        "release smoke validates Flutter OHOS plugin registration signals, channel contract registration ready/gap counts, missing target-device evidence gaps and local target-device matrix attachment from the installed CLI",
+        "release smoke validates Flutter API surface summary counts, MethodChannel api_surface_matched, EventChannel/BasicMessageChannel missing_ohos_api_surface, and JSONL/CSV api_surface_matched/missing_ohos_api_surface fields from the installed CLI",
+        "release smoke validates Flutter API surface review hints for payment/IAP, push, diagnostics/analytics and WebView, plus summary counts and JSONL/CSV fields from the installed CLI",
+        "release smoke validates Flutter API surface review templates, missing/ready/partial/stale review gates, invalid schema/projectPath/evidenceRefs boundaries, readiness JSONL/CSV exports and bundle gate summaries from the installed CLI",
+        "release smoke validates installed ArkTS permission gap JSONL/CSV exports, stable arkts_permission_gap rows, owner metadata template/gate/readiness JSONL/CSV exports, owner field propagation, gate gap ID arrays, bundle gate summaries and generated artifact boundaries from the installed CLI",
+        "release smoke validates installed bad-config scanning keeps build-profile signing/module findings while preventing signingConfig/signingConfigs from triggering account-auth capabilities or identity.account_auth findings",
+        "release smoke calls the installed .bin CLI directly and bounds each child command with HARMONYOS_RADAR_RELEASE_SMOKE_COMMAND_TIMEOUT_MS so stuck smoke commands fail deterministically"
+      ],
+      "limits": [
+        "roadmap does not execute pack, release smoke, release:check, or pipe probes"
+      ],
+      "nextActions": [
+        "Keep tarball contents minimal, keep Flutter task owner/evidence/readiness gate task IDs, React Native owner/evidence/readiness gate gap task IDs, DevEco/Hvigor and Android validation owner/evidence gate gap task IDs plus readiness state bucket IDs scriptable, and run release:check before handoff or publishing"
+      ]
+    },
+    {
+      "id": "doctor_health",
+      "title": "Installed CLI health check",
+      "status": "shipped",
+      "requires": {
+        "commands": [
+          "doctor"
+        ]
+      },
+      "evidence": [
+        "doctor command checks entrypoint, package metadata, package files boundary, release gate definitions, release:check presence, changelog version alignment, runtime paths, SDD documents, rules, sources, and source coverage"
+      ],
+      "limits": [
+        "doctor is a local health check, not a security audit"
+      ],
+      "nextActions": [
+        "Keep runtime.required_paths, package files, release gates, release:check, CHANGELOG, and packaged SDD documents in sync"
+      ]
+    },
+    {
+      "id": "manifest_handoff",
+      "title": "Machine-readable handoff manifest",
+      "status": "shipped",
+      "requires": {
+        "commands": [
+          "manifest"
+        ]
+      },
+      "evidence": [
+        "manifest exposes command surface, package boundary, release gates, rule coverage, and evidence gate"
+      ],
+      "limits": [
+        "manifest is not a package signature"
+      ],
+      "nextActions": [
+        "Keep manifest command surface synchronized with new commands"
+      ]
+    },
+    {
+      "id": "project_profile",
+      "title": "Automatic project profiling",
+      "status": "shipped",
+      "requires": {
+        "commands": [
+          "profile"
+        ]
+      },
+      "evidence": [
+        "profile reads real project files and outputs stacks, surfaces, evidence, riskSnapshot, and nextCommands"
+      ],
+      "limits": [
+        "profile does not compile projects or replace scan/materials"
+      ],
+      "nextActions": [
+        "Add more stack-specific profiling once scanner facts expand"
+      ]
+    },
+    {
+      "id": "real_project_scan",
+      "title": "Real project scan and source-backed findings",
+      "status": "shipped",
+      "requires": {
+        "commands": [
+          "scan"
+        ],
+        "ruleCoverageMin": 1
+      },
+      "evidence": [
+        "scan supports JSON, Markdown, SARIF, action-plan, config, baseline, and fail-on",
+        "CLI output layer handles closed stdout/stderr pipes without leaking EPIPE stack traces",
+        "scan distinguishes build-profile signingConfig/signingConfigs from account sign-in signals, preserving build-profile findings without emitting account-auth capability or identity.account_auth findings"
+      ],
+      "limits": [
+        "scan does not run DevEco, Gradle, Flutter, npm install, or device automation"
+      ],
+      "nextActions": [
+        "Broaden Android, ArkTS, dependency, and cross-platform rules with source-backed tests"
+      ]
+    },
+    {
+      "id": "report_compare",
+      "title": "Offline scan report comparison",
+      "status": "shipped",
+      "requires": {
+        "commands": [
+          "compare"
+        ]
+      },
+      "evidence": [
+        "compare reads two scan JSON reports and outputs new, existing, resolved findings plus fail-on gate status"
+      ],
+      "limits": [
+        "compare does not rescan projects, persist history, or host a team dashboard"
+      ],
+      "nextActions": [
+        "Use compare output as the local contract before adding persisted history or hosted analytics"
+      ]
+    },
+    {
+      "id": "local_history_index",
+      "title": "Local scan report history index",
+      "status": "shipped",
+      "requires": {
+        "commands": [
+          "history",
+          "compare"
+        ]
+      },
+      "evidence": [
+        "history reads a directory of scan JSON reports, sorts them, and outputs consecutive transitions plus latest regression gate status"
+      ],
+      "limits": [
+        "history does not store a database, upload reports, or provide hosted team dashboards"
+      ],
+      "nextActions": [
+        "Use the local history contract before adding cross-project aggregation or hosted analytics"
+      ]
+    },
+    {
+      "id": "cross_project_history_aggregation",
+      "title": "Local multi-project history aggregation",
+      "status": "shipped",
+      "requires": {
+        "commands": [
+          "portfolio",
+          "history"
+        ]
+      },
+      "evidence": [
+        "portfolio reads multiple history JSON outputs and reports project ranking, latest regression projects, recurring latest-new rule IDs, optional local owner metadata with schemaVersion, current historiesDir binding, trimmed projectId keys, blank/duplicate projectId invalid_config, trimmed owner/team fields, and missing/blank team gate coverage, owners template generation, generated owners template artifact boundaries, placeholder owner audit, stale owner mapping audit, owner readiness gate, owner readiness handoff items with stable handoff IDs, owner readiness JSONL/CSV exports, owner workload summaries, owner workload JSONL/CSV exports, Markdown/JSONL/CSV output, local handoff bundle export with owner workload files, manifest, repeat-write refusal, --force known-file rewrite, dirty-directory refusal, and fail-on gates"
+      ],
+      "limits": [
+        "portfolio is a local file aggregation, not hosted storage, users, roles, shared workspaces, or a web dashboard"
+      ],
+      "nextActions": [
+        "Keep the portfolio owners schemaVersion/historiesDir/projectId contract, owner/team readiness contract, template, placeholder/stale owner audit, owner readiness gate, owner readiness handoff IDs, owner readiness exports, owner workload exports, bundle manifest, bundle directory cleanliness contract and export schemas stable before adding hosted collaboration or dashboard UI"
+      ]
+    },
+    {
+      "id": "materials_generation",
+      "title": "Migration and submission materials",
+      "status": "shipped",
+      "requires": {
+        "commands": [
+          "materials"
+        ]
+      },
+      "evidence": [
+        "materials consumes scanner facts for permissions, usedScene Ability mismatches, invalid usedScene.when values, SDKs, named SDK privacy disclosures, SDK disclosure topic coverage, SDK-topic binding evidence, structured SDK disclosure table rows, SDK disclosure table column gaps, SDK disclosure table empty cell gaps, SDK disclosure table vague cell gaps, SDK disclosure table copy-paste row gaps, SDK disclosure table vendor alignment gaps, SDK disclosure table duplicate row gaps, SDK disclosure table conflict gaps, SDK disclosure table dependency alignment gaps, SDK disclosure table row ambiguity gaps, SDK disclosure table topic alignment gaps, IAP validation evidence gaps, account/OAuth validation evidence gaps, deep-link callback validation evidence gaps, share/Intent validation evidence gaps, storage/file validation evidence gaps, media picker validation evidence gaps, audio/microphone validation evidence gaps, network request validation evidence gaps, background-task validation evidence gaps, device capability validation evidence gaps, security/auth validation evidence gaps, notification/push resilience validation evidence gaps, WebView/ArkWeb Android and ArkTS migration validation evidence gaps, Android/ArkTS location validation evidence gaps, Android/ArkTS media picker validation evidence gaps, ArkTS audio/microphone validation evidence gaps, ArkTS network request validation evidence gaps, ArkTS Bluetooth/BLE/NFC/barcode device-capability validation evidence gaps, ArkTS IAP/Purchase Kit validation evidence gaps, Android map SDK/MapView migration signals, Firebase Analytics/Crashlytics and Google Mobile Ads SDK disclosure inventory, SDK local source runtime signals for logEvent, setConsent, recordException, Crashlytics unsent report controls, MobileAds.initialize, loadAd, MobileAds.setRequestConfiguration and ads privacy controls, SDK operational handoff checklists with runtime signal links for analytics/crash/ads, SDK runtime validation reviews, ready/issue summary counts and sdk_runtime Android validation task handoff rows for missing analytics/crash/applied ads request configuration closure signals, map validation evidence gaps, map_sdk Android validation task handoff rows, location validation handoff rows and location validation tasks for Android/ArkTS positioning gaps, project structure, DevEco/Hvigor build-log repair handoff tasks with first-failure triage, duplicate grouping and owner handoff lanes, DevEco/Hvigor build-log owner workload summaries, DevEco/Hvigor build-log task v5 JSONL/CSV exports, DevEco/Hvigor build-log owner workload JSONL/CSV exports, DevEco/Hvigor build-log task owner template, owner metadata schemaVersion validation, owner projectPath binding and trim, owner taskId key normalization and duplicate detection, owner merge, trimmed owner/team metadata, missing-team/blank/placeholder/stale readiness items, build-log task owner gate, build-log owner readiness JSONL/CSV exports, DevEco/Hvigor build-log task evidence template, evidence metadata schemaVersion validation, evidence projectPath binding and trim, evidenceRefs project scope validation, evidence taskId key normalization and duplicate detection, evidence merge, trimmed reviewer/evidenceRefs metadata, blank reviewer/placeholder/blocked/stale readiness items, build-log task evidence gate, build-log evidence readiness JSONL/CSV exports, DevEco/Hvigor build-log task readiness JSONL/CSV status board, build-log task readiness gate missing/ready/partial/blocked paths and ready bundle manifest, commercial checks, Android validation task JSONL/CSV exports, Android validation task readiness JSONL/CSV status board, Android validation task readiness gate, Android validation task owner template, owner metadata schemaVersion validation, owner projectPath binding and trim, owner taskId key normalization and duplicate detection, owner merge, trimmed owner/team metadata, missing-team/blank/placeholder/stale readiness items, task owner gate, owner readiness JSONL/CSV exports, Android validation task evidence template, evidence metadata schemaVersion validation, evidence projectPath binding and trim, evidenceRefs project scope validation, evidence taskId key normalization and duplicate detection, evidence merge, trimmed reviewer/evidenceRefs metadata, blank reviewer/placeholder/blocked/stale readiness items, task evidence gate, evidence readiness JSONL/CSV exports, Android, RN migration task JSONL/CSV exports, RN task owner template, owner metadata schemaVersion validation, owner projectPath binding, owner merge, missing-team/placeholder/stale readiness items, RN owner gate, owner gap task ID arrays, RN owner readiness JSONL/CSV exports, local materials handoff bundle with structured React Native, ArkTS permission gap owner and Android validation gates, SDK runtime counts and DevEco/Hvigor build-log task first-failure, duplicate grouping, owner lane counts, owner workload counts, React Native owner gate counts, ArkTS permission gap owner gate counts, build-log owner gate counts, build-log evidence gate counts and build-log readiness gate counts, repeat-write refusal, --force known-file rewrite, dirty-directory refusal, ArkTS API lists, ArkTS permission gap owner template, owner metadata schemaVersion/projectPath validation, owner merge, missing-team/blank/placeholder/stale readiness items, owner gate and owner readiness JSONL/CSV exports, ArkTS AccountKit account-auth materials handoff rows, ArkTS AccountKit account-auth closure validation signals/issues with validationReview handoff rows, ArkTS notificationManager notification/push closure validation signals/issues with validationReview handoff rows, ArkTS geoLocationManager location closure validation signals/issues with location validationReview handoff rows and location validation tasks without Android location misclassification, ArkTS WebView/ArkWeb closure validation signals/issues with WebView/ArkWeb validationReview handoff rows and validation tasks, ArkTS fs/photoAccessHelper file/media closure validation signals/issues with storage validationReview handoff rows and storage_file validation tasks, ArkTS camera/photoAccessHelper media picker closure validation signals/issues with media validationReview handoff rows and media_picker validation tasks, ArkTS audio/getAudioManager microphone closure validation signals/issues with audio validationReview handoff rows and audio_microphone validation tasks, ArkTS httpRequest.request network closure validation signals/issues with network validationReview handoff rows and network_request validation tasks, ArkTS Bluetooth/BLE/NFC/barcode closure validation signals/issues with device-capability validationReview handoff rows and device_capability validation tasks, and ArkTS IAP/Purchase Kit closure validation signals/issues with IAP validationReview handoff rows and iap validation tasks",
+        "Flutter migration materials consume pubspec dependencies, Dart Platform Channel usages, Dart channel API surface signals, root/nested ohos ArkTS/ETS implementation evidence, OHOS handler API surface signals, migrationTasks[], flutter-migration-tasks JSONL/CSV exports and bundle file counts",
+        "Flutter migration materials expose channelContracts[], flutter-channel-contracts JSONL/CSV exports, implementationReady contract state, apiSurfaceReady/apiSurfaceState/missing OHOS API surface methods, apiSurfaceReviewState/capability/privacy topic hints/review actions, API surface review closure metadata, registrationReady/registrationState, targetDeviceEvidenceReady/targetDeviceReviewState, task contract back-links and bundle channel contract/API surface counts",
+        "Flutter migration materials expose local task owner templates, owner/team metadata merge, schemaVersion/projectPath invalid_config boundaries, missing-team/placeholder/stale readiness rows, Flutter owner readiness JSONL/CSV exports and materials bundle Flutter owner gate summaries",
+        "Flutter migration materials expose local task evidence templates, reviewer/evidenceRefs metadata merge, schemaVersion/projectPath/evidenceRefs invalid_config boundaries, blank-reviewer/placeholder/blocked/stale readiness rows, Flutter evidence readiness JSONL/CSV exports and materials bundle Flutter evidence gate summaries",
+        "Flutter migration materials expose owner+evidence readiness JSONL/CSV status boards, `flutterTaskReadinessGate`, ready/blocked/owner/evidence/owner+evidence gap task ID arrays and materials bundle Flutter readiness gate summaries",
+        "DevEco/Hvigor build-log task readiness respects blockedByTaskId first-failure dependencies and reports triage_dependency_gap instead of premature ready_for_repair_review",
+        "DevEco/Hvigor build-log task readiness gate exposes triageDependencyGapTaskIds and triageDependencyBlockerTaskIds for local CI and handoff scripts",
+        "DevEco/Hvigor build-log task readiness gate exposes readyTaskIds, blockedTaskIds, ownerGapTaskIds, evidenceGapTaskIds and ownerAndEvidenceGapTaskIds for local CI and handoff scripts",
+        "Android validation task readiness gate exposes readyTaskIds, blockedTaskIds, ownerGapTaskIds, evidenceGapTaskIds and ownerAndEvidenceGapTaskIds for local CI and handoff scripts",
+        "DevEco/Hvigor build-log task owner/evidence gates expose unassignedTaskIds, placeholderTaskIds, staleTaskIds, openTaskIds, missingTaskEvidenceIds and blockedTaskIds for local CI and handoff scripts",
+        "React Native task owner gate exposes unassignedTaskIds, placeholderTaskIds, staleTaskIds and failedTaskIds for local CI and handoff scripts",
+        "React Native task evidence gate exposes openTaskIds, missingTaskEvidenceIds, placeholderTaskIds, blockedTaskIds, staleTaskIds and failedTaskIds for local CI and handoff scripts",
+        "React Native task readiness gate exposes readyTaskIds, blockedTaskIds, ownerGapTaskIds, evidenceGapTaskIds and ownerAndEvidenceGapTaskIds for local CI and handoff scripts",
+        "Android validation task owner/evidence gates expose unassignedTaskIds, placeholderTaskIds, staleTaskIds, openTaskIds, missingTaskEvidenceIds and blockedTaskIds for local CI and handoff scripts",
+        "Flutter task owner gate exposes unassignedTaskIds, placeholderTaskIds, staleTaskIds and failedTaskIds for local CI and handoff scripts",
+        "Flutter task evidence gate exposes openTaskIds, missingTaskEvidenceIds, placeholderTaskIds, blockedTaskIds, staleTaskIds and failedTaskIds for local CI and handoff scripts",
+        "Flutter task readiness gate exposes readyTaskIds, blockedTaskIds, ownerGapTaskIds, evidenceGapTaskIds and ownerAndEvidenceGapTaskIds for local CI and handoff scripts",
+        "ArkTS permission gap owner gate exposes unassignedGapIds, placeholderGapIds, staleGapIds and failedGapIds for local CI and handoff scripts",
+        "ArkTS permission gap evidence gate exposes openGapIds, missingGapEvidenceIds, placeholderGapIds, blockedGapIds, staleGapIds and failedGapIds for local CI and handoff scripts"
+      ],
+      "limits": [
+        "materials output is a checklist, not an app-store submission"
+      ],
+      "nextActions": [
+        "Keep ArkTS permission gap owner/evidence schemaVersion/projectPath contract, owner/evidence merge, evidenceRefs project-scope contract, gate gap ID arrays, readiness exports and bundle gates stable, Flutter task export, Flutter channel contract export, Flutter API surface additive fields, Flutter API surface review hints, Flutter API surface review closure metadata, review readiness exports and gate, task contract back-links, Flutter registration/target-device additive fields, Flutter owner/evidence schemaVersion/projectPath contracts, Flutter evidenceRefs project-scope contract, Flutter owner/evidence/readiness gates and readiness exports, RN task export, RN task owner/evidence schemaVersion/projectPath contracts, RN evidenceRefs project-scope contract, RN owner gate, RN evidence gate, RN owner/evidence/readiness exports, RN readiness gate state bucket task IDs, Flutter/React Native/ArkTS/DevEco/Hvigor/Android gate gap task ID summaries, DevEco/Hvigor build-log task v5 first-failure triage, duplicate grouping, owner handoff export, owner workload export, build-log owner gate, owner readiness export, build-log evidence gate, evidence readiness export, build-log task readiness export/gate, first-failure dependency gaps, blocker ID summaries, and readiness state bucket task ID summaries, Android validation task readiness export/gate and readiness state bucket task ID summaries, Android validation task owner/evidence schemaVersion and projectPath contracts, evidenceRefs project-scope contract, taskId key normalization, metadata normalization and gates, owner/evidence readiness exports, structured materials bundle gates, materials bundle schemas and bundle directory cleanliness contract stable before adding hosted collaboration or marketplace submission automation"
+      ]
+    },
+    {
+      "id": "team_ci_adoption",
+      "title": "Team CI adoption",
+      "status": "shipped",
+      "requires": {
+        "commands": [
+          "init",
+          "verify"
+        ]
+      },
+      "evidence": [
+        "init creates config/baseline/workflows; verify checks config, baseline, source coverage gate, workflows, and generated-file isolation"
+      ],
+      "limits": [
+        "CI templates are generated files, not managed hosting"
+      ],
+      "nextActions": [
+        "Add more CI providers only after current workflow contract stays stable"
+      ]
+    },
+    {
+      "id": "source_evidence_gate",
+      "title": "Source evidence gate",
+      "status": "shipped",
+      "requires": {
+        "commands": [
+          "sources",
+          "sources verify",
+          "sources coverage"
+        ],
+        "sourceCoverageGate": true
+      },
+      "evidence": [
+        "sources coverage reports source counts, field feedback coverage, and research task gaps"
+      ],
+      "limits": [
+        "evidence coverage is current to the bundled source registry review date"
+      ],
+      "nextActions": [
+        "Refresh sources when rules change or ecosystem feedback shifts"
+      ]
+    },
+    {
+      "id": "sarif_action_plan",
+      "title": "SARIF and action-plan outputs",
+      "status": "shipped",
+      "requires": {
+        "commands": [
+          "scan"
+        ]
+      },
+      "evidence": [
+        "scan supports --format sarif and --format action-plan"
+      ],
+      "limits": [
+        "SARIF/action-plan quality depends on finding evidence and remediation metadata"
+      ],
+      "nextActions": [
+        "Keep remediation owner/checklist/acceptance complete for each new rule"
+      ]
+    },
+    {
+      "id": "android_migration_inventory",
+      "title": "Android migration inventory",
+      "status": "partial",
+      "requires": {
+        "commands": [
+          "scan",
+          "materials"
+        ]
+      },
+      "evidence": [
+        "AndroidManifest permissions/components and Gradle dependencies are scanned; exported or intent-filter components produce migration review findings; ACTION_VIEW/BROWSABLE, scheme/host/path, and autoVerify intent filters produce deep-link/App Links migration signals; deep-link callback closure evidence gaps are scanned; Android WebView, JSBridge, navigation, file upload, download, storage/cookie and mixed-content source signals produce WebView migration signals; WebView migration closure evidence gaps are scanned; Android map SDK dependencies, MapView, getMapAsync, GoogleMap, Marker/Overlay, Camera/Viewport and map UI settings produce map SDK/MapView migration signals; map closure evidence gaps are scanned for lifecycle forwarding, ready/loaded callbacks, load-error fallback, Marker/Overlay verification, Camera/Viewport verification, offline/network fallback and target-device map matrix evidence; Android location permissions, foreground location services, Fused Location, LocationManager, continuous updates, high-accuracy config and geofencing produce location migration signals; Google Play services Location dependencies are classified by the SDK risk matrix instead of heuristic fallback; Firebase Analytics, Firebase Crashlytics and Google Mobile Ads dependencies are classified by the SDK risk matrix with analytics, crash reporting, ads, device identifier and advertising ID disclosure topics; local source usage of Firebase Analytics, Firebase Crashlytics and Google Mobile Ads APIs produces sdkRuntimeSignals for static handoff evidence, including consent/user-control signals for analytics consent, Crashlytics unsent reports and ads privacy controls; location closure evidence gaps are scanned for permission denial handling, precision fallback, provider/GMS fallback, result/error callbacks, update lifecycle cleanup, geofence event/error handling, battery/frequency governance and target-device location matrix evidence; Camera/READ_MEDIA permissions, Photo Picker/ActivityResult, system camera intents, CameraX, MediaStore, EXIF, and media dependencies produce camera/gallery/media picker migration signals; media picker closure evidence gaps are scanned; WorkManager, AlarmManager, JobScheduler, JobService, foreground service, boot reschedule, exact alarm, wake lock, battery optimization and WorkManager dependency signals produce background task scheduling migration signals; background-task closure evidence gaps are scanned for Worker results/retry/backoff, unique work idempotency, constraint fallback, exact-alarm denial fallback, PendingIntent cancellation/update, boot reschedule closure, foreground-service notification lifecycle, battery/Doze governance and target-device background-task matrix evidence; Bluetooth/NFC permissions, BLE/NFC hardware features, BluetoothAdapter, BluetoothLeScanner, BluetoothGatt, BluetoothSocket, NfcAdapter, NFC tag tech, BarcodeScanner, ML Kit, ZXing, and BLE dependencies produce device-capability migration signals; device-capability closure evidence gaps are scanned for permission/hardware fallback, BLE callback failures, GATT lifecycle, NFC error recovery, barcode result handling, and external device matrix evidence; USE_BIOMETRIC/USE_FINGERPRINT, BiometricPrompt, BiometricManager, AndroidKeyStore, KeyGenParameterSpec, user-auth-bound keys, EncryptedSharedPreferences, Tink and crypto primitive signals produce security/auth storage migration signals; security/auth closure evidence gaps are scanned for authentication callbacks, authenticator fallback, key lifecycle, key invalidation recovery, encrypted storage lifecycle, crypto test vectors, secure-storage error recovery, and target-device security matrix evidence; account login/OAuth SDK dependencies and login callback links produce account-auth migration signals; account/OAuth local closure evidence gaps are scanned; notification/push resilience closure evidence gaps are scanned for delivery signals, permission-state fallback, token lifecycle, message idempotency, offline retry/compensation, click payload validation and target-device notification/push matrix evidence; ACTION_SEND/ACTION_SEND_MULTIPLE, Sharesheet, EXTRA_STREAM, FileProvider and URI grants produce share-intent migration signals; share/Intent closure evidence gaps are scanned for no-target fallback, result/cancel handling, inbound payload parsing, URI grant lifecycle, MIME/size validation, multi-attachment handling and target-device share matrix evidence; Service/Receiver/Provider components produce background and callback migration review findings; notification permission, push components, and push SDK dependencies produce notification/push migration signals; Provider authorities, read/write permissions, URI grants, and path-permission declarations produce data-boundary migration signals; external storage permissions, Provider URI sharing, and file-oriented dependencies produce storage/file migration signals; storage/file read-write closure evidence gaps are scanned; Google Play Billing/BillingClient dependencies are classified as IAP commercial migration signals"
+      ],
+      "limits": [
+        "does not auto-convert Android code, execute SDK runtime flows, prove compliance, or guarantee HarmonyOS equivalents"
+      ],
+      "nextActions": [
+        "Expand SDK-specific migration rules"
+      ]
+    },
+    {
+      "id": "flutter_platform_channel_inventory",
+      "title": "Flutter plugin and Platform Channel inventory",
+      "status": "partial",
+      "requires": {
+        "commands": [
+          "scan",
+          "materials"
+        ]
+      },
+      "evidence": [
+        "pubspec.yaml dependencies, Dart MethodChannel/EventChannel/BasicMessageChannel/PlatformView usages, Dart channel API surface signals, API surface review hints, API surface review closure metadata/gate/readiness exports, root-level and nested ohos ArkTS/ETS implementation evidence, OHOS handler API surface signals, OHOS plugin registration signals, local target-device matrix evidence, flutter.platform_channel_inventory findings, flutterMigration.migrationTasks[], flutterMigration.channelContracts[], flutter-migration-tasks JSONL/CSV exports, flutter-channel-contracts JSONL/CSV exports with api_surface_matched/missing_ohos_api_surface/review_hints_found fields, Flutter task owner template/gate/readiness JSONL/CSV exports, Flutter task evidence template/gate/readiness JSONL/CSV exports, Flutter owner+evidence readiness JSONL/CSV exports and gate, installed smoke coverage and materials bundle files are covered"
+      ],
+      "limits": [
+        "does not run Flutter, DevEco/Hvigor, Gradle, Metro, Xcode, device tests, generate HarmonyOS plugin code, write back scanned projects, sign packages or submit apps"
+      ],
+      "nextActions": [
+        "Use real project feedback to expand Flutter API surface review closure categories while keeping local review metadata, gate, channel contract exports, registration/target-device additive fields, task owner/evidence schemas, readiness gate and exports stable"
+      ]
+    },
+    {
+      "id": "react_native_inventory",
+      "title": "React Native bridge and native module inventory",
+      "status": "partial",
+      "requires": {
+        "commands": [
+          "scan",
+          "materials"
+        ]
+      },
+      "evidence": [
+        "NativeModules, TurboModuleRegistry, requireNativeComponent, NativeEventEmitter, JS method calls, event listener names, native component render sites, Android @ReactMethod exports, iOS RCT_EXPORT_METHOD exports, JS-to-native bridge mapping gaps, handoff-ready migration tasks, JSONL/CSV task exports, local RN task owner templates, owner/team metadata merge, owner readiness JSONL/CSV exports, local RN task evidence templates, reviewer/evidenceRefs metadata merge, evidence readiness JSONL/CSV exports, owner+evidence readiness JSONL/CSV status boards, owner/evidence/readiness gate gap task ID arrays and materials bundle gate summaries are inventoried"
+      ],
+      "limits": [
+        "does not generate HarmonyOS RN modules"
+      ],
+      "nextActions": [
+        "Keep bridge method, event, native component, unresolved mapping gap, task owner, task evidence, owner/evidence readiness, gates, acceptance criteria, test matrix, local evidenceRefs boundary, and export schemas stable before adding HarmonyOS implementation planning"
+      ]
+    },
+    {
+      "id": "arkts_api_inventory",
+      "title": "ArkTS API and permission inventory",
+      "status": "partial",
+      "requires": {
+        "commands": [
+          "scan",
+          "materials"
+        ]
+      },
+      "evidence": [
+        "@ohos/@kit imports, sensitive API usage, permission mapping gaps, ArkTS account-auth materials handoff rows, ArkTS AccountKit account-auth closure validation gaps, ArkTS notification/push closure validation gaps, ArkTS WebView/ArkWeb closure validation gaps, ArkTS file/media closure validation gaps, ArkTS media picker closure validation gaps, ArkTS audio/microphone closure validation gaps, ArkTS network request closure validation gaps, ArkTS Bluetooth/BLE/NFC/barcode device-capability closure validation gaps, ArkTS IAP/Purchase Kit closure validation gaps, and ArkTS location closure validation gaps are detected, including microphone/audio capture API usage mapped to ohos.permission.MICROPHONE, @ohos.net.http/http.createHttp/httpRequest.request usage mapped to ohos.permission.INTERNET permission review gaps, @kit.AccountKit usage mapped to accountAuthChecklist[].arktsApiUsages[], missing token/session/backend/sign-out/revoke evidence mapped to sourceLanguage=arkts accountAuthValidationIssues[] plus accountAuthChecklist[].validationReview.issues[], @ohos.notificationManager/requestEnableNotification usage mapped to sourceLanguage=arkts notificationPushValidationIssues[] plus notification validationReview.issues[], @ohos.web.webview/WebviewController/Web usage mapped to sourceLanguage=arkts webViewValidationIssues[] plus WebView/ArkWeb validationReview.issues[] and validation tasks without Android WebView misclassification, @ohos.file.fs/@ohos.file.photoAccessHelper/photoAccessHelper.getPhotoAccessHelper/fs.openSync usage mapped to sourceLanguage=arkts storageFileValidationIssues[], arkts.storage_file_validation_evidence, storage validationReview.issues[] and storage_file validation tasks without Android storage misclassification, @ohos.multimedia.camera/@ohos.file.photoAccessHelper/camera.getCameraManager/photoAccessHelper.getPhotoAccessHelper usage mapped to sourceLanguage=arkts mediaPickerValidationIssues[], arkts.media_picker_validation_evidence, media validationReview.issues[] and media_picker validation tasks without Android media misclassification, @ohos.multimedia.audio/audio.getAudioManager usage mapped to sourceLanguage=arkts audioMicrophoneValidationIssues[], arkts.audio_microphone_validation_evidence, audio validationReview.issues[] and audio_microphone validation tasks, @ohos.net.http/http.createHttp/httpRequest.request usage mapped to sourceLanguage=arkts networkRequestValidationIssues[], arkts.network_request_validation_evidence, network validationReview.issues[] and network_request validation tasks, @ohos.bluetooth.ble/@ohos.bluetooth.connection/@ohos.nfc.tag/@kit.ScanKit usage mapped to sourceLanguage=arkts deviceCapabilityValidationIssues[], arkts.device_capability_validation_evidence, device-capability validationReview.issues[] and device_capability validation tasks without Android device-capability misclassification, @kit.IAPKit/iap.createPurchase usage mapped to sourceLanguage=arkts iapValidationIssues[], arkts.iap_validation_evidence, IAP validationReview.issues[], commercial checklist riskKind=arkts_iap_api and iap validation tasks without Android BillingClient misclassification, and @ohos.geoLocationManager/geoLocationManager.getCurrentLocation usage mapped to sourceLanguage=arkts locationValidationIssues[], arkts.location_validation_evidence, location validationReview.issues[] and location validation tasks without Android location misclassification",
+        "materials exports ArkTS permission mapping gaps as arkts-permission-gaps-jsonl and arkts-permission-gaps-csv with stable gapId, schema/version, evidence, missing permissions, local handoff actions, owner fields, evidence closure fields and offline/no-auth/no-writeback boundaries, plus arkts-permission-gap-owners.v1 and arkts-permission-gap-evidence.v1 templates, owner/evidence metadata merge, owner/evidence gate gap ID arrays, arkts-permission-gap-owner-readiness and arkts-permission-gap-evidence-readiness JSONL/CSV exports and materials bundle gate summaries"
+      ],
+      "limits": [
+        "does not type-check ArkTS or verify runtime permission prompts"
+      ],
+      "nextActions": [
+        "Expand API categories and permission mapping coverage"
+      ]
+    },
+    {
+      "id": "deveco_structure",
+      "title": "DevEco/Hvigor structure review",
+      "status": "partial",
+      "requires": {
+        "commands": [
+          "scan",
+          "materials"
+        ]
+      },
+      "evidence": [
+        "build-profile srcPath, module.json5 presence, module name matching, undeclared modules, exported DevEco/Hvigor build-log failures, build-log repair handoff tasks, owner workload summaries, build-log task owner readiness, build-log task evidence readiness and build-log task repair-readiness status boards are checked, including task, module, resource, signing, dependency, SDK/toolchain, compile/syntax and artifact packaging categories",
+        "build-profile signingConfig/signingConfigs are treated as signing configuration evidence rather than account-auth sign-in evidence",
+        "build-log repair-readiness gates expose dependency blocker task IDs without running DevEco Studio or Hvigor",
+        "build-log repair-readiness gates expose ready, blocked, owner gap, evidence gap and owner+evidence gap task ID buckets for scripts"
+      ],
+      "limits": [
+        "does not launch DevEco Studio or run Hvigor builds"
+      ],
+      "nextActions": [
+        "Expand build-log categories and keep log ingestion, repair handoff tasks, owner readiness, evidence readiness, repair-readiness status boards and readiness state bucket task IDs tied to existing local files"
+      ]
+    },
+    {
+      "id": "deveco_plugin",
+      "title": "DevEco Studio plugin",
+      "status": "planned",
+      "requires": {},
+      "evidence": [
+        "backlog marks plugin as P2 after CLI core"
+      ],
+      "limits": [
+        "not shipped in this package"
+      ],
+      "nextActions": [
+        "Reuse CLI manifest, roadmap, scan, materials, and sources contracts in plugin UI"
+      ]
+    },
+    {
+      "id": "team_history",
+      "title": "Team history and multi-project analytics",
+      "status": "partial",
+      "requires": {
+        "commands": [
+          "compare",
+          "history",
+          "portfolio"
+        ]
+      },
+      "evidence": [
+        "compare provides pairwise diffs; history provides local report sequence indexing; portfolio provides local cross-project aggregation, owners template generation, optional owner metadata with schemaVersion, current historiesDir binding, trimmed projectId keys, blank/duplicate projectId invalid_config, trimmed owner/team fields, and missing/blank team gate coverage, placeholder/stale owner mapping audit, owner readiness gate, owner readiness handoff items with stable handoff IDs, owner readiness JSONL/CSV exports, owner workload summaries, owner workload JSONL/CSV exports, CSV/JSONL project exports, and local handoff bundle export with owner workload files plus repeat-write refusal, --force known-file rewrite, and dirty-directory refusal; baseline still supports single-run gating"
+      ],
+      "limits": [
+        "no hosted storage, hosted dashboard, users, roles, or shared team workspace"
+      ],
+      "nextActions": [
+        "Add hosted collaboration only after the local portfolio owners schemaVersion/historiesDir/projectId contract, owner/team readiness contract, template, placeholder/stale owner audit, owner readiness gate, owner readiness handoff IDs, owner readiness exports, owner workload exports, bundle manifest, bundle directory cleanliness contract and export contracts stay stable"
+      ]
+    },
+    {
+      "id": "web_api_saas",
+      "title": "Web/API/SaaS surface",
+      "status": "planned",
+      "requires": {},
+      "evidence": [
+        "README states Web/API should come after CLI/rules"
+      ],
+      "limits": [
+        "not shipped; no server, auth, billing, dashboard, or API service"
+      ],
+      "nextActions": [
+        "Build only after CLI contracts are stable enough to serve as backend API contracts"
+      ]
+    }
+  ],
+  "knownLimits": [
+    "roadmap does not run npm test, npm pack, release smoke, release:check, DevEco Studio, Gradle, npm install, Flutter builds, or device tests",
+    "scanner reads local files only and does not compile ArkTS or execute app runtime flows",
+    "materials output prepares migration/submission checklists and static SDK source signals but does not execute SDKs, submit apps, prove compliance or bypass review",
+    "hosted team dashboards, users, roles, shared workspaces, DevEco plugin, and Web/API/SaaS are not shipped in this CLI package",
+    "source coverage proves current rule evidence coverage, not future ecosystem completeness or latest marketplace policy"
+  ],
+  "nextMilestones": [
+    {
+      "id": "product_status_metadata",
+      "priority": "P0",
+      "title": "Keep product status metadata machine-auditable",
+      "acceptance": "roadmap derives shipped/partial/planned status from packaged product metadata and static release evidence"
+    },
+    {
+      "id": "rule_depth_android_arkts_rn",
+      "priority": "P0",
+      "title": "Expand Android, ArkTS, React Native, and dependency rules beyond first inventories",
+      "acceptance": "scan and materials cover more source patterns while preserving sourceRefs and regression tests"
+    },
+    {
+      "id": "project_diff_history",
+      "priority": "P1",
+      "title": "Stabilize cross-project history, owners template, owner readiness exports, workload exports, and handoff bundles",
+      "acceptance": "portfolio owners schemaVersion/historiesDir/projectId contract, owner/team readiness contract, owners template, placeholder/stale owner audit, owner readiness gate, owner readiness handoff items with stable handoff IDs, owner readiness CSV/JSONL exports, owner workload JSONL/CSV exports, bundle manifest, bundle directory cleanliness contract, CSV and JSONL project outputs remain importable by spreadsheets and scripts while preserving scan and history report contracts"
+    },
+    {
+      "id": "deveco_ci_integrations",
+      "priority": "P1",
+      "title": "Deepen DevEco and CI integrations",
+      "acceptance": "plugin or workflow integrations reuse CLI scanner/rules contracts without duplicating product logic"
+    },
+    {
+      "id": "web_api_after_cli",
+      "priority": "P2",
+      "title": "Add Web/API/SaaS only after CLI contracts stay stable",
+      "acceptance": "hosted surfaces consume the same manifest, roadmap, scan, materials, and sources contracts"
+    }
+  ]
+}

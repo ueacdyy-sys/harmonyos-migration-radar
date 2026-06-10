@@ -1,0 +1,478 @@
+# ACCEPTANCE CRITERIA
+
+项目完成必须满足以下条件。
+
+## A. SDD 文件
+
+- `SPEC.md` 存在并定义产品、命令契约、输入输出。
+- `REQUIREMENTS.md` 存在并列出功能/非功能需求。
+- `ACCEPTANCE_CRITERIA.md` 存在并可作为验收清单。
+- `ARCHITECTURE.md` 存在并描述模块边界。
+- `RULE_MODEL.md` 存在并描述规则 schema。
+- `TEST_PLAN.md` 存在并描述测试矩阵。
+- `data/source-registry.json` 存在并登记规则来源。
+
+## B. CLI
+
+- `harmonyos-radar --help` 可运行。
+- `harmonyos-radar -h` 可运行。
+- `harmonyos-radar --version` 可运行并与 `package.json` 一致。
+- `harmonyos-radar -V` 可运行并与 `package.json` 一致。
+- `harmonyos-radar version --json` 可运行并输出机器可读版本摘要。
+- `harmonyos-radar doctor --json` 可运行。
+- `harmonyos-radar doctor --json` 输出 `packageName`、`bin`、`version`、`ruleCount`、`sourceCount`、`runtime`、`summary` 和 `checks[]`。
+- `harmonyos-radar doctor --json` 检查 CLI 入口、包元数据、包文件边界、CHANGELOG 顶部版本、发布门禁声明、运行必需路径、SDD 文档、规则库、来源注册表和来源覆盖门禁；健康时 `ok = true` 且 `summary.failed = 0`。
+- `harmonyos-radar manifest --json` 可运行，并输出包边界、命令面、发布门禁和来源证据门禁状态。
+- `harmonyos-radar manifest --json` 输出规则覆盖摘要，包含 severity、area、impact、high/critical 数量和规则 ID 分组。
+- `harmonyos-radar roadmap --json` 可运行，并输出当前产品能力、发布门禁、已知边界和下一阶段路线。
+- `harmonyos-radar roadmap --format markdown --out <file>` 可运行。
+- `data/product-roadmap.json` 必须随包发布，作为 `roadmap` 的能力、限制和里程碑元数据源。
+- `roadmap --json` 输出 `offline = true`、`authRequired = false`、`productStatus`、`releaseReadiness`、`capabilities[]`、`statusSummary`、`knownLimits[]` 和 `nextMilestones[]`。
+- `roadmap --json` 的 `productStatus.source` 必须等于 `data/product-roadmap.json`，并输出 schemaVersion、reviewedAt、capabilityCount、milestoneCount 和 requiredCapabilityIds。
+- `roadmap --json` 必须区分 `shipped`、`partial` 和 `planned` 能力，不能把 DevEco 插件或 Web/API/SaaS 伪装成已上线能力。
+- `roadmap --json` 只能报告静态门禁定义和当前静态证据，不能声称本次命令已经执行 `npm test`、`npm pack`、release smoke 或 `release:check`。
+- `harmonyos-radar profile <projectPath> --json` 可运行，并从真实文件自动输出项目画像，不要求用户手填画像。
+- `harmonyos-radar profile <projectPath> --format markdown --out <file>` 可运行。
+- `profile --json` 输出 `manualInputRequired = false`、技术栈、决策面、证据、风险快照和下一步命令。
+- `harmonyos-radar compare <baseReport.json> <currentReport.json> --json` 可运行，并输出新增、仍存在和已解决 findings。
+- `harmonyos-radar compare <baseReport.json> <currentReport.json> --format markdown --out <file>` 可运行。
+- `compare --fail-on high` 只基于新增 high/critical 风险返回退出码 2；相同报告对比必须返回 0。
+- `harmonyos-radar history <reportsDir> --json` 可运行，并输出本地报告序列、连续 transition 和最新回归门禁。
+- `harmonyos-radar history <reportsDir> --format markdown --out <file>` 可运行。
+- `history --fail-on high` 只基于最新 transition 的新增 high/critical 风险返回退出码 2。
+- `harmonyos-radar portfolio <historiesDir> --json` 可运行，并输出多项目历史聚合、风险排序、最新回归项目和重复新增规则。
+- `harmonyos-radar portfolio <historiesDir> --owners-template --json` 可运行，并从 history JSON 文件名生成可编辑 owners 模板。
+- `harmonyos-radar portfolio <historiesDir> --owners-template --out <file>` 可运行，写出的模板可被 `--owners <file>` 读取。
+- `portfolio-owners.json`、`portfolio-owners-template.json`、`flutter-migration-tasks.jsonl`、`flutter-migration-tasks.csv`、`flutter-channel-contracts.jsonl`、`flutter-channel-contracts.csv`、`flutter-api-surface-review.json`、`flutter-api-surface-review-template.json`、`flutter-api-surface-review-readiness.jsonl`、`flutter-api-surface-review-readiness.csv`、`flutter-task-owners.json`、`flutter-task-owners-template.json`、`flutter-task-owner-readiness.jsonl`、`flutter-task-owner-readiness.csv`、`flutter-task-evidence.json`、`flutter-task-evidence-template.json`、`flutter-task-evidence-readiness.jsonl`、`flutter-task-evidence-readiness.csv`、`deveco-build-log-tasks.jsonl`、`deveco-build-log-tasks.csv`、`deveco-build-log-owner-workload.jsonl`、`deveco-build-log-owner-workload.csv`、`deveco-build-log-task-owners.json`、`deveco-build-log-task-owners-template.json`、`deveco-build-log-task-owner-readiness.jsonl`、`deveco-build-log-task-owner-readiness.csv`、`deveco-build-log-task-evidence.json`、`deveco-build-log-task-evidence-template.json`、`deveco-build-log-task-evidence-readiness.jsonl`、`deveco-build-log-task-evidence-readiness.csv`、`deveco-build-log-task-readiness.jsonl`、`deveco-build-log-task-readiness.csv`、`android-validation-task-readiness.jsonl`、`android-validation-task-readiness.csv`、`android-validation-task-owners.json`、`android-validation-task-owners-template.json`、`android-validation-task-owner-readiness.jsonl`、`android-validation-task-owner-readiness.csv`、`android-validation-task-evidence.json`、`android-validation-task-evidence-template.json`、`android-validation-task-evidence-readiness.jsonl` 和 `android-validation-task-evidence-readiness.csv` 都属于生成产物边界，后续 scan、verify、manifest 和 release smoke 不得把它们当成业务源码、材料或根目录污染。
+- `harmonyos-radar portfolio <historiesDir> --owners <owners.json> --json` 可运行，并把负责人、团队、阶段、优先级、仓库和备注合并到项目输出，同时输出 `ownerWorkload[]` 负责人/未分配项目负载摘要和 `ownerReadinessItems[]` 交接缺口清单。
+- `portfolio --owners <owners.json>` 必须要求 owners 文件声明 `schemaVersion = "portfolio-owners.v1"` 且 `historiesDir` 匹配当前 `portfolio <historiesDir>`；缺失或错误 schemaVersion，以及缺失、空白、非字符串或错目录 `historiesDir` 必须返回稳定 `invalid_config`，带前后空白但匹配当前目录的 `historiesDir` 必须被接受。
+- `portfolio --owners <owners.json>` 必须 trim `projects` key 中的 projectId；带前后空白的真实 projectId 必须能匹配当前 portfolio 项目且不计入 stale，空白 projectId 或 trim 后重复 projectId 必须返回稳定 `invalid_config`。
+- `portfolio --owners <owners.json>` 必须 trim owner/team/status/priority/repo/notes 字符串；只有真实 owner 和真实 team 同时存在时才计入 `assignedProjectCount`，缺 team、空白 owner/team 或 `TODO_*` 占位必须进入未分配 owner readiness 缺口。
+- `portfolio --owners <owners.json>` 必须在 `summary.ownerCoverage.staleProjectIds[]` 暴露 owners 文件中不再匹配当前 histories 的项目 ID，不能静默忽略。
+- `portfolio --owners <generated-template.json>` 必须把 `TODO_OWNER` / `TODO_TEAM` 识别为 placeholder，进入 `summary.ownerCoverage.placeholderProjectIds[]` 和未分配 workload，不能计入 `assignedProjectCount`。
+- `portfolio --fail-on-owner-gaps` 必须在缺 owners 文件、存在未分配、placeholder 或 stale 映射时返回退出码 2，并输出 `ownerGate.ok = false`。
+- `portfolio --fail-on-owner-gaps` 失败时必须输出对应 `ownerReadinessItems[]`，并用 `type` 区分 `missing_owners_file`、`unassigned_project`、`placeholder_owner` 和 `stale_owner_mapping`。
+- 每个 `ownerReadinessItems[]` 条目必须输出稳定 `handoffId = owner-readiness:<type>:<projectId>`，用于本地重复导出去重。
+- `portfolio --owners <complete-owners.json> --fail-on-owner-gaps` 必须在所有当前项目都有真实 owner/team 且没有 stale key 时返回 0，并输出 `ownerGate.ok = true`。
+- `harmonyos-radar portfolio <historiesDir> --format markdown --out <file>` 可运行。
+- `harmonyos-radar portfolio <historiesDir> --format jsonl --out <file>` 可运行，并输出一行一个项目的项目级记录。
+- `harmonyos-radar portfolio <historiesDir> --format csv --out <file>` 可运行，并输出可导入表格的项目级 CSV。
+- `harmonyos-radar portfolio <historiesDir> --format owner-workload-jsonl --out <file>` 可运行，并输出一行一个 owner/unassigned 负载桶。
+- `harmonyos-radar portfolio <historiesDir> --format owner-workload-csv --out <file>` 可运行，并输出可导入表格的一行一个 owner/unassigned 负载桶 CSV。
+- `harmonyos-radar portfolio <historiesDir> --format owner-readiness-jsonl --out <file>` 可运行，并输出一行一个 owner 交接缺口，包含 stale owner mapping。
+- `harmonyos-radar portfolio <historiesDir> --format owner-readiness-csv --out <file>` 可运行，并输出可导入表格的一行一个 owner 交接缺口 CSV。
+- owner-readiness JSONL/CSV 必须包含 `handoffId` 字段；项目级 JSONL/CSV 必须在当前项目有交接缺口时包含 `ownerReadinessId`。
+- owner-workload JSONL/CSV 必须包含 `recordType = "owner_workload"`，并保留 `ownerKey`、项目数、风险摘要、团队、状态/优先级分布和 `projectIds`；JSONL 必须保留结构化 `byStatus`/`byPriority` 对象，CSV 必须把分布扁平化为稳定 `key:value` 单元格。
+- `harmonyos-radar portfolio <historiesDir> --owners <owners.json> --bundle-out <dir>` 可运行，并在指定目录写出 `portfolio.json`、`portfolio.md`、`portfolio.jsonl`、`portfolio.csv`、`portfolio-owner-workload.jsonl`、`portfolio-owner-workload.csv`、`portfolio-owner-readiness.jsonl`、`portfolio-owner-readiness.csv` 和 `portfolio-bundle-manifest.json`。
+- `portfolio-bundle-manifest.json` 必须包含 `schemaVersion = "portfolio-bundle.v1"`、`recordType = "portfolio_handoff_bundle"`、文件清单、风险门禁、owner readiness 门禁、交接缺口数量以及 offline/no-auth/no-writeback 边界。
+- `portfolio --bundle-out <dir>` 默认必须拒绝写入已有 bundle 文件的目录；加 `--force` 只能覆盖已知 bundle 文件；目录含无关文件、子目录或非普通文件时必须失败且不得删除无关内容。
+- `portfolio --fail-on high` 只基于各项目最新 transition 的新增 high/critical 风险返回退出码 2。
+- JSON 模式下的参数、命令、规则、配置和路径错误输出稳定 `{ ok: false, error: { code, message } }`，stdout 可解析，stderr 不混入人类日志。
+- `scan <projectPath> --json` 被管道消费者提前关闭 stdout 时返回 0，stderr 不泄漏 `EPIPE`、`ECONNRESET`、`ERR_STREAM_DESTROYED`、broken pipe 或 Node.js 栈。
+- `harmonyos-radar init <projectPath> --json` 可运行。
+- `harmonyos-radar init <projectPath> --ci github --json` 可运行并生成 GitHub Actions 工作流。
+- `harmonyos-radar init <projectPath> --ci gitee --json` 可运行并生成 Gitee Go 工作流。
+- 生成的 CI 工作流会产出 JSON、action-plan 和 SARIF 三类扫描产物。
+- `harmonyos-radar scan <projectPath> --json` 可运行。
+- `harmonyos-radar scan <projectPath> --format markdown --out <file>` 可运行。
+- `harmonyos-radar scan <projectPath> --format sarif --out <file>` 可运行。
+- `harmonyos-radar scan <projectPath> --format action-plan --out <file>` 可运行。
+- `harmonyos-radar rules --json` 可运行。
+- `harmonyos-radar sources --json` 可运行。
+- `harmonyos-radar sources verify --json` 可运行。
+- `harmonyos-radar sources coverage --json` 可运行。
+- `harmonyos-radar sources coverage --json --fail-on-gaps` 可运行，当前规则集返回 0。
+- `harmonyos-radar sources coverage --format markdown --out <file>` 可运行。
+- `harmonyos-radar explain <ruleId> --json` 可运行。
+- `harmonyos-radar explain <ruleId> --format markdown --out <file>` 可运行。
+- `harmonyos-radar materials <projectPath> --json` 可运行。
+- `harmonyos-radar materials <projectPath> --format markdown --out <file>` 可运行。
+- `harmonyos-radar materials <projectPath> --format react-native-tasks-jsonl --out <file>` 可运行，并输出一行一个 RN 桥接迁移任务。
+- `harmonyos-radar materials <projectPath> --format react-native-tasks-csv --out <file>` 可运行，并输出可导入表格的一行一个 RN 桥接迁移任务 CSV。
+- `harmonyos-radar materials <projectPath> --react-native-task-owners-template --out <file>` 可运行，并输出当前 RN migration task 的本地 owner 模板。
+- `harmonyos-radar materials <projectPath> --react-native-task-owners <owners.json> --json --fail-on-react-native-task-owner-gaps` 可运行；placeholder、缺 team 或 stale 映射返回 2，全部真实 owner/team 补齐时返回 0。
+- `harmonyos-radar materials <projectPath> --format react-native-task-owner-readiness-jsonl|react-native-task-owner-readiness-csv --react-native-task-owners <owners.json> --out <file>` 可运行，并输出一行一个 RN owner 交接缺口。
+- `harmonyos-radar materials <projectPath> --react-native-task-evidence-template --out <file>` 可运行，并输出当前 RN migration task 的本地 evidence 模板。
+- `harmonyos-radar materials <projectPath> --react-native-task-evidence <evidence.json> --json --fail-on-react-native-task-evidence-gaps` 可运行；placeholder、空白 reviewer、blocked/open/failed 或 stale 映射返回 2，全部真实 reviewer/evidenceRefs 且 `status = done`、`result = passed` 时返回 0。
+- `harmonyos-radar materials <projectPath> --format react-native-task-evidence-readiness-jsonl|react-native-task-evidence-readiness-csv --react-native-task-evidence <evidence.json> --out <file>` 可运行，并输出一行一个 RN evidence 交接缺口。
+- `harmonyos-radar materials <projectPath> --format react-native-task-readiness-jsonl|react-native-task-readiness-csv --react-native-task-owners <owners.json> --react-native-task-evidence <evidence.json> --out <file>` 可运行，并输出一行一个 RN task owner/evidence 合并就绪状态。
+- `harmonyos-radar materials <projectPath> --react-native-task-owners <owners.json> --react-native-task-evidence <evidence.json> --json --fail-on-react-native-task-readiness-gaps` 可运行；缺 owner/evidence、缺真实 team、partial 或 blocked evidence 返回 2，全部 ready 时返回 0。
+- `harmonyos-radar materials <projectPath> --format deveco-build-log-tasks-jsonl --out <file>` 可运行，并输出一行一个 DevEco/Hvigor 构建日志修复交接任务。
+- `harmonyos-radar materials <projectPath> --format deveco-build-log-tasks-csv --out <file>` 可运行，并输出可导入表格的一行一个 DevEco/Hvigor 构建日志修复交接任务 CSV。
+- `harmonyos-radar materials <projectPath> --format deveco-build-log-owner-workload-jsonl --out <file>` 可运行，并输出一行一个 DevEco/Hvigor 构建日志 owner lane 负载桶。
+- `harmonyos-radar materials <projectPath> --format deveco-build-log-owner-workload-csv --out <file>` 可运行，并输出可导入表格的一行一个 DevEco/Hvigor 构建日志 owner lane 负载桶 CSV。
+- `harmonyos-radar materials <projectPath> --build-log-task-owners-template --out <file>` 可运行，并输出当前 build-log 任务的本地 owner 模板。
+- `harmonyos-radar materials <projectPath> --build-log-task-owners <owners.json> --json --fail-on-build-log-task-owner-gaps` 可运行，placeholder、缺 team 或 stale 映射返回 2，全部真实 owner/team 补齐时返回 0。
+- `devecoBuildLogTaskOwnerGate` 必须输出 `unassignedTaskIds[]`、`placeholderTaskIds[]`、`staleTaskIds[]` 和 `failedTaskIds[]`；template、ready、missing/blank owner/team、partial/stale 和安装后 release smoke 路径都必须有稳定数组字段。
+- `harmonyos-radar materials <projectPath> --format deveco-build-log-task-owner-readiness-jsonl|deveco-build-log-task-owner-readiness-csv --build-log-task-owners <owners.json> --out <file>` 可运行，并输出一行一个 build-log owner 交接缺口。
+- `harmonyos-radar materials <projectPath> --build-log-task-evidence-template --out <file>` 可运行，并输出当前 build-log 任务的本地修复证据模板。
+- `harmonyos-radar materials <projectPath> --build-log-task-evidence <evidence.json> --json --fail-on-build-log-task-evidence-gaps` 可运行，placeholder、blocked/open/failed 或 stale 映射返回 2，全部真实 reviewer/evidenceRefs 且 `status = done`、`result = passed` 时返回 0。
+- `devecoBuildLogTaskEvidenceGate` 必须输出 `openTaskIds[]`、`missingTaskEvidenceIds[]`、`placeholderTaskIds[]`、`blockedTaskIds[]`、`staleTaskIds[]` 和 `failedTaskIds[]`；template、ready、partial/blocked/stale 和安装后 release smoke 路径都必须有稳定数组字段。
+- `harmonyos-radar materials <projectPath> --format deveco-build-log-task-evidence-readiness-jsonl|deveco-build-log-task-evidence-readiness-csv --build-log-task-evidence <evidence.json> --out <file>` 可运行，并输出一行一个 build-log 修复证据缺口。
+- `harmonyos-radar materials <projectPath> --format deveco-build-log-task-readiness-jsonl|deveco-build-log-task-readiness-csv --build-log-task-owners <owners.json> --build-log-task-evidence <evidence.json> --out <file>` 可运行，并输出一行一个当前 build-log 修复任务的 owner/evidence 合并就绪状态。
+- `harmonyos-radar materials <projectPath> --build-log-task-owners <owners.json> --build-log-task-evidence <evidence.json> --json --fail-on-build-log-task-readiness-gaps` 可运行，缺 owner/evidence 文件、缺真实 team、partial/blocked 元数据或 `blockedByTaskId` 前置任务未 ready 时返回 2，全部真实 owner/team、reviewer/evidenceRefs、`status = done`、`result = passed` 且前置任务 ready 时返回 0，并输出 `devecoBuildLogTaskReadinessGate`、`triageDependencyGapTaskIds[]` 和 `triageDependencyBlockerTaskIds[]`。
+- `harmonyos-radar scan examples/flutter-hybrid --json` 可运行，并输出 Flutter stack、`flutter.channelUsages[]`、`flutter.channelApiUsages[]`、`flutter.ohosImplementations[]`、`flutter.ohosApiHandlers[]`、`flutter.pluginRegistrationSignals[]` 和 `flutter.platform_channel_inventory` finding。
+- `harmonyos-radar materials examples/flutter-hybrid --json` 可运行，并输出 `flutterMigration.migrationTasks[]`、`flutterMigration.channelContracts[]`、`summary.flutterMigrationTaskCount`、`summary.flutterMigrationGapTaskCount`、`summary.flutterMigrationReadyTaskCount`、`summary.flutterChannelContractCount`、`summary.flutterChannelContractReadyCount`、`summary.flutterChannelContractGapCount`、`summary.flutterChannelRegistrationReadyCount`、`summary.flutterChannelRegistrationGapCount`、`summary.flutterTargetDeviceEvidenceReadyCount`、`summary.flutterTargetDeviceEvidenceGapCount`、`summary.flutterApiSurfaceReadyCount`、`summary.flutterApiSurfaceGapCount`、`summary.flutterApiSurfaceReviewHintCount`、`summary.flutterApiSurfaceCapabilityHintCount`、`summary.flutterApiSurfacePrivacyTopicHintCount`、`summary.flutterChannelUsageCount`、`summary.flutterChannelApiUsageCount`、`summary.flutterPlatformViewCount` 和 OHOS evidence / OHOS API handler 计数。
+- `harmonyos-radar materials examples/flutter-hybrid --format flutter-migration-tasks-jsonl --out <file>` 可运行，并输出一行一个 Flutter 插件 / Platform Channel 迁移任务，行内保留 `recordType = "flutter_migration_task"`、`schemaVersion = "flutter-migration-task.v1"`、稳定 taskId、status、OHOS evidence refs、`apiSurfaceReady`、`apiSurfaceState`、`dartApiSurfaceRefs[]`、`ohosApiSurfaceRefs[]`、`apiSurfaceReviewState`、`apiSurfaceCapabilityHints[]`、`apiSurfacePrivacyTopicHints[]`、`apiSurfaceReviewActions[]` 和 offline/no-auth/no-writeback 边界。
+- `harmonyos-radar materials examples/flutter-hybrid --format flutter-migration-tasks-csv --out <file>` 可运行，并输出可导入表格的一行一个 Flutter 插件 / Platform Channel 迁移任务 CSV。
+- `harmonyos-radar materials examples/flutter-hybrid --format flutter-channel-contracts-jsonl --out <file>` 可运行，并输出一行一个 `flutter_channel_contract`，`schemaVersion = "flutter-channel-contract.v1"`，包含 `contractId`、`contractState`、`implementationReady`、`registrationReady`、`registrationState`、`registrationSignals[]`、`targetDeviceEvidenceReady`、`targetDeviceReviewState`、`apiSurfaceApplicable`、`apiSurfaceReady`、`apiSurfaceState`、`dartApiSurface[]`、`ohosApiSurface[]`、`apiSurfaceMissingMethods[]`、`apiSurfaceReviewState`、`apiSurfaceCapabilityHints[]`、`apiSurfacePrivacyTopicHints[]`、`apiSurfaceReviewActions[]`、Dart evidence、OHOS evidence refs、reviewChecklist、testMatrix 和 offline/no-auth/no-writeback 边界。
+- `harmonyos-radar materials examples/flutter-hybrid --format flutter-channel-contracts-csv --out <file>` 可运行，并输出可导入表格的一行一个 Flutter channel contract CSV，至少覆盖 ready/missing OHOS implementation、registration signals found、missing target-device evidence、`api_surface_matched`、`missing_ohos_api_surface`、`review_hints_found`、能力 hint 和隐私主题 hint 状态。
+- `harmonyos-radar materials examples/flutter-hybrid --flutter-api-surface-review-template --out <file>` 可运行，并输出 `schemaVersion = "flutter-api-surface-review.v1"`、当前 `projectPath`、当前 reviewCount 和每个需复核 channel contract 的 TODO reviewer、evidenceRefs、permissionConclusion 与 privacyConclusion 占位。
+- `harmonyos-radar materials examples/flutter-hybrid --flutter-api-surface-review <review.json> --json --fail-on-flutter-api-surface-review-gaps` 可运行；缺 review 文件、模板占位、空白 reviewer、空白 permission/privacy conclusion、blocked 或 stale 映射必须返回 2，全部真实 reviewer/evidenceRefs 且 `status = done` / `result = passed` / permissionConclusion / privacyConclusion 补齐时必须返回 0。
+- `materials --flutter-api-surface-review <review.json>` 对 wrong schema、wrong projectPath、URL、绝对路径或越出项目的 `evidenceRefs[]` 必须返回稳定 `invalid_config`。
+- `flutterApiSurfaceReviewGate` 必须输出 `scope = "flutter_api_surface_permission_privacy_review"`、`openReviewIds[]`、`missingReviewIds[]`、`placeholderReviewIds[]`、`blockedReviewIds[]`、`staleReviewIds[]` 和 `failedReviewIds[]`。
+- `harmonyos-radar materials examples/flutter-hybrid --format flutter-api-surface-review-readiness-jsonl|flutter-api-surface-review-readiness-csv --flutter-api-surface-review <review.json> --out <file>` 可运行，并输出一行一个 `flutter_api_surface_review_readiness_item`，`schemaVersion = "flutter-api-surface-review-readiness.v1"`。
+- 临时复制 Flutter 样例并加入本地 `flutter-channel-target-device-matrix.md` 后，`scan --json` 必须输出 `flutter.targetDeviceEvidence[]`，`materials --json` 必须把 MethodChannel 或 PlatformView 的 `targetDeviceEvidenceReady` 标为 true；该验证只证明本地材料存在，不运行真机。
+- `harmonyos-radar materials examples/flutter-hybrid --flutter-task-owners-template --out <file>` 可运行，并输出 `schemaVersion = "flutter-task-owners.v1"`、当前 `projectPath`、当前 taskCount 和每个 Flutter migration task 的 `TODO_OWNER` / `TODO_TEAM` 占位。
+- `harmonyos-radar materials examples/flutter-hybrid --flutter-task-owners <owners.json> --json --fail-on-flutter-task-owner-gaps` 可运行，template placeholder、缺 team 或 stale owner 映射必须返回 2，全部真实 owner/team 补齐时必须返回 0。
+- `flutterTaskOwnerGate` 必须输出 `scope = "flutter_task_owner_readiness"`、`unassignedTaskIds[]`、`placeholderTaskIds[]`、`staleTaskIds[]` 和 `failedTaskIds[]`。
+- `harmonyos-radar materials examples/flutter-hybrid --format flutter-task-owner-readiness-jsonl --flutter-task-owners <owners.json> --out <file>` 可运行，并输出一行一个 `flutter_task_owner_readiness_item`，`schemaVersion = "flutter-task-owner-readiness.v1"`，稳定 `handoffId = "flutter-owner-readiness:<type>:<taskId>"`。
+- `harmonyos-radar materials examples/flutter-hybrid --format flutter-task-owner-readiness-csv --flutter-task-owners <owners.json> --out <file>` 可运行，并输出可导入表格的一行一个 Flutter owner 交接缺口 CSV。
+- `materials --flutter-task-owners <owners.json>` 对 wrong schema 或 wrong projectPath 必须返回稳定 `invalid_config`。
+- `harmonyos-radar materials examples/flutter-hybrid --flutter-task-evidence-template --out <file>` 可运行，并输出 `schemaVersion = "flutter-task-evidence.v1"`、当前 `projectPath`、当前 taskCount 和每个 Flutter migration task 的 `TODO_REVIEWER` / `TODO_EVIDENCE_REF` 占位。
+- `harmonyos-radar materials examples/flutter-hybrid --flutter-task-evidence <evidence.json> --json --fail-on-flutter-task-evidence-gaps` 可运行，template placeholder、空白 reviewer、blocked task 或 stale evidence 映射必须返回 2，全部真实 reviewer/evidenceRefs 且 `status = done` / `result = passed` 补齐时必须返回 0。
+- `flutterTaskEvidenceGate` 必须输出 `scope = "flutter_task_evidence_closure"`、`openTaskIds[]`、`missingTaskEvidenceIds[]`、`placeholderTaskIds[]`、`blockedTaskIds[]`、`staleTaskIds[]` 和 `failedTaskIds[]`。
+- `harmonyos-radar materials examples/flutter-hybrid --format flutter-task-evidence-readiness-jsonl --flutter-task-evidence <evidence.json> --out <file>` 可运行，并输出一行一个 `flutter_task_evidence_readiness_item`，`schemaVersion = "flutter-task-evidence-readiness.v1"`。
+- `harmonyos-radar materials examples/flutter-hybrid --format flutter-task-evidence-readiness-csv --flutter-task-evidence <evidence.json> --out <file>` 可运行，并输出可导入表格的一行一个 Flutter evidence 交接缺口 CSV。
+- `materials --flutter-task-evidence <evidence.json>` 对 wrong schema、wrong projectPath、URL、绝对路径或越出项目的 `evidenceRefs[]` 必须返回稳定 `invalid_config`。
+- `harmonyos-radar materials examples/flutter-hybrid --format flutter-task-readiness-jsonl --flutter-task-owners <owners.json> --flutter-task-evidence <evidence.json> --out <file>` 可运行，并输出一行一个 `flutter_task_readiness`，`schemaVersion = "flutter-task-readiness.v1"`，包含 `readinessState`、`readyForMigrationReview`、`blockingReasons` 和 owner/evidence 下一步动作。
+- `harmonyos-radar materials examples/flutter-hybrid --format flutter-task-readiness-csv --flutter-task-owners <owners.json> --flutter-task-evidence <evidence.json> --out <file>` 可运行，并输出可导入表格的一行一个 Flutter owner+evidence readiness 状态板。
+- `materials --fail-on-flutter-task-readiness-gaps` 必须覆盖缺 owner/evidence、缺 team、partial/blocked 和完整 ready 路径；失败时返回 2，完整 ready 时返回 0，并在 `flutterTaskReadinessGate` 中输出 `scope = "flutter_task_migration_readiness"`、`readyTaskIds[]`、`blockedTaskIds[]`、`ownerGapTaskIds[]`、`evidenceGapTaskIds[]`、`ownerAndEvidenceGapTaskIds[]` 和 `failedTaskIds[]`。
+- `harmonyos-radar materials <projectPath> --arkts-permission-gap-owners-template --out <file>` 可运行，并输出 `schemaVersion = "arkts-permission-gap-owners.v1"`、当前 `projectPath` 和按稳定 `gapId` 组织的 `gaps` owner 模板。
+- `harmonyos-radar materials <projectPath> --arkts-permission-gap-owners <owners.json> --json` 可运行，并把 owner/team/status/priority/notes 合并回 `arktsPermissionGaps[]`；`TODO_*`、空白 owner/team 和 stale gapId 不得计入真实分派。
+- `materials --fail-on-arkts-permission-gap-owner-gaps` 在缺 owners 文件、未分配、placeholder 或 stale gap owner mapping 时返回退出码 2；完整真实 owner/team 元数据返回 0，并输出 `arktsPermissionGapOwnerGate.ok = true`。
+- `arktsPermissionGapOwnerGate` 必须输出 `scope = "arkts_permission_gap_owner_readiness"`、`unassignedGapIds[]`、`placeholderGapIds[]`、`staleGapIds[]` 和 `failedGapIds[]`；template、ready、wrong schema/projectPath、partial/stale 和安装后 release smoke 路径都必须有稳定数组字段。
+- `harmonyos-radar materials <projectPath> --format arkts-permission-gap-owner-readiness-jsonl --arkts-permission-gap-owners <owners.json> --out <file>` 可运行，并输出一行一个 `arkts_permission_gap_owner_readiness_item`，`schemaVersion = "arkts-permission-gap-owner-readiness.v1"`。
+- `harmonyos-radar materials <projectPath> --format arkts-permission-gap-owner-readiness-csv --arkts-permission-gap-owners <owners.json> --out <file>` 可运行，并输出可导入表格的一行一个 ArkTS permission gap owner readiness 缺口 CSV。
+- `harmonyos-radar materials <projectPath> --arkts-permission-gap-evidence-template --out <file>` 可运行，并输出 `schemaVersion = "arkts-permission-gap-evidence.v1"`、当前 `projectPath` 和按稳定 `gapId` 组织的 `gaps` evidence 模板。
+- `harmonyos-radar materials <projectPath> --arkts-permission-gap-evidence <evidence.json> --json` 可运行，并把 status/result/reviewer/evidenceRefs/notes 合并回 `arktsPermissionGaps[]`；`TODO_*`、空 evidenceRefs、open/blocked/failed、未 done/passed 和 stale gapId 不得计入真实关闭。
+- `materials --fail-on-arkts-permission-gap-evidence-gaps` 在缺 evidence 文件、缺 gap 记录、placeholder、blocked/failed、未 done/passed 或 stale gap evidence mapping 时返回退出码 2；完整真实 `status=done`、`result=passed`、reviewer 和 evidenceRefs 元数据返回 0，并输出 `arktsPermissionGapEvidenceGate.ok = true`。
+- `arktsPermissionGapEvidenceGate` 必须输出 `scope = "arkts_permission_gap_evidence_closure"`、`openGapIds[]`、`missingGapEvidenceIds[]`、`placeholderGapIds[]`、`blockedGapIds[]`、`staleGapIds[]` 和 `failedGapIds[]`；template、ready、wrong schema/projectPath、invalid evidenceRefs、partial/stale 和安装后 release smoke 路径都必须有稳定数组字段。
+- `harmonyos-radar materials <projectPath> --format arkts-permission-gap-evidence-readiness-jsonl --arkts-permission-gap-evidence <evidence.json> --out <file>` 可运行，并输出一行一个 `arkts_permission_gap_evidence_readiness_item`，`schemaVersion = "arkts-permission-gap-evidence-readiness.v1"`。
+- `harmonyos-radar materials <projectPath> --format arkts-permission-gap-evidence-readiness-csv --arkts-permission-gap-evidence <evidence.json> --out <file>` 可运行，并输出可导入表格的一行一个 ArkTS permission gap evidence readiness 缺口 CSV。
+- `harmonyos-radar materials <projectPath> --format android-validation-tasks-jsonl --out <file>` 可运行，并输出一行一个 Android 闭环验证任务。
+- `harmonyos-radar materials <projectPath> --format android-validation-tasks-csv --out <file>` 可运行，并输出可导入表格的一行一个 Android 闭环验证任务 CSV。
+- `harmonyos-radar materials <projectPath> --task-owners-template --out <file>` 可运行，并输出 Android validation task owner 模板。
+- `harmonyos-radar materials <projectPath> --task-owners <owners.json> --json` 可运行，并输出 task owner 覆盖、`ownership` 和 `androidValidationTaskOwnerReadinessItems[]`。
+- `harmonyos-radar materials <projectPath> --format android-validation-task-owner-readiness-jsonl --task-owners <owners.json> --out <file>` 可运行，并输出一行一个 Android validation task owner readiness 缺口。
+- `harmonyos-radar materials <projectPath> --format android-validation-task-owner-readiness-csv --task-owners <owners.json> --out <file>` 可运行，并输出可导入表格的一行一个 Android validation task owner readiness 缺口 CSV。
+- `harmonyos-radar materials <projectPath> --format android-validation-task-readiness-jsonl --task-owners <owners.json> --task-evidence <evidence.json> --out <file>` 可运行，并输出一行一个当前 Android validation task 的就绪状态板。
+- `harmonyos-radar materials <projectPath> --format android-validation-task-readiness-csv --task-owners <owners.json> --task-evidence <evidence.json> --out <file>` 可运行，并输出可导入表格的一行一个当前 Android validation task readiness 状态板。
+- `materials --fail-on-task-readiness-gaps` 在缺 owner/evidence 文件、partial 元数据、owner blocked 或 evidence blocked/open/failed 时返回退出码 2；完整 owner+evidence 元数据返回 0，并输出 `androidValidationTaskReadinessGate.ok = true`。
+- `materials --fail-on-task-readiness-gaps` 必须在 `androidValidationTaskReadinessGate` 中按状态输出 `readyTaskIds[]`、`blockedTaskIds[]`、`ownerGapTaskIds[]`、`evidenceGapTaskIds[]` 和 `ownerAndEvidenceGapTaskIds[]`；ready、missing、missing team、blank metadata、partial 和 bundle manifest 路径都必须有稳定数组字段。
+- `materials --task-owners <owners.json> --fail-on-task-owner-gaps` 在任一当前 Android validation task 缺真实 `team` 时返回退出码 2；该 task 不计入 assigned，`ownership.assignmentReady = false`，并在 owner readiness item 中暴露缺真实 team 的原因。
+- `androidValidationTaskOwnerGate` 必须输出 `unassignedTaskIds[]`、`placeholderTaskIds[]`、`staleTaskIds[]` 和 `failedTaskIds[]`；template、ready、missing team、blank metadata、partial/stale 和安装后 release smoke 路径都必须有稳定数组字段。
+- `materials --task-owners <owners.json> --task-evidence <evidence.json> --fail-on-task-readiness-gaps` 在 evidence 已关闭但 owner 缺真实 `team` 时仍返回退出码 2，`androidValidationTaskReadinessGate.failedTaskIds[]` 包含该 task。
+- `androidValidationTaskEvidenceGate` 必须输出 `openTaskIds[]`、`missingTaskEvidenceIds[]`、`placeholderTaskIds[]`、`blockedTaskIds[]`、`staleTaskIds[]` 和 `failedTaskIds[]`；template、ready、blank reviewer、partial/blocked/stale 和安装后 release smoke 路径都必须有稳定数组字段。
+- `materials --bundle-out <dir>` 生成的 `materials-bundle-manifest.json` 必须包含 `gates.arktsPermissionGapOwner`、`gates.arktsPermissionGapEvidence`、`gates.flutterTaskOwner`、`gates.flutterTaskEvidence`、`gates.flutterTaskReadiness`、`gates.reactNativeTaskOwner`、`gates.reactNativeTaskEvidence`、`gates.reactNativeTaskReadiness`、`gates.devecoBuildLogTaskOwner`、`gates.devecoBuildLogTaskEvidence`、`gates.devecoBuildLogTaskReadiness`、`gates.androidValidationTaskOwner`、`gates.androidValidationTaskEvidence` 和 `gates.androidValidationTaskReadiness`；当相关 fail-on 门禁启用且通过时，manifest 中对应 gate 的 `enabled = true` 且 `ok = true`；未提供 ArkTS/Flutter/RN owner/evidence 文件且未启用对应 fail gate 的普通 bundle 中 ArkTS owner/evidence gate、Flutter owner/evidence/readiness gate 与 RN owner/evidence/readiness gates `enabled = false` 且 `ok = true`。
+- `materials-bundle-manifest.json` 的 summary 必须保留 ArkTS permission gap owner/evidence readiness item 计数、Flutter API surface ready/gap 计数、review hint 合同计数、能力 hint 唯一计数、隐私主题 hint 唯一计数和 API surface review readiness item 计数；`gates.arktsPermissionGapOwner` 必须保留 `unassignedGapIds[]`、`placeholderGapIds[]`、`staleGapIds[]` 和 `failedGapIds[]`；`gates.arktsPermissionGapEvidence` 必须保留 `openGapIds[]`、`missingGapEvidenceIds[]`、`placeholderGapIds[]`、`blockedGapIds[]`、`staleGapIds[]` 和 `failedGapIds[]`；`gates.flutterApiSurfaceReview` 必须保留 `openReviewIds[]`、`missingReviewIds[]`、`placeholderReviewIds[]`、`blockedReviewIds[]`、`staleReviewIds[]` 和 `failedReviewIds[]`；owner gates 必须保留 `unassignedTaskIds[]`、`placeholderTaskIds[]` 和 `staleTaskIds[]`；evidence gates 必须保留 `openTaskIds[]`、`missingTaskEvidenceIds[]`、`placeholderTaskIds[]`、`blockedTaskIds[]` 和 `staleTaskIds[]`；readiness gates 必须保留 `readyTaskIds[]`、`blockedTaskIds[]`、`ownerGapTaskIds[]`、`evidenceGapTaskIds[]` 和 `ownerAndEvidenceGapTaskIds[]`。
+- `materials --bundle-out <dir>` 默认必须拒绝写入已有 bundle 文件的目录；加 `--force` 只能覆盖已知 bundle 文件；目录含无关文件、子目录或非普通文件时必须失败且不得删除无关内容。
+- `materials --task-owners <owners.json>` 在 owners 文件缺失或错用 `schemaVersion` 时返回稳定 `invalid_config`，错误信息必须指出需要 `android-validation-task-owners.v1`。
+- `materials --task-owners <owners.json>` 在 owners 文件缺失、空白、非字符串或错用当前项目以外的 `projectPath` 时返回稳定 `invalid_config`；带前后空白但匹配当前项目的 `projectPath` 必须通过。
+- `materials --task-owners <owners.json>` 必须 trim `tasks` key 中的 taskId；带前后空白的真实 taskId 必须能匹配当前 Android validation task，不得计入 stale owner mapping；空白 taskId 或 trim 后重复 taskId 必须返回稳定 `invalid_config`。
+- `materials --task-owners <owners.json> --fail-on-task-owner-gaps` 在任一当前 Android validation task 的 `owner` 或 `team` 是纯空白字符串时返回退出码 2；带前后空格的真实 owner/team 必须被 trim 后保留。
+- `materials --task-evidence <evidence.json>` 在 evidence 文件缺失或错用 `schemaVersion` 时返回稳定 `invalid_config`，错误信息必须指出需要 `android-validation-task-evidence.v1`。
+- `materials --task-evidence <evidence.json>` 在 evidence 文件缺失、空白、非字符串或错用当前项目以外的 `projectPath` 时返回稳定 `invalid_config`；带前后空白但匹配当前项目的 `projectPath` 必须通过。
+- `materials --task-evidence <evidence.json>` 在非占位 `evidenceRefs[]` 使用 URL、绝对路径或 `../` 越出当前项目时返回稳定 `invalid_config`；当前项目内相对引用必须继续可用。
+- `materials --task-evidence <evidence.json>` 必须 trim `tasks` key 中的 taskId；带前后空白的真实 taskId 必须能匹配当前 Android validation task，不得计入 stale evidence mapping；空白 taskId 或 trim 后重复 taskId 必须返回稳定 `invalid_config`。
+- `materials --task-evidence <evidence.json> --fail-on-task-evidence-gaps` 在任一当前 Android validation task 的 `reviewer` 是纯空白字符串时返回退出码 2；带前后空格的真实 reviewer/evidenceRefs 必须被 trim 后保留。
+- `materials --task-owners <owners.json> --task-evidence <evidence.json> --fail-on-task-readiness-gaps` 在空白 owner/team/reviewer 组合出现时返回退出码 2，并分别计入 owner/evidence readiness gap。
+- `materials --fail-on-task-owner-gaps` 在缺 owner 文件、未分配、placeholder 或 stale taskId 时返回退出码 2；完整真实 owner 文件返回 0。
+- `harmonyos-radar materials <projectPath> --task-evidence-template --out <file>` 可运行，并输出 Android validation task evidence 模板。
+- `harmonyos-radar materials <projectPath> --task-evidence <evidence.json> --json` 可运行，并输出 task evidence 覆盖、`evidenceClosure` 和 `androidValidationTaskEvidenceReadinessItems[]`。
+- `materials --fail-on-task-evidence-gaps` 在缺 evidence 文件、缺 task 记录、placeholder、open/blocked/failed 或 stale taskId 时返回退出码 2；完整真实 evidence 文件返回 0。
+- `harmonyos-radar materials <projectPath> --format android-validation-task-evidence-readiness-jsonl --task-evidence <evidence.json> --out <file>` 可运行，并输出一行一个 Android validation task evidence readiness 缺口。
+- `harmonyos-radar materials <projectPath> --format android-validation-task-evidence-readiness-csv --task-evidence <evidence.json> --out <file>` 可运行，并输出可导入表格的一行一个 Android validation task evidence readiness 缺口 CSV。
+- `harmonyos-radar materials <projectPath> --bundle-out <dir>` 可运行，并写出 materials JSON/Markdown、Flutter migration task JSONL/CSV、Flutter channel contract JSONL/CSV、Flutter task owner readiness JSONL/CSV、ArkTS permission gap JSONL/CSV、ArkTS permission gap owner readiness JSONL/CSV、ArkTS permission gap evidence readiness JSONL/CSV、RN task JSONL/CSV、RN task owner readiness JSONL/CSV、RN task evidence readiness JSONL/CSV、RN task readiness JSONL/CSV、DevEco/Hvigor build-log task JSONL/CSV、DevEco/Hvigor build-log owner workload JSONL/CSV、DevEco/Hvigor build-log task owner readiness JSONL/CSV、DevEco/Hvigor build-log task evidence readiness JSONL/CSV、DevEco/Hvigor build-log task readiness JSONL/CSV、Android validation task JSONL/CSV、Android validation task readiness JSONL/CSV、Android validation task owner readiness JSONL/CSV、Android validation task evidence readiness JSONL/CSV 和 `materials-bundle-manifest.json`。
+- `harmonyos-radar scan <projectPath> --baseline <report.json> --json` 可运行。
+- `harmonyos-radar scan <projectPath> --config <config.json> --json` 可运行。
+- `harmonyos-radar verify <projectPath> --json` 可运行，并能验证来源证据门禁、config、baseline、CI 工作流和 baseline 新增风险。
+
+## B2. 发布包
+
+- `package.json` 允许生成可发布 tarball，不得因 `private: true` 阻断发布。
+- `npm pack --dry-run --json` 可运行。
+- `npm run release:check` 可运行，并聚合 `npm run check`、`npm test`、来源注册表审计、来源覆盖门禁、`npm run pack:check` 和安装后 release smoke。
+- `npm run --silent release:smoke -- --json` 可运行，并从临时 consumer 中调用安装后的 CLI。
+- tarball 必须包含 CLI 运行文件、规则数据、样例工程和必要文档。
+- tarball 必须包含 `CHANGELOG.md` 和发布检查清单。
+- tarball 不得包含 `tmp-*`、`tests/`、临时 SARIF/Markdown/JSON 报告或本地测试 baseline。
+- 从 tarball 安装后，`harmonyos-radar doctor --json`、`harmonyos-radar manifest --json`、`harmonyos-radar roadmap --json`、`harmonyos-radar profile <sample> --json`、`harmonyos-radar scan <sample> --json`、`harmonyos-radar compare <baseReport.json> <currentReport.json> --json`、`harmonyos-radar history <reportsDir> --json` 和 `harmonyos-radar portfolio <historiesDir> --json` 可运行。
+- 从 tarball 安装后，`doctor --json` 必须证明 `package.json.files` 覆盖运行合同且未直接声明本地副产物、发布门禁脚本、`release:check` 聚合门禁和必跑命令已声明、运行必需路径存在、CHANGELOG 顶部版本与包版本一致、SDD 文档存在且非空、来源覆盖门禁通过，且 `runtime.offline = true`、`runtime.authRequired = false`。
+- 从 tarball 安装后，`sources verify --json`、`materials <sample> --json`、`scan <flutter-sample> --json`、`materials <flutter-sample> --json`、`materials <flutter-sample> --format flutter-migration-tasks-jsonl|flutter-migration-tasks-csv --out <file>`、`materials <flutter-sample> --format flutter-channel-contracts-jsonl|flutter-channel-contracts-csv --out <file>`、`materials <flutter-sample> --flutter-task-owners-template --out <file>`、`materials <flutter-sample> --flutter-task-owners <owners.json> --json --fail-on-flutter-task-owner-gaps`、`materials <flutter-sample> --format flutter-task-owner-readiness-jsonl|flutter-task-owner-readiness-csv --flutter-task-owners <owners.json> --out <file>`、`materials <sample> --format android-validation-tasks-jsonl|android-validation-tasks-csv --out <file>`、`materials <sample> --format android-validation-task-readiness-jsonl|android-validation-task-readiness-csv --task-owners <owners.json> --task-evidence <evidence.json> --out <file>`、`materials <sample> --task-owners <owners.json> --task-evidence <evidence.json> --json --fail-on-task-readiness-gaps`、`materials <sample> --task-owners-template --out <file>`、`materials <sample> --task-owners <owners.json> --json --fail-on-task-owner-gaps`、`materials <sample> --format android-validation-task-owner-readiness-jsonl|android-validation-task-owner-readiness-csv --task-owners <owners.json> --out <file>`、`materials <sample> --task-evidence-template --out <file>`、`materials <sample> --task-evidence <evidence.json> --json --fail-on-task-evidence-gaps`、`materials <sample> --format android-validation-task-evidence-readiness-jsonl|android-validation-task-evidence-readiness-csv --task-evidence <evidence.json> --out <file>`、`materials <rn-sample> --format react-native-tasks-jsonl|react-native-tasks-csv --out <file>`、`materials <rn-sample> --react-native-task-owners-template --out <file>`、`materials <rn-sample> --react-native-task-owners <owners.json> --json --fail-on-react-native-task-owner-gaps`、`materials <rn-sample> --format react-native-task-owner-readiness-jsonl|react-native-task-owner-readiness-csv --react-native-task-owners <owners.json> --out <file>`、`materials <rn-sample> --react-native-task-evidence-template --out <file>`、`materials <rn-sample> --react-native-task-evidence <evidence.json> --json --fail-on-react-native-task-evidence-gaps`、`materials <rn-sample> --format react-native-task-evidence-readiness-jsonl|react-native-task-evidence-readiness-csv --react-native-task-evidence <evidence.json> --out <file>`、`materials <rn-sample> --format react-native-task-readiness-jsonl|react-native-task-readiness-csv --react-native-task-owners <owners.json> --react-native-task-evidence <evidence.json> --out <file>`、`materials <rn-sample> --react-native-task-owners <owners.json> --react-native-task-evidence <evidence.json> --json --fail-on-react-native-task-readiness-gaps`、`materials <build-log-sample> --format deveco-build-log-tasks-jsonl|deveco-build-log-tasks-csv --out <file>`、`materials <build-log-sample> --format deveco-build-log-owner-workload-jsonl|deveco-build-log-owner-workload-csv --out <file>`、`materials <build-log-sample> --build-log-task-owners-template --out <file>`、`materials <build-log-sample> --build-log-task-owners <owners.json> --json --fail-on-build-log-task-owner-gaps`、`materials <build-log-sample> --format deveco-build-log-task-owner-readiness-jsonl|deveco-build-log-task-owner-readiness-csv --build-log-task-owners <owners.json> --out <file>`、`materials <build-log-sample> --build-log-task-evidence-template --out <file>`、`materials <build-log-sample> --build-log-task-evidence <evidence.json> --json --fail-on-build-log-task-evidence-gaps`、`materials <build-log-sample> --format deveco-build-log-task-evidence-readiness-jsonl|deveco-build-log-task-evidence-readiness-csv --build-log-task-evidence <evidence.json> --out <file>`、`materials <build-log-sample> --format deveco-build-log-task-readiness-jsonl|deveco-build-log-task-readiness-csv --build-log-task-owners <owners.json> --build-log-task-evidence <evidence.json> --out <file>`、`materials <build-log-sample> --build-log-task-owners <owners.json> --build-log-task-evidence <evidence.json> --json --fail-on-build-log-task-readiness-gaps`、`materials <rn-sample> --bundle-out <dir>` 和 `sources coverage --json --fail-on-gaps` 也必须可运行。
+- 从 tarball 安装后，`materials <arkts-permission-gap-sample> --arkts-permission-gap-owners-template --out <file>`、`materials <arkts-permission-gap-sample> --arkts-permission-gap-owners <owners.json> --json --fail-on-arkts-permission-gap-owner-gaps`、`materials <arkts-permission-gap-sample> --format arkts-permission-gap-owner-readiness-jsonl|arkts-permission-gap-owner-readiness-csv --arkts-permission-gap-owners <owners.json> --out <file>`、`materials <arkts-permission-gap-sample> --arkts-permission-gap-evidence-template --out <file>`、`materials <arkts-permission-gap-sample> --arkts-permission-gap-evidence <evidence.json> --json --fail-on-arkts-permission-gap-evidence-gaps`、`materials <arkts-permission-gap-sample> --format arkts-permission-gap-evidence-readiness-jsonl|arkts-permission-gap-evidence-readiness-csv --arkts-permission-gap-evidence <evidence.json> --out <file>` 和 `materials <arkts-permission-gap-sample> --format arkts-permission-gaps-jsonl|arkts-permission-gaps-csv --arkts-permission-gap-owners <owners.json>|--arkts-permission-gap-evidence <evidence.json> --out <file>` 也必须可运行，并验证 template placeholder、ready、wrong schema/projectPath、invalid evidenceRefs、partial/stale、owner/evidence 字段回填和 gate 缺口 ID 数组。
+- 从 tarball 安装后，`manifest --json` 的 `ruleCoverage` 必须能证明规则库覆盖迁移、上架、商业化、测试和真机影响面。
+- 从 tarball 安装后，`roadmap --json` 必须能证明产品状态自审计覆盖 shipped/partial/planned 能力、发布门禁摘要、已知限制和下一里程碑。
+- 从 tarball 安装后，`roadmap --json` 必须证明产品状态来自随包 `data/product-roadmap.json`，而不是只来自源码硬编码。
+- 从 tarball 安装后，`profile --json` 必须证明样例项目画像来自本地文件推断，包含技术栈、决策面和风险快照。
+- 从 tarball 安装后，`compare --json` 必须能对两份 installed sample 扫描报告做离线差异分析，且 `compare --fail-on high` 能基于新增高风险失败。
+- 从 tarball 安装后，`history --json` 必须能对 installed sample 报告目录生成本地历史索引，且 `history --fail-on high` 能基于最新 transition 新增高风险失败。
+- 从 tarball 安装后，`portfolio --json` 必须能对多份 installed sample history JSON 做跨项目聚合，且 `portfolio --fail-on high` 能基于各项目最新 transition 新增高风险失败。
+- 从 tarball 安装后，`portfolio --owners-template --out <file>` 必须能对 installed sample history JSON 生成 owners 模板；`portfolio --owners <owners.json> --json` 必须能合并本地 owner 元数据，并输出 owner 覆盖统计、placeholder owner 映射、stale owner 映射、owner workload 负载摘要和 ownerReadinessItems 交接缺口；安装态还必须验证错用 `schemaVersion`、错目录 `historiesDir` 返回 `invalid_config`，带前后空白但匹配当前目录的 `historiesDir` 和 projectId 可正常合并，空白 projectId 和 trim 后重复 projectId 返回 `invalid_config`，owner/team/status/priority 可 trim 后合并，missing team 和 blank team 让 `--fail-on-owner-gaps` 返回 2；`portfolio --fail-on-owner-gaps` 必须能基于 owner readiness 返回失败；`portfolio --format owner-workload-jsonl|owner-workload-csv --out <file>` 必须能导出 ownerWorkload；`portfolio --format owner-readiness-jsonl|owner-readiness-csv --out <file>` 必须能导出 ownerReadinessItems；`portfolio --bundle-out <dir>` 必须能导出本地交付包和 manifest，并验证重复写入默认失败、`--force` 覆盖已知 bundle 文件成功、脏目录拒绝。
+- 从 tarball 安装后，缺少项目路径、未知 flag、未知规则和无效配置等失败路径也必须返回稳定 JSON 错误，stderr 为空且敏感值脱敏。
+- 从 tarball 安装后，真实样例 `scan --json` 的 stdout 被消费者提前关闭时必须退出 0、stdout 可采样且 stderr 为空。
+
+## C. 扫描能力
+
+必须识别：
+
+- `oh-package.json5`
+- `build-profile.json5`
+- `module.json5`
+- `AppScope/app.json5`
+- `hvigorfile.ts`
+- `package.json`
+- `pubspec.yaml`
+- `manifest.json`
+- `AndroidManifest.xml`
+- `build.gradle` / `build.gradle.kts`
+- `settings.gradle` / `settings.gradle.kts`
+- 权限声明
+- `requestPermissions.usedScene`
+- `requestPermissions.usedScene.abilities` 引用不存在的 Ability 时触发 `permission.used_scene_ability_mismatch`
+- `requestPermissions.usedScene.when` 非 `inuse` / `always` 时触发 `permission.used_scene_when_invalid`
+- 三方 SDK
+- WebView
+- IAP
+- 推送
+- 地图
+- 文件访问
+- 配置缺失
+- AppScope 字段缺失/非法
+- build-profile 产品、模块、签名配置一致性
+- 隐私政策/个人信息保护材料线索
+- module.json5 入口 Ability 一致性
+- 隐私材料内容覆盖
+- 第三方 SDK 具名披露缺口
+- 第三方 SDK 披露用途/数据主题缺口
+- 第三方 SDK 披露用途/数据主题未绑定到 SDK 项
+- 第三方 SDK 披露表格结构证据
+- 第三方 SDK 披露表格关键列缺口
+- 资源引用存在性
+- 外置 SDK 风险矩阵
+- 权限敏感度
+- 第三方支付/IAP 依赖风险
+- Android Google Play Billing / BillingClient IAP 依赖风险
+- Android Manifest 权限、组件入口和 Gradle 依赖
+- Android 原生迁移源风险，且不误触发鸿蒙 usedScene 元数据规则
+- Android exported 或 intent-filter 组件触发 `android.component_entrypoint_migration`，并在材料清单中标记 `reviewRequired`
+- Android Service、Receiver、Provider 触发 `android.background_component_migration`，即使未 exported，也在材料清单中标记 `reviewRequired`
+- Android 深链/App Links intent-filter 触发 `android.deep_link_migration`，并进入材料清单的 Android 深链清单
+- Android 深链/App Links 入口存在但源码缺少 Intent URI 接收和后续参数/路由/allowlist/OAuth/支付/回退/域名验证闭环信号时，触发 `android.deep_link_validation_evidence`，并进入材料清单的深链 `validationReview`
+- Android 账号登录/OAuth 依赖或登录回跳深链触发 `identity.account_auth_migration`，并进入材料清单的账号登录/OAuth 迁移清单
+- `build-profile.json5` 的 `signingConfig` / `signingConfigs` 只触发 build-profile 签名一致性风险，不触发 `账号登录`、`identity.account_auth_migration` 或 `identity.account_auth_validation_evidence`
+- Android 分享 Intent、Sharesheet、FileProvider 或 URI 授权触发 `android.share_intent_migration`，并进入材料清单的 Android 分享/系统 Intent 迁移清单
+- Android 分享/系统 Intent 入口存在但源码没有同时出现至少一类发送/接收闭环信号、至少一类数据/URI 治理信号和目标真机分享矩阵证据时，触发 `android.share_intent_validation_evidence`，并进入材料清单的分享 `validationReview`
+- Android 通知权限、推送组件或推送 SDK 触发 `android.notification_push_migration`，并进入材料清单的通知/推送迁移清单
+- Android 通知/推送入口存在但源码没有同时出现至少一类交付信号、至少一类韧性治理信号和目标真机通知/推送矩阵证据时，触发 `android.notification_push_validation_evidence`，并进入材料清单的通知/推送 `validationReview`
+- ArkTS `@ohos.notificationManager` 或 `notificationManager.*` 通知入口触发 `sourceLanguage = "arkts"` 的通知/推送验证信号和 `arkts.notification_push_validation_evidence`，并进入材料清单的通知/推送 `validationReview`
+- ArkTS-only 通知样例不得触发 `android.notification_push_migration` 或 `android.notification_push_validation_evidence`
+- Android Provider authorities、读写权限或 URI 授权触发 `android.provider_data_boundary_migration`，并进入材料清单的 Provider 数据边界清单
+- Android 外部存储/媒体权限、Provider URI 分享或文件类依赖触发 `android.storage_file_migration`，并进入材料清单的存储/文件迁移清单
+- Android Camera/READ_MEDIA 权限、Photo Picker、系统相机 Intent、CameraX、MediaStore、EXIF 或媒体依赖触发 `android.media_picker_migration`，并进入材料清单的相机/相册/媒体选择迁移清单
+- Android 相机/相册/媒体入口存在但源码没有同时出现至少一类核心处理信号（ActivityResult 回调处理、拍摄输出 URI、CameraX 生命周期或媒体 URI 处理）和至少一类治理/恢复信号（EXIF 隐私处理、MIME/大小校验或取消/错误恢复）时，触发 `android.media_picker_validation_evidence`，并进入材料清单的媒体 `validationReview`
+- ArkTS `@ohos.multimedia.camera`、`@ohos.file.photoAccessHelper`、`camera.getCameraManager(...)` 或 `photoAccessHelper.getPhotoAccessHelper(...)` 必须以 `sourceLanguage = "arkts"` 进入相机/相册/媒体选择事实；缺少 Picker 结果处理、拍摄输出、相机会话生命周期、媒体 URI、EXIF/隐私、MIME/大小校验或取消/错误恢复证据时触发 `arkts.media_picker_validation_evidence`，进入材料清单的媒体 `validationReview` 和 `media_picker` validation task，且 ArkTS-only 样例不得触发 Android media migration/validation finding
+- ArkTS `@ohos.multimedia.audio`、`audio.getAudioManager(...)`、`AudioCapturer` 或 `AVRecorder` 必须以 `sourceLanguage = "arkts"` 进入音频/麦克风事实；缺少 MICROPHONE 授权/拒绝、录音开始/停止、资源释放、BusinessError/中断恢复、格式/时长/大小治理、录音提示/隐私材料或目标真机麦克风矩阵证据时触发 `arkts.audio_microphone_validation_evidence`，进入材料清单的音频 `validationReview` 和 `audio_microphone` validation task
+- ArkTS `@ohos.net.http`、`http.createHttp(...)` 或 `httpRequest.request(...)` 必须以 `sourceLanguage = "arkts"` 进入网络请求事实；缺少响应码/结果解析、BusinessError/断网/超时恢复、重试幂等、destroy/cancel 资源释放、HTTPS/域名/header 治理、上传下载限制或目标真机弱网矩阵证据时触发 `arkts.network_request_validation_evidence`，进入材料清单的网络请求 `validationReview` 和 `network_request` validation task
+- ArkTS `@kit.IAPKit`、`iap.createPurchase(...)` 或同类 Purchase Kit 入口必须以 `sourceLanguage = "arkts"` 进入 IAP 购买闭环事实；缺少购买结果处理、确认/消耗/finish、purchaseToken/orderId 或 receipt 绑定、服务端校验、权益发放、恢复购买、退款/订阅治理或 IAP 沙盒/目标真机矩阵证据时触发 `arkts.iap_validation_evidence`，进入材料清单的 IAP `validationReview`、`riskKind = "arkts_iap_api"` commercial checklist 行和 `iap` validation task，且 ArkTS-only 样例不得触发 Android BillingClient validation finding
+- Android WorkManager、AlarmManager、JobScheduler、前台服务、开机重建、精确闹钟、省电策略或 WorkManager 依赖触发 `android.background_task_migration`，并进入材料清单的后台任务调度迁移清单
+- Android 后台任务调度入口存在但源码没有同时出现至少一类调度/结果信号、至少一类系统状态/生命周期信号和目标真机后台任务矩阵证据时，触发 `android.background_task_validation_evidence`，并进入材料清单的后台任务 `validationReview`
+- Android 蓝牙/BLE/NFC/扫码权限、硬件 feature、BluetoothLeScanner、BluetoothGatt、NfcAdapter、BarcodeScanner、ML Kit/ZXing/BLE 依赖触发 `android.device_capability_migration`，并进入材料清单的设备能力迁移清单
+- Android 蓝牙/BLE/NFC/扫码设备能力入口存在但源码没有同时出现至少一类权限/硬件/测试矩阵治理信号和至少一类 BLE/GATT/NFC/扫码运行时闭环信号时，触发 `android.device_capability_validation_evidence`，并进入材料清单的设备能力 `validationReview`
+- Android 生物认证、Keystore、加密存储、Tink 或 crypto primitive 信号触发 `android.security_auth_storage_migration`，并进入材料清单的安全认证与加密存储迁移清单
+- Android 生物认证/Keystore/加密存储入口存在但源码没有同时出现至少一类认证/能力处理信号、一类密钥/存储/算法生命周期信号和一类恢复/测试/矩阵信号时，触发 `android.security_auth_validation_evidence`，并进入材料清单的安全认证 `validationReview`
+- Android BillingClient Gradle 依赖触发 `commercial.iap`、`dependency.payment_sdk`、`dependency.sdk_matrix_risk`，并进入材料清单的 `iap-readiness`
+- Android BillingClient Gradle 依赖存在但源码缺少购买确认、消耗、purchaseToken 或服务端校验信号时，触发 `commercial.iap_validation_evidence`，并进入材料清单的 IAP `validationReview`
+- ArkTS IAP/Purchase Kit 入口触发 `arkts.iap_validation_evidence` 时，`iapValidationIssues[]` 必须保留 `sourceLanguage = "arkts"` 和 `arktsApiUsage`；Android BillingClient 专属 `commercial.iap_validation_evidence` 不得被该 ArkTS-only 样例触发
+- Android 账号登录/OAuth 依赖、登录回跳或 ArkTS `@kit.AccountKit` 账号 API 存在但源码缺少 ID token/auth code/access token、token/session、服务端校验、退出登录或撤销授权信号时，触发 `identity.account_auth_validation_evidence`，并进入材料清单的账号 `validationReview`
+- ArkTS `@ohos.geoLocationManager`、`geoLocationManager.getCurrentLocation(...)`、`getLastLocation(...)` 或 `locationChange` 入口必须以 `sourceLanguage = "arkts"`、`kind = "arkts_api"` 和 `arktsApiUsage` 进入定位事实；缺少权限授权/拒绝处理、精确/模糊定位降级、定位服务不可用兜底、结果/错误处理、订阅清理、频率耗电治理或目标真机矩阵证据时触发 `arkts.location_validation_evidence`，并进入定位 `validationReview` 和 `location` validation task
+- ArkTS-only 定位样例不得触发 `android.location_migration` 或 `android.location_validation_evidence`
+- Android Firebase Analytics、Firebase Crashlytics 和 Google Mobile Ads / AdMob Gradle 依赖必须命中 `dependency.sdk_matrix_risk`，分别输出 `analytics`、`crash_reporting`、`ads` kind、对应 matrixId、vendor、riskKind、privacy topics 和 disclosureRequired SDK inventory 行，并在扫描画像中暴露 `统计/埋点`、`崩溃诊断`、`广告变现` 能力
+- Android 通知/推送入口存在但源码缺少交付信号、韧性治理信号和目标真机矩阵组合证据时，触发 `android.notification_push_validation_evidence`，并进入材料清单的通知/推送 `validationReview`
+- ArkTS 通知/推送入口存在但源码缺少通知展示、点击、关闭通知降级和目标真机矩阵组合证据时，触发 `arkts.notification_push_validation_evidence`，并进入材料清单的通知/推送 `validationReview`
+- Android WebView 入口存在但源码缺少导航 allowlist、JSBridge 校验、文件选择回调、下载处理、cookie/session 清理同步或 WebView 安全硬化信号时，触发 `android.webview_validation_evidence`，并进入材料清单的 WebView/ArkWeb `validationReview`
+- ArkTS `@ohos.web.webview`、`@kit.ArkWeb`、`WebviewController` 或 `Web(...)` 入口必须以 `sourceLanguage = "arkts"` 进入 WebView/ArkWeb 事实；缺少导航 allowlist、JSBridge 校验、上传/下载、cookie/session、安全策略或错误恢复闭环证据时触发 `arkts.webview_validation_evidence`，进入材料清单的 WebView/ArkWeb `validationReview` 和 validation task，且 ArkTS-only 样例不得触发 Android WebView finding
+- Android 存储/文件入口存在但源码缺少 Content URI 读写、应用私有/MediaStore scoped 写入、URI 权限生命周期、Provider 授权处理、MIME/大小校验或导入导出错误恢复信号时，触发 `android.storage_file_validation_evidence`，并进入材料清单的存储/文件 `validationReview`
+- ArkTS `@ohos.file.fs`、`@ohos.file.photoAccessHelper`、`photoAccessHelper.getPhotoAccessHelper(...)`、`fs.openSync(...)`、Picker 或文件/媒体访问入口必须以 `sourceLanguage = "arkts"` 进入存储/文件事实；缺少沙箱读写、Picker/媒体结果处理、MIME/大小校验、取消/权限拒绝/空间不足/错误恢复或目标真机矩阵证据时触发 `arkts.storage_file_validation_evidence`，进入材料清单的存储/文件 `validationReview` 和 `storage_file` validation task，且 ArkTS-only 样例不得触发 Android 存储/文件 validation finding
+- 权限说明模板、第三方 SDK 清单、SDK 本地源码运行时信号、SDK 运营/诊断/广告交接清单、支付/IAP 检查清单、ArkTS IAP/Purchase Kit 闭环复核、账号登录/OAuth 迁移清单、ArkTS 账号 API 证据与闭环缺口复核、通知/推送迁移清单与 Android/ArkTS 闭环复核、Android 组件迁移清单、Android 深链/App Links 迁移清单、Android 分享/系统 Intent 迁移清单与闭环复核、Android Provider 数据边界清单、Android 后台任务调度迁移清单与调度/生命周期/真机矩阵闭环复核、Android 存储/文件迁移清单、Android 相机/相册/媒体选择迁移清单、Android 蓝牙/BLE/NFC/扫码设备能力迁移清单与设备/外设闭环复核和 Android 生物认证/Keystore/加密存储迁移清单与认证/密钥闭环复核
+- DevEco/Hvigor 模块目录拓扑异常
+- DevEco/Hvigor 构建日志失败信号，包括 ArkTS/TypeScript/JavaScript 编译或语法失败、HAP/HAR/HSP 产物打包或输出失败
+- 依赖版本声明可复现性风险
+- 依赖锁文件覆盖风险
+- 依赖锁文件内容一致性风险
+- React Native 原生模块/桥接风险
+- ArkTS API/import 敏感能力风险
+- ArkTS `@kit.AccountKit` / 账号登录 API 使用必须触发 `账号登录` 能力，进入 materials 的 `accountAuthChecklist[].arktsApiUsages[]`，并在缺少账号闭环信号时生成 `sourceLanguage = "arkts"` 的 `accountAuthValidationIssues[]` 与账号 `validationReview.issues[]`
+- ArkTS API 与权限声明候选映射缺口
+- HarmonyOS 入口 Ability 和页面文件缺失风险
+
+## D. 可审计输出
+
+每条风险包含：
+
+- 证据文件
+- 行号
+- 命中规则
+- 风险原因
+- 修复建议
+- 结构化 remediation：负责人建议、检查项、验收口径
+- 优先级
+- 影响面：上架、迁移、真机测试
+- 来源：`sourceRefs` 和解析后的 `sources`
+- 来源等级：`sourceSummary`
+
+## E. 样例工程
+
+至少包含：
+
+- 一个 HarmonyOS 样例工程。
+- 一个包含插件依赖、Dart Platform Channel / PlatformView 和 OHOS ArkTS/ETS 实现证据的 Flutter 混合样例工程。
+- 一个 uni-app 样例工程。
+- 一个 Android 原生样例工程。
+- 一个 DevEco/Hvigor 结构异常样例工程。
+- 一个 DevEco/Hvigor 构建日志样例工程。
+- 一个依赖版本声明风险样例工程。
+
+## F. 测试
+
+- `npm run check` 通过。
+- `npm test` 通过。
+- 测试必须执行真实 CLI 命令，而不是只调用内部函数。
+- 测试必须覆盖 JSON/explain/action-plan 中的 remediation 输出。
+- 测试必须覆盖 explain Markdown 输出，证明规则解释包含来源、负责人、检查项、验收口径和规则边界。
+- 测试必须覆盖 SARIF 输出和 JSON5 注释/尾随逗号解析。
+- 测试必须覆盖 action-plan 输出包含 P0/P1/P2、负责人建议、验收口径和证据。
+- 测试必须覆盖配置缺失、敏感权限元数据缺失、第三方支付依赖风险。
+- 测试必须覆盖规则 `properties` 在 JSON 与 SARIF 输出中的透传。
+- 测试必须覆盖自定义证据和普通证据合并，不允许覆盖丢失。
+- 测试必须覆盖 `--json` 失败路径的稳定错误 JSON，包括缺少位置参数、未知 flag、未知规则、无效配置和脱敏。
+- 测试必须覆盖 release smoke 对安装后 JSON 错误契约的结果摘要。
+- 测试必须覆盖 closed stdout 管道行为，防止 EPIPE/broken pipe/Node.js 栈泄漏。
+- 测试必须覆盖 `doctor --json` 的 CHANGELOG 版本一致性和 SDD 文档非空检查。
+- 测试必须覆盖 `doctor --json` 的包文件边界和发布门禁声明检查。
+- 测试必须覆盖 AppScope 字段级风险、build-profile 签名一致性风险、`signingConfig` / `signingConfigs` 不误触发账号登录/OAuth 风险和隐私材料缺失风险。
+- 测试必须覆盖 module.json5 入口/Ability 风险和隐私材料内容覆盖不足风险。
+- 测试必须覆盖隐私材料只写泛化“第三方 SDK”但没有具名披露具体 SDK/供应商时触发 `submission.sdk_disclosure_incomplete`。
+- 测试必须覆盖隐私材料已写 SDK 名称但缺少用途/数据主题时触发 `submission.sdk_disclosure_topic_incomplete`。
+- 测试必须覆盖隐私材料全篇有用途/数据主题词，但该主题没有出现在 SDK 名称附近、同段落或同表格行时仍触发 `submission.sdk_disclosure_topic_incomplete`。
+- 测试必须覆盖隐私材料 Markdown/HTML 表格中的 SDK 行能输出 `sdkDisclosureRows[]`、`tableEvidence[]` 和 `binding = sdk_disclosure_table_row`。
+- 测试必须覆盖 SDK 披露表格缺少数据类型或共享方式列时触发 `submission.sdk_disclosure_table_incomplete`，并输出 `sdkDisclosureTableIssues[]`。
+- 测试必须覆盖 SDK 披露表格表头完整但某行数据类型或共享方式单元格为空时触发 `submission.sdk_disclosure_table_cell_incomplete`，并输出 `sdkDisclosureTableCellIssues[]`。
+- 测试必须覆盖同一 SDK 在多行/多材料表格中数据类型或共享方式非空但不一致时触发 `submission.sdk_disclosure_table_conflict`，并输出 `sdkDisclosureTableConflictIssues[]`。
+- 测试必须覆盖 SDK 披露表格缺少工程依赖对应行、以及表格出现未被工程依赖支撑的 SDK 行时触发 `submission.sdk_disclosure_table_dependency_mismatch`，并输出 `sdkDisclosureTableDependencyIssues[]`。
+- 测试必须覆盖 SDK 披露表格行声明工程无证据支撑的主题、以及表格行缺少依赖矩阵要求主题时触发 `submission.sdk_disclosure_table_topic_mismatch`，并输出 `sdkDisclosureTableTopicIssues[]`。
+- 测试必须覆盖 SDK 披露表格同一行同时命中多个本地需披露依赖时触发 `submission.sdk_disclosure_table_ambiguous`，并输出 `sdkDisclosureTableAmbiguityIssues[]`。
+- 测试必须覆盖 SDK 披露表格关键单元格非空但写成 `必要信息`、`见隐私政策` 等不可审查占位内容时触发 `submission.sdk_disclosure_table_vague_cell`，并输出 `sdkDisclosureTableVagueCellIssues[]`。
+- 测试必须覆盖不同 SDK 表格行匹配不同工程依赖，但用途、数据类型和共享方式完全复用同一套披露口径时触发 `submission.sdk_disclosure_table_copy_paste`，并输出 `sdkDisclosureTableCopyPasteIssues[]`。
+- 测试必须覆盖 SDK 披露表格存在供应商列，且某个已匹配工程依赖的 SDK 行供应商值指向另一个本地依赖供应商时触发 `submission.sdk_disclosure_table_vendor_mismatch`，并输出 `sdkDisclosureTableVendorMismatchIssues[]`。
+- 测试必须覆盖同一 SDK 表格行匹配同一个工程依赖，且用途、数据类型和共享方式完全重复时触发 `submission.sdk_disclosure_table_duplicate_row`，并输出 `sdkDisclosureTableDuplicateRowIssues[]`。
+- 测试必须覆盖 `requestPermissions.usedScene.abilities` 引用不存在 Ability 的风险，确保 scan finding 和 materials 动作都带本地配置证据。
+- 测试必须覆盖 `requestPermissions.usedScene.when` 非法取值风险，确保 scan finding 和 materials 动作都带本地配置证据。
+- 测试必须覆盖资源引用缺失风险，以及 SDK 风险矩阵命中与启发式兜底。
+- 测试必须覆盖 explain 命令、finding fingerprint、baseline 对比和 baseline 下的 fail-on 行为。
+- 测试必须覆盖配置文件禁用规则、严重级别覆盖、默认 fail-on 和非法配置失败。
+- 测试必须覆盖 init 命令生成配置、生成真实 baseline、覆盖保护和 `--force`。
+- 测试必须覆盖 init 生成 GitHub/Gitee CI 工作流、来源证据门禁、CI 文件覆盖保护和项目外路径拒绝。
+- 测试必须覆盖 init 生成的 config/baseline/CI 文件不会污染后续扫描 baseline。
+- 测试必须覆盖 CI 工作流生成来源覆盖 JSON、扫描 JSON、action-plan、SARIF 产物命令，以及 GitHub artifact 上传步骤。
+- 测试必须覆盖发布包 dry-run，证明打包边界不包含临时产物。
+- 测试必须覆盖发布烟测脚本，证明 tarball 能在临时 consumer 项目中安装并运行真实命令。
+- 测试必须覆盖 `manifest --json` 的命令面、包边界、发布门禁、规则覆盖摘要和来源覆盖门禁输出。
+- 测试必须覆盖 `roadmap --json` 的产品能力状态、发布门禁摘要、planned 能力、已知限制和 Markdown 落盘。
+- 测试必须覆盖 `data/product-roadmap.json` schema、必需能力 ID、打包边界和安装后 `productStatus` 输出。
+- 测试必须覆盖 `compare --json`、`compare --format markdown --out`、`compare --fail-on high`、相同报告对比和无效报告 JSON 错误。
+- 测试必须覆盖 `history --json`、`history --format markdown --out`、`history --fail-on high`、不足两份报告和无效报告 JSON 错误。
+- 测试必须覆盖 `portfolio --json`、`portfolio --owners-template --json`、`portfolio --owners-template --out`、生成模板被 `--owners` 读取且 TODO 占位不计入真实分配、`portfolio --owners <owners.json> --json` 的 owner 覆盖、schemaVersion/historiesDir 合同、trimmed historiesDir 接受、trimmed projectId 接受、blank/duplicate projectId invalid_config、trimmed owner/team/status/priority 接受、missing/blank team gate 失败、placeholder owner 映射、stale owner 映射、`ownerWorkload[]` 和 `ownerReadinessItems[]`、`portfolio --fail-on-owner-gaps` 的失败和通过路径、`portfolio --format markdown --out`、`portfolio --format jsonl --out`、`portfolio --format csv --out`、`portfolio --format owner-workload-jsonl --out`、`portfolio --format owner-workload-csv --out`、`portfolio --format owner-readiness-jsonl --out`、`portfolio --format owner-readiness-csv --out`、`portfolio --bundle-out` 首次写入/重复写入拒绝/`--force` 安全覆盖/脏目录拒绝、`portfolio --fail-on high`、少于两份 history JSON 目录、无效 history JSON 错误、无效 owners JSON 错误，以及 owner 字段出现但不是字符串时的 `invalid_config` 错误。
+- 测试必须覆盖发布包包含 SDD 文档、CHANGELOG 和发布检查清单，且不包含 research 或立项草稿。
+- 测试必须覆盖 verify 成功路径、来源证据门禁 check、缺失 config/baseline 失败路径、CI 工作流内容失败路径，以及生成报告产物后 baseline 不被污染。
+- 测试必须覆盖规则来源注册表、所有规则的 `sourceRefs`、`rules/explain/scan` 来源输出，以及 SARIF 来源透传。
+- 测试必须覆盖来源质量字段、`sourceSummary` 推导、Markdown/action-plan 来源等级展示。
+- 测试必须覆盖 sources 命令列出来源使用关系，以及 sources verify 离线审计注册表。
+- 测试必须覆盖 sources coverage 输出真实反馈来源、规则证据缺口、下一步调研任务、规则覆盖明细和 Markdown 落盘。
+- 测试必须覆盖 `dependency.sdk_matrix_risk` 同时具备官方平台边界、内置矩阵和真实反馈来源，并确认 coverage 不再生成该规则的 P0 官方证据缺口任务。
+- 测试必须覆盖当前规则集没有 P2 真实反馈缺口，`sources coverage` 的 `researchTasks[]` 为空。
+- 测试必须覆盖 `sources coverage --fail-on-gaps` 门禁、init 生成 CI 中的来源证据门禁、verify 对 CI 来源证据门禁的检查，以及 release smoke 中的安装后门禁。
+- 测试必须覆盖 Android 原生样例，包含 Manifest 权限/组件、Gradle 依赖、Android 专属规则、组件入口迁移风险和鸿蒙权限规则隔离。
+- 测试必须覆盖 Android BillingClient / Google Play Billing 依赖，证明其按 IAP/订阅进入 SDK 矩阵、商业化规则、隐私主题和材料清单。
+- 测试必须覆盖 Android BillingClient / Google Play Billing 依赖缺少购买闭环源码信号时触发 `commercial.iap_validation_evidence`，并输出 `iapValidationIssues[]`。
+- 测试必须覆盖 ArkTS IAP/Purchase Kit 入口缺少购买闭环源码信号时触发 `arkts.iap_validation_evidence`，输出 `sourceLanguage = "arkts"` 的 `iapValidationIssues[]`，进入 materials IAP `validationReview`、`riskKind = "arkts_iap_api"` checklist 行和 `category = "iap"` validation task；同一样例不得触发 `commercial.iap_validation_evidence`。
+- 测试必须覆盖 Android 账号登录/OAuth 依赖、登录回跳或 ArkTS AccountKit 使用缺少登录闭环源码信号时触发 `identity.account_auth_validation_evidence`，并输出 `accountAuthValidationIssues[]`。
+- 测试必须覆盖 Android 通知/推送入口缺少交付信号、韧性治理信号和目标真机矩阵组合证据时触发 `android.notification_push_validation_evidence`，并输出 `notificationPushValidationIssues[]` 的 `requiredPattern` 与 `triggeringSignals[]`。
+- 测试必须覆盖 ArkTS notificationManager 使用缺少通知/推送闭环源码信号时触发 `arkts.notification_push_validation_evidence`，并输出 `sourceLanguage = "arkts"` 的 `notificationPushValidationIssues[]` 与 materials 通知/推送 validation task。
+- 测试必须覆盖 Android WebView/JSBridge 入口缺少迁移闭环源码信号时触发 `android.webview_validation_evidence`，并输出 `webViewValidationIssues[]`。
+- 测试必须覆盖 ArkTS WebView/ArkWeb 入口缺少迁移闭环源码信号时触发 `arkts.webview_validation_evidence`，输出 `sourceLanguage = "arkts"` 的 `webViewValidationIssues[]`，进入 materials WebView/ArkWeb `validationReview` 和 validation task；同一样例不得触发 `android.webview_validation_evidence`，临时补齐 ArkTS 导航 allowlist、JSBridge 校验、文件选择、下载保存、cookie/session、安全策略或错误恢复信号后该规则必须消失。
+- 测试必须覆盖 ArkTS 文件/媒体入口缺少读写闭环源码信号时触发 `arkts.storage_file_validation_evidence`，输出 `sourceLanguage = "arkts"` 的 `storageFileValidationIssues[]`，进入 materials 存储/文件 `validationReview` 和 `storage_file` validation task；同一样例不得触发 `android.storage_file_validation_evidence`，临时补齐 ArkTS `fs.statSync`、MIME/大小校验、错误恢复、授权释放和保存路径证据后该规则必须消失。
+- 测试必须覆盖 materials 命令的 JSON/Markdown 输出，证明权限说明、SDK 清单、HarmonyOS 工程结构就绪性、商业化检查项和 Android 组件清单来自真实扫描事实。
+- 测试必须覆盖 scan/materials 命令输出 `sdkRuntimeSignals[]`，证明 Firebase Analytics `logEvent` / `setConsent`、Firebase Crashlytics `recordException` / 未发送报告控制、Google Mobile Ads `MobileAds.initialize` / `loadAd` / 广告隐私配置会生成本地源码运行时证据。
+- 测试必须覆盖 materials 命令输出 `sdkOperationalChecklist[]`，证明 Firebase Analytics、Firebase Crashlytics 和 Google Mobile Ads / AdMob 会生成本地交接检查项、验收口径、运行时信号明细和不执行 SDK 的边界说明。
+- 测试必须覆盖 materials 命令输出 `sdkOperationalChecklist[].runtimeValidationReview`、`summary.sdkRuntimeValidationIssueCount` 和 `summary.sdkRuntimeValidationReadyCount`；默认 Android 样例中 Firebase Analytics、Firebase Crashlytics 和 Google Mobile Ads / AdMob 必须全部 ready。
+- 测试必须覆盖删除 analytics 采集开关、crash 上传开关和 `MobileAds.setRequestConfiguration(...)` 应用调用后的本地源码样例，证明 `runtimeValidationReview.missingSignals[]` 分别包含 `analytics_collection_toggle`、`crash_collection_toggle` 和 `ads_request_configuration`，且会生成 3 条 `category = "sdk_runtime"` 的 Android validation task；删除广告应用调用时仍保留广告隐私控制信号，证明 Builder 隐私配置不再误算为已应用请求配置。
+- 安装后 release smoke 必须覆盖 SDK 运行时闭环 ready 路径和 gap 路径，并在 JSON 摘要中暴露 ready 计数、issue 计数、`sdk_runtime` task 计数和三类缺失信号检查结果。
+- 测试必须覆盖 DevEco/Hvigor 工程结构异常，包括 srcPath 缺失、module.json5 缺失、模块名不一致和模块未声明。
+- 测试必须覆盖 DevEco/Hvigor 构建日志摄取，包括日志失败信号触发 `deveco.hvigor_build_log_errors`，材料清单输出构建日志问题和复验动作，生成 `devecoBuildLogTasks[]`、`devecoBuildLogOwnerWorkload[]`、`devecoBuildLogTaskOwnerReadinessItems[]`、`devecoBuildLogTaskOwnerGate`、`devecoBuildLogTaskEvidenceReadinessItems[]`、`devecoBuildLogTaskEvidenceGate` 和 `devecoBuildLogTaskReadinessGate`，导出 `deveco-build-log-tasks-jsonl|deveco-build-log-tasks-csv`、`deveco-build-log-owner-workload-jsonl|deveco-build-log-owner-workload-csv`、`deveco-build-log-task-owner-readiness-jsonl|deveco-build-log-task-owner-readiness-csv`、`deveco-build-log-task-evidence-readiness-jsonl|deveco-build-log-task-evidence-readiness-csv` 与 `deveco-build-log-task-readiness-jsonl|deveco-build-log-task-readiness-csv`，并覆盖 `compile_syntax` 的编译报错定位动作与 `artifact_packaging` 的 HAP/HAR/HSP 产物核对动作。测试还必须证明 `devecoBuildLogTasks[]` 标出首个可修复失败点、构建摘要行和后续可能级联任务，JSONL/CSV 导出包含 `schemaVersion = "deveco-build-log-task.v5"`、`triageOrder`、`isFirstFailure`、`blockedByTaskId`、`triageLane`、`triageReason`、`sourceIssueCount`、`duplicateIssueCount`、`relatedEvidenceRefs`、`ownerLane`、`primaryOwnerRole`、`ownerNextAction`、task owner/gate 字段和 task evidence/gate/readiness 字段，并证明重复日志行会聚合成更少的可派工任务。owner workload JSONL/CSV 必须包含 `schemaVersion = "deveco-build-log-owner-workload.v1"`、`ownerLane`、`primaryOwnerRole`、P0/P1/first-failure/blocked/grouped/duplicate 计数、source issue type 汇总、taskIds 和 local-only 边界；build-log task owners 必须覆盖 template placeholder、ready owners、wrong schema、wrong projectPath、trim、blank/duplicate taskId、missing/blank owner/team、partial stale 映射和 gate exit 2；build-log task evidence 必须覆盖 template placeholder、ready evidence、wrong schema、wrong projectPath、evidenceRefs 项目外引用、partial/stale evidence 合并、task 行 evidence 字段和 evidence readiness JSONL/CSV；build-log task readiness 必须覆盖缺 owner/evidence 文件、ready owners+evidence、缺 team、partial/blocked 元数据、blocked upstream first-failure 让 7 个下游任务进入 `triage_dependency_gap` 且 gate exit 2，并在 gate/release smoke 中输出 7 个 `triageDependencyGapTaskIds` 和 1 个 `triageDependencyBlockerTaskIds`、JSONL/CSV 状态板和 ready bundle manifest。
+- 测试必须覆盖 DevEco/Hvigor build-log owner/evidence gate 的缺口 task ID 输出：owner gate 在 template、ready、missing/blank owner/team、partial/stale 路径输出 `unassignedTaskIds[]`、`placeholderTaskIds[]` 和 `staleTaskIds[]`；evidence gate 在 template、ready、partial/blocked/stale 路径输出 `openTaskIds[]`、`missingTaskEvidenceIds[]`、`placeholderTaskIds[]`、`blockedTaskIds[]` 和 `staleTaskIds[]`；安装后 release smoke 必须验证这些数组计数。
+- 测试必须覆盖 DevEco/Hvigor build-log repair-readiness gate 的状态桶 task ID 输出：missing 元数据时 `readyTaskIds[]` 为空且 owner+evidence 缺口任务进入 `ownerAndEvidenceGapTaskIds[]`，ready 元数据时 `readyTaskIds[]` 覆盖 8 个当前任务，blocked upstream 路径输出 `blockedTaskIds[]`，缺 team 路径输出 `ownerGapTaskIds[]`，partial 路径同时输出 `blockedTaskIds[]`、`triageDependencyGapTaskIds[]` 和 `ownerAndEvidenceGapTaskIds[]`；安装后 release smoke 必须验证 ready/blocked 状态桶计数，证明 CI 和本地脚本无需解析 JSONL 行即可消费 gate。
+- 测试必须覆盖依赖版本可复现性，包括 `latest`、范围版本、本地路径和精确版本不误报。
+- 测试必须覆盖依赖锁文件覆盖，包括缺失锁文件触发 `dependency.lockfile_coverage`，以及存在锁文件时不误报。
+- 测试必须覆盖锁文件内容一致性，包括空/过期锁文件触发 `dependency.lockfile_consistency`，以及锁文件包含直接依赖时不误报。
+- 测试必须覆盖 Flutter 插件 / Platform Channel 迁移雷达，包括 `pubspec.yaml` 插件依赖、Dart MethodChannel/EventChannel/BasicMessageChannel/PlatformView、Dart channel API 调用面、根目录或嵌套 `ohos/` ArkTS/ETS 实现证据、OHOS channel handler 证据、`flutter.platform_channel_inventory` finding、`flutterMigration.migrationTasks[]`、ready/gap task 计数和 `flutter-migration-tasks-jsonl|flutter-migration-tasks-csv` 导出。
+- 测试必须覆盖 Flutter migration tasks 的 JSONL/CSV 本地导出，证明 `recordType`、`schemaVersion`、稳定 taskId、channel/viewType、OHOS evidence 数量、`apiSurfaceReady`、`apiSurfaceState`、Dart/OHOS API surface refs、`apiSurfaceReviewState`、能力 hint、隐私主题 hint、复核动作、状态、优先级、测试矩阵、task owner 字段、owner readiness 字段、owner gate 摘要和 offline/no-auth/no-writeback 边界可被脚本或表格消费。
+- 测试必须覆盖 Flutter task owners 模板、projectPath 绑定、placeholder 不计入已分配、完整 owners 门禁通过、wrong schema/projectPath `invalid_config`、missing team、partial/stale owners readiness 缺口、gate task ID 数组和 JSONL/CSV owner readiness 导出；安装后 release smoke 必须验证这些数组计数、readiness 行数和 bundle manifest 中 `gates.flutterTaskOwner` 的 disabled/ok 状态。
+- 测试必须覆盖 React Native 桥接与原生模块信号，包括 JS `NativeModules`/TurboModule/原生组件、JS 方法调用、事件订阅、原生组件渲染，以及 Android `@ReactMethod` / iOS `RCT_EXPORT_METHOD` 导出方法。
+- 测试必须覆盖 React Native JS 到原生映射矩阵，包括已匹配方法、缺少原生事件导出和缺少原生组件导出三类状态，并验证 materials 与 finding 保留映射证据。
+- 测试必须覆盖 React Native migration tasks，包括稳定 taskId、P0/P1 优先级、ownerRole、nextActions、acceptanceCriteria、testMatrix 和 nativeEvidence。
+- 测试必须覆盖 React Native migration tasks 的 JSONL/CSV 本地导出，证明 `recordType`、`schemaVersion`、任务 ID、证据、native evidence 数量、状态、优先级、测试矩阵和 offline/no-auth/no-writeback 边界可被脚本或表格消费。
+- 测试必须覆盖 Android validation tasks，包括稳定 taskId、P0/P1 优先级、ownerRole、required/present signals、触发证据、nextActions、acceptanceCriteria、testMatrix 和本地边界说明。
+- 测试必须覆盖 Android validation tasks 的 JSONL/CSV 本地导出，证明 `recordType`、`schemaVersion`、类别、任务 ID、证据、触发证据、状态、优先级、测试矩阵和 offline/no-auth/no-writeback 边界可被脚本或表格消费。
+- 测试必须覆盖 `materials --bundle-out`，证明单项目 materials 交付包写出 JSON、Markdown、Flutter migration task JSONL/CSV、Flutter task owner readiness JSONL/CSV、ArkTS permission gap JSONL/CSV、ArkTS permission gap owner/evidence readiness JSONL/CSV、RN task JSONL/CSV、RN task owner/evidence readiness JSONL/CSV、RN task readiness JSONL/CSV、DevEco/Hvigor build-log task JSONL/CSV、DevEco/Hvigor build-log owner workload JSONL/CSV、DevEco/Hvigor build-log task readiness JSONL/CSV、Android validation task JSONL/CSV、Android validation task readiness JSONL/CSV、Android validation task owner/evidence readiness JSONL/CSV 和 manifest，manifest 包含文件清单、关键材料计数、ArkTS permission gap owner/evidence gate、ArkTS permission gap owner/evidence readiness 缺口计数、Flutter migration task/gap/ready 计数、Flutter owner gate、Flutter owner readiness 缺口计数、SDK 运营交接清单计数、SDK 本地运行时信号计数、RN 任务计数、RN owner/evidence/readiness gate、DevEco/Hvigor 构建日志任务计数、DevEco/Hvigor 构建日志 owner workload 计数、DevEco/Hvigor build-log readiness 计数和 gate、Android validation task 计数、Android validation task readiness 计数、Android validation task owner/evidence readiness 缺口计数和 offline/no-auth/no-writeback 边界，并覆盖首次写入、重复写入默认拒绝、`--force` 只覆盖已知 bundle 文件、脏目录拒绝且不删除无关内容。
+- 测试必须覆盖 ArkTS permission gap owner 元数据链路，包括 owner 模板、projectPath 绑定、placeholder 不计入已分配、完整 owners 门禁通过、wrong schema/projectPath `invalid_config`、missing/blank owner/team、partial/stale owner readiness 缺口、gate gap ID 数组、ArkTS permission gap JSONL/CSV owner 字段和 owner readiness JSONL/CSV 导出；安装后 release smoke 必须验证这些数组计数、readiness 行数和 bundle manifest 中 `gates.arktsPermissionGapOwner` 的 disabled/ok 状态。
+- 测试必须覆盖 ArkTS permission gap evidence 元数据链路，包括 evidence 模板、projectPath 绑定、URL/绝对路径/项目外 evidenceRefs `invalid_config`、placeholder 不计入已关闭、完整 done/passed/reviewer/evidenceRefs 门禁通过、wrong schema/projectPath `invalid_config`、blank reviewer、partial/blocked/stale evidence readiness 缺口、gate gap ID 数组、ArkTS permission gap JSONL/CSV evidence 字段和 evidence readiness JSONL/CSV 导出；安装后 release smoke 必须验证这些数组计数、readiness 行数和 bundle manifest 中 `gates.arktsPermissionGapEvidence` 的 disabled/ok 状态。
+- 测试必须覆盖 Android validation task owners 模板、projectPath 绑定、placeholder 不计入已分配、完整 owners 门禁通过、partial/stale owners readiness 缺口、JSONL/CSV owner 字段和 invalid owners JSON 错误。
+- 测试必须覆盖 Android validation task owner readiness JSONL/CSV 导出，证明 `recordType`、`schemaVersion`、稳定 `handoffId`、owner/team/status/priority、reason/action、unassigned/stale 类型和 offline/no-auth/no-writeback 边界可被脚本或表格消费。
+- 测试必须覆盖 Android validation task readiness JSONL/CSV 导出，证明 `recordType = "android_validation_task_readiness"`、`schemaVersion`、`readinessState`、`readyForReleaseReview`、`blockingReasons`、owner/evidence 下一步动作和 offline/no-auth/no-writeback 边界可被脚本或表格消费。
+- 测试必须覆盖 Android validation task readiness gate 的状态桶 task ID 输出：missing 元数据时 `readyTaskIds[]` 为空且 owner+evidence 缺口任务进入 `ownerAndEvidenceGapTaskIds[]`，ready 元数据时 `readyTaskIds[]` 覆盖全部当前任务，缺 team 路径输出 `ownerGapTaskIds[]`，blank 元数据路径输出 `ownerGapTaskIds[]` 与 `evidenceGapTaskIds[]`，partial 路径同时输出 `readyTaskIds[]`、`blockedTaskIds[]` 和 `ownerAndEvidenceGapTaskIds[]`；安装后 release smoke 必须验证这些状态桶计数。
+- 测试必须覆盖 Android validation task owner/evidence gate 的缺口 task ID 输出：owner gate 在 template、ready、missing team、blank metadata、partial/stale 路径输出 `unassignedTaskIds[]`、`placeholderTaskIds[]` 和 `staleTaskIds[]`；evidence gate 在 template、ready、blank reviewer、partial/blocked/stale 路径输出 `openTaskIds[]`、`missingTaskEvidenceIds[]`、`placeholderTaskIds[]`、`blockedTaskIds[]` 和 `staleTaskIds[]`；安装后 release smoke 必须验证这些数组计数。
+- 测试必须覆盖 Android validation task evidence 模板、projectPath 绑定、evidenceRefs 项目内相对引用合同、placeholder 不计入已关闭、完整 evidence 门禁通过、partial/stale evidence readiness 缺口、Android task JSONL/CSV evidence 字段、evidence readiness JSONL/CSV 导出和 invalid evidence JSON 错误。
+- 测试必须覆盖 ArkTS API/import 清单，包括 WebView、定位、相机/相册、录音/麦克风、文件、推送和支付/IAP 信号。
+- 测试必须覆盖 ArkTS 权限映射缺口，包括源码使用定位、相机、相册、录音/麦克风 API 但 `requestPermissions` 缺少候选权限时触发 `arkts.permission_mapping_gap`。
+- 测试必须覆盖 Android 组件入口迁移风险，包括 exported activity 或带 intent-filter 组件触发 `android.component_entrypoint_migration`，材料清单输出 reviewRequired 和迁移动作。
+- 测试必须覆盖 Android 后台/回调组件迁移风险，包括未 exported 的 Service/Receiver 触发 `android.background_component_migration`，材料清单输出 background/callback 风险分类和 reviewRequired。
+- 测试必须覆盖 Android 深链/App Links 迁移风险，包括 ACTION_VIEW/BROWSABLE、scheme/host/path 和 autoVerify 触发 `android.deep_link_migration`，材料清单输出链接迁移动作。
+- 测试必须覆盖 Android 深链/App Links 回调闭环证据缺口，包括默认样例触发 `android.deep_link_validation_evidence`，临时补 Intent URI 接收、URI 参数解析、host/scheme allowlist、OAuth state、支付 callback、路由分发和错误回退证据后不触发该规则。
+- 测试必须覆盖 Android 账号登录/OAuth 迁移风险，包括账号 SDK 依赖和 OAuth/登录回跳触发 `identity.account_auth_migration`，材料清单输出账号提供方、OAuth 回调、token/session、退出/撤销授权和真机登录验收动作。
+- 测试必须覆盖 Android 分享/系统 Intent 迁移风险，包括 ACTION_SEND/ACTION_SEND_MULTIPLE、Intent.createChooser、Intent.setType/MIME 类型、EXTRA_STREAM、FileProvider 和 URI 读授权触发 `android.share_intent_migration`，材料清单输出分享/文件授权迁移动作。
+- 测试必须覆盖 Android 分享/系统 Intent 闭环证据缺口，包括默认样例触发 `android.share_intent_validation_evidence`，临时补无接收端降级、分享结果/取消处理、接收 payload 解析、URI 授权生命周期、MIME/大小校验、多附件处理和目标真机分享矩阵后不触发该规则。
+- 测试必须覆盖 Android WebView/JSBridge/文件上传下载迁移风险，包括 `android.webkit.WebView`、`setJavaScriptEnabled(true)`、`addJavascriptInterface`、`evaluateJavascript`、`loadUrl`、`WebViewClient`、`WebChromeClient`、`onShowFileChooser`、`setDownloadListener`、DOM storage、mixed content、third-party cookies 和 file access 设置触发 `android.webview_migration`，材料清单输出 WebView/ArkWeb 迁移动作，且不要求用户手填项目画像。
+- 测试必须覆盖 Android 地图 SDK/MapView 迁移风险，包括 Google Maps SDK Gradle 依赖、`MapView`、`getMapAsync`、`GoogleMap`、`MarkerOptions`、`PolylineOptions`、`CameraUpdateFactory`、`LatLngBounds` 和 `UiSettings` 触发 `android.map_sdk_migration`，材料清单输出地图 SDK/MapView 迁移动作，且不运行地图 SDK、不请求定位。
+- 测试必须覆盖 Android 地图 SDK/MapView 闭环证据缺口，包括默认样例触发 `android.map_validation_evidence` 和 `map_sdk` Android validation task，materials 输出 `androidMapSignals[]`、`mapValidationSignalCount`、`mapValidationIssueCount`、required/present signals、triggeringEvidenceRefs 和地图测试矩阵。
+- 测试必须覆盖 Android 定位迁移风险，包括精确/粗略/后台定位权限、前台定位服务、`FusedLocationProviderClient`、`LocationServices.getFusedLocationProviderClient`、`getCurrentLocation`、`getLastLocation`、`requestLocationUpdates`、`LocationCallback`、`LocationRequest`、高精度定位、`LocationManager` 和 `GeofencingClient/addGeofences` 触发 `android.location_migration`，材料清单输出定位迁移动作，且不请求设备定位。
+- 测试必须覆盖 Android 定位闭环证据缺口，包括默认样例触发 `android.location_validation_evidence`，临时补定位权限授权/拒绝处理、粗略/精确定位降级、provider/GMS 不可用降级、定位结果/错误回调、停止订阅、地理围栏事件/错误处理、频率耗电治理和目标真机定位矩阵证据后不触发该规则。
+- 测试必须覆盖 ArkTS 定位闭环证据缺口，包括 `@ohos.geoLocationManager` / `geoLocationManager.getCurrentLocation(...)` 样例触发 `sourceLanguage = "arkts"` 的 `locationValidationIssues[]`、`arkts.location_validation_evidence`、定位 `validationReview.issues[]` 和 `location` validation task；同一样例不得触发 Android 定位迁移或 Android 定位 validation finding；临时补 ArkTS 权限状态处理、精确/模糊定位降级、定位服务不可用兜底、BusinessError/空结果处理、`geoLocationManager.off('locationChange')`、频率耗电治理和目标真机定位矩阵证据后该规则必须消失。
+- 测试必须覆盖 Android 相机/相册/媒体选择迁移风险，包括 `CAMERA`、`READ_MEDIA_*`、`ActivityResultContracts.PickVisualMedia`、`ActivityResultContracts.TakePicture`、`MediaStore.ACTION_IMAGE_CAPTURE`、`ACTION_PICK`/`GET_CONTENT`/`OPEN_DOCUMENT`、CameraX、MediaStore、EXIF 和媒体依赖触发 `android.media_picker_migration`，材料清单输出媒体迁移动作，且不打开相机、不读取照片。
+- 测试必须覆盖 Android 相机/相册/媒体选择闭环证据缺口，包括默认样例触发 `android.media_picker_validation_evidence`，临时补 ActivityResult 回调处理、拍摄输出 URI、CameraX 生命周期/失败处理、媒体 URI 处理、EXIF 隐私处理、MIME/大小校验和取消/错误恢复证据后不触发该规则。
+- 测试必须覆盖 ArkTS 相机/相册/媒体选择闭环证据缺口，包括默认 ArkTS 样例触发 `arkts.media_picker_validation_evidence`、materials 输出 `sourceLanguage = "arkts"` media row 和 `media_picker` validation task、ArkTS-only 样例不触发 `android.media_picker_migration` / `android.media_picker_validation_evidence`，以及临时补 Picker 结果处理、拍摄输出、相机会话生命周期、媒体 URI、EXIF/隐私、MIME/大小校验和取消/错误恢复证据后不触发该规则。
+- 测试必须覆盖 ArkTS 音频/麦克风闭环证据缺口，包括默认 ArkTS 样例触发 `arkts.audio_microphone_validation_evidence`、materials 输出 `sourceLanguage = "arkts"` audio row 和 `audio_microphone` validation task，以及临时补 MICROPHONE 授权/拒绝处理、录音开始/停止、资源释放、BusinessError/中断恢复、格式/时长/大小治理、录音提示/隐私材料和目标真机麦克风矩阵证据后不触发该规则。
+- 测试必须覆盖 ArkTS 网络请求闭环证据缺口，包括默认 ArkTS 样例触发 `arkts.network_request_validation_evidence`、materials 输出 `sourceLanguage = "arkts"` network row 和 `network_request` validation task，以及临时补响应码/结果解析、BusinessError/断网/超时恢复、重试退避、destroy/cancel 资源释放、HTTPS/域名/header 治理和目标真机弱网矩阵证据后不触发该规则。
+- 测试必须覆盖 ArkTS IAP/Purchase Kit 闭环证据缺口，包括默认 ArkTS 样例触发 `arkts.iap_validation_evidence`、materials 输出 `sourceLanguage = "arkts"` IAP row 和 `iap` validation task、ArkTS-only 样例不触发 Android BillingClient validation finding，以及临时补购买结果处理、确认/消耗/finish、purchaseToken/orderId、服务端校验、权益发放、恢复购买、退款/订阅治理和 IAP 沙盒/目标真机矩阵证据后不触发该规则。
+- 测试必须覆盖 Android 后台任务调度迁移风险，包括 `SCHEDULE_EXACT_ALARM`、`RECEIVE_BOOT_COMPLETED`、WorkManager、`PeriodicWorkRequest`、`Constraints`、`AlarmManager.setExactAndAllowWhileIdle`、`JobScheduler`、`JobService`、前台服务和 AndroidX WorkManager 依赖触发 `android.background_task_migration`，材料清单输出后台任务迁移动作，且不执行后台任务、不设置闹钟、不触发开机广播。
+- 测试必须覆盖 Android 后台任务调度闭环证据缺口，包括默认样例触发 `android.background_task_validation_evidence`，临时补 Worker 结果/重试/退避、唯一任务幂等、约束不可满足降级、精确闹钟拒绝降级、PendingIntent 取消/更新、开机/升级重排队、前台服务通知生命周期、电池/Doze 治理和目标真机后台任务矩阵证据后不触发该规则。
+- 测试必须覆盖 Android 蓝牙/BLE/NFC/扫码设备能力迁移风险，包括 `BLUETOOTH_SCAN`、`BLUETOOTH_CONNECT`、`NFC`、`android.hardware.bluetooth_le`、`BluetoothLeScanner`、`BluetoothGatt`、`NfcAdapter`、`IsoDep`、`BarcodeScanner`、ML Kit BarcodeScanning、ZXing 和 BLE 依赖触发 `android.device_capability_migration`，材料清单输出设备能力迁移动作，且不探测硬件、不打开相机、不触发权限弹窗、不连接外设。
+- 测试必须覆盖 Android 蓝牙/BLE/NFC/扫码设备能力闭环证据缺口，包括默认样例触发 `android.device_capability_validation_evidence`，临时补权限拒绝处理、蓝牙关闭/无硬件降级、BLE scan callback 失败处理、GATT 生命周期、NFC Tag/TagLost/IOException 恢复、扫码成功/失败处理和外设矩阵证据后不触发该规则。
+- 测试必须覆盖 ArkTS 蓝牙/BLE/NFC/扫码设备能力闭环证据缺口，包括 `@ohos.bluetooth.*`、`@ohos.nfc.*`、`@kit.ScanKit`、`ble.startBLEScan(...)`、`ble.createGattClientDevice(...)`、`nfc.getNfcTagInfo(...)` 和 `scanBarcode(...)` 触发 `sourceLanguage = "arkts"` 的设备能力信号、`arkts.device_capability_validation_evidence` finding、materials `validationReview.issues[]` 和 `category = "device_capability"` validation task。
+- ArkTS-only 设备能力样例不得触发 `android.device_capability_migration` 或 `android.device_capability_validation_evidence`；临时补权限状态处理、硬件降级、BLE/GATT/NFC/扫码闭环和外设矩阵证据后不得触发 `arkts.device_capability_validation_evidence`。
+- 测试必须覆盖 Android 生物认证/Keystore/加密存储迁移风险，包括 `USE_BIOMETRIC`、`USE_FINGERPRINT`、`BiometricPrompt`、`BiometricManager`、`AndroidKeyStore`、`KeyGenParameterSpec`、`setUserAuthenticationRequired`、`EncryptedSharedPreferences`、Tink 和 JCA crypto primitive 触发 `android.security_auth_storage_migration`，材料清单输出安全迁移动作，且不触发生物认证、不读取 token、不导出密钥、不解密数据。
+- 测试必须覆盖 Android 生物认证/Keystore/加密存储闭环证据缺口，包括默认样例触发 `android.security_auth_validation_evidence`，临时补认证回调、canAuthenticate 降级、KeyStore alias 生成/读取/删除、密钥失效异常恢复、安全存储读写/清理、加密测试向量和真机安全矩阵证据后不触发该规则。
+- 测试必须覆盖 Android 通知/推送迁移风险，包括 `POST_NOTIFICATIONS`、push Service/Receiver 或推送 SDK 依赖触发 `android.notification_push_migration`，材料清单输出权限/组件/依赖三类信号。
+- 测试必须覆盖 Android 通知/推送韧性闭环证据缺口，包括默认样例触发 `android.notification_push_validation_evidence`，临时补通知权限关闭降级、token 生命周期、消息接收/展示/点击、重复消息幂等、离线/弱网重试、点击 payload 校验和目标真机通知/推送矩阵证据后不触发该规则。
+- 测试必须覆盖 ArkTS-only notificationManager 样例不会误触发 Android 通知/推送规则。
+- 测试必须覆盖 Android Provider 数据边界迁移风险，包括 provider authorities、读写权限或 URI 授权触发 `android.provider_data_boundary_migration`，材料清单输出 Provider 数据边界。
+- 测试必须覆盖 Android 存储/文件迁移风险，包括 `READ_EXTERNAL_STORAGE`、Provider URI 分享或文件类依赖触发 `android.storage_file_migration`，材料清单输出权限/Provider/依赖三类信号。
+- 测试必须覆盖 Android 存储/文件访问闭环证据缺口，包括默认样例触发 `android.storage_file_validation_evidence`，临时补 ContentResolver 输入/输出流、DocumentFile、持久化 URI 权限、MIME/大小校验、应用私有目录和错误恢复证据后不触发该规则。
+- 测试必须覆盖 JSON5-like 配置解析稳健性，包括注释、单引号、尾逗号、裸 key 和字符串里的 `//`、`/* ... */`、逗号、花括号、引号不被误处理。
+- 测试必须覆盖 HarmonyOS 入口文件存在性，包括 `srcEntry` 和 profile 页面路径缺失时触发 `config.module_entry_files`。
+- 测试必须覆盖 materials 对 HarmonyOS 入口文件和 DevEco/Hvigor 拓扑问题的材料化输出，不要求用户手填项目画像。
+- 测试必须覆盖 materials 对 DevEco/Hvigor 构建日志问题的材料化输出、`devecoBuildLogTasks[]`、`devecoBuildLogOwnerWorkload[]`、first-failure triage 字段、task JSONL/CSV 导出和 owner workload JSONL/CSV 导出，不执行构建、不要求用户手填项目画像。
+
+## G. 清理
+
+主交付不得依赖旧网页表单。网页可以作为未来展示层存在，但不能是第一入口，也不能是唯一可运行能力。

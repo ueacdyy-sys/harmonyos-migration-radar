@@ -1,0 +1,29 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default"
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry"
+    },
+    {
+      "name": "feature",
+      "srcPath": "./feature"
+    },
+    {
+      "name": "ghost",
+      "srcPath": "./ghost"
+    }
+  ]
+}

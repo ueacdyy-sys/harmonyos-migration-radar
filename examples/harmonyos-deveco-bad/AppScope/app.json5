@@ -1,0 +1,9 @@
+{
+  "app": {
+    "bundleName": "com.example.devecobad",
+    "versionCode": 1000000,
+    "versionName": "1.0.0",
+    "icon": "app_icon",
+    "label": "DevEco Bad"
+  }
+}

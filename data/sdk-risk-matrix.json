@@ -1,0 +1,285 @@
+{
+  "version": 4,
+  "entries": [
+    {
+      "id": "alipay-cashier",
+      "name": "Alipay Cashier SDK",
+      "vendor": "Alipay",
+      "packagePatterns": ["@cashier_alipay/cashiersdk", "alipay", "com.alipay.sdk", "alipaysdk-android"],
+      "kind": "payment",
+      "riskKind": "commercial_payment",
+      "topics": ["payment", "third_party_sdk"],
+      "recommendation": "核对支付场景、商户配置、回调安全、退款说明、第三方 SDK 披露和上架截图材料。"
+    },
+    {
+      "id": "google-play-billing",
+      "name": "Google Play Billing Library",
+      "vendor": "Google Play",
+      "packagePatterns": ["com.android.billingclient:billing", "com.android.billingclient:billing-ktx", "billingclient", "billing-ktx"],
+      "kind": "iap",
+      "riskKind": "commercial_iap",
+      "topics": ["iap", "payment", "third_party_sdk"],
+      "recommendation": "识别 Android 源项目中的商品、订阅、票据校验和权益发放链路；迁移前对照鸿蒙/AppGallery IAP 替代、沙盒、退款、回调和上架材料。"
+    },
+    {
+      "id": "google-sign-in",
+      "name": "Google Sign-In / Google Identity Services",
+      "vendor": "Google",
+      "packagePatterns": ["com.google.android.gms:play-services-auth", "play-services-auth", "com.google.android.libraries.identity.googleid:googleid", "googleid"],
+      "kind": "account_auth",
+      "riskKind": "account_oauth_identity",
+      "topics": ["account", "personal_information", "third_party_sdk"],
+      "recommendation": "识别 Google 登录、OIDC/OAuth、server auth code、用户资料和退出/撤销授权链路；迁移前对照华为账号或自有账号方案，补齐回调、弱网、取消授权、隐私披露和真机验证。"
+    },
+    {
+      "id": "android-credential-manager",
+      "name": "AndroidX Credential Manager",
+      "vendor": "AndroidX",
+      "packagePatterns": ["androidx.credentials:credentials", "androidx.credentials:credentials-play-services-auth", "credential-manager"],
+      "kind": "account_auth",
+      "riskKind": "account_credential_manager",
+      "topics": ["account", "personal_information", "third_party_sdk"],
+      "recommendation": "盘点 Credential Manager 凭据读取、Google 凭据桥接、passkey/密码回退和异常码；迁移到鸿蒙时需要重新确认账号提供方、授权弹窗、回退路径和设备兼容测试。"
+    },
+    {
+      "id": "huawei-account-kit",
+      "name": "Huawei Account Kit",
+      "vendor": "Huawei",
+      "packagePatterns": ["com.huawei.hms:hwid", "com.huawei.hms:account", "hms-account", "hwid"],
+      "kind": "account_auth",
+      "riskKind": "account_huawei_kit",
+      "topics": ["account", "personal_information", "third_party_sdk"],
+      "recommendation": "核对华为账号授权范围、OAuth 回调、用户资料字段、退出登录、撤销授权、隐私披露和真机登录验证材料。"
+    },
+    {
+      "id": "firebase-auth",
+      "name": "Firebase Authentication",
+      "vendor": "Google Firebase",
+      "packagePatterns": ["com.google.firebase:firebase-auth", "firebase-auth"],
+      "kind": "account_auth",
+      "riskKind": "account_auth_backend",
+      "topics": ["account", "personal_information", "third_party_sdk"],
+      "recommendation": "识别 Firebase Auth 登录提供方、token 刷新、匿名/手机号/第三方登录和后端校验链路；迁移前确认鸿蒙侧 SDK 可用性、自有账号替代和隐私材料。"
+    },
+    {
+      "id": "firebase-analytics",
+      "name": "Firebase Analytics",
+      "vendor": "Google Firebase",
+      "packagePatterns": ["com.google.firebase:firebase-analytics", "firebase-analytics", "FirebaseAnalytics"],
+      "kind": "analytics",
+      "riskKind": "analytics_event_tracking",
+      "topics": ["analytics", "personal_information", "device_identifier", "third_party_sdk"],
+      "recommendation": "盘点埋点事件、用户属性、转化归因、自动采集开关、设备标识和隐私披露；迁移前确认鸿蒙侧统计方案、数据最小化、用户控制和目标真机埋点验收。"
+    },
+    {
+      "id": "firebase-crashlytics",
+      "name": "Firebase Crashlytics",
+      "vendor": "Google Firebase",
+      "packagePatterns": ["com.google.firebase:firebase-crashlytics", "firebase-crashlytics", "Crashlytics"],
+      "kind": "crash_reporting",
+      "riskKind": "crash_diagnostics",
+      "topics": ["crash_reporting", "diagnostics", "device_identifier", "personal_information", "third_party_sdk"],
+      "recommendation": "盘点崩溃日志、ANR、非致命异常、用户标识、自定义 key、日志脱敏和上传开关；迁移前确认鸿蒙侧崩溃诊断方案、隐私披露、异常复现和发布后监控交接。"
+    },
+    {
+      "id": "google-mobile-ads",
+      "name": "Google Mobile Ads SDK",
+      "vendor": "Google AdMob",
+      "packagePatterns": ["com.google.android.gms:play-services-ads", "play-services-ads", "MobileAds", "AdMob"],
+      "kind": "ads",
+      "riskKind": "ads_monetization_attribution",
+      "topics": ["ads", "advertising_id", "personal_information", "third_party_sdk"],
+      "recommendation": "盘点广告位、广告标识、个性化广告开关、归因、收益结算和第三方 SDK 披露；迁移前确认鸿蒙侧广告变现替代、隐私同意、无广告降级和上架材料。"
+    },
+    {
+      "id": "facebook-login",
+      "name": "Facebook Login SDK",
+      "vendor": "Meta",
+      "packagePatterns": ["com.facebook.android:facebook-login", "facebook-login"],
+      "kind": "account_auth",
+      "riskKind": "account_social_login",
+      "topics": ["account", "personal_information", "third_party_sdk"],
+      "recommendation": "确认社交登录授权范围、回调 Activity、token 存储、退出/撤销授权、隐私披露和鸿蒙侧替代账号方案。"
+    },
+    {
+      "id": "google-maps-android",
+      "name": "Google Maps SDK for Android",
+      "vendor": "Google Maps Platform",
+      "packagePatterns": ["com.google.android.gms:play-services-maps", "com.google.android.libraries.maps", "maps-sdk", "google-maps-android"],
+      "kind": "map",
+      "riskKind": "map_sdk_runtime",
+      "topics": ["map", "location", "device_testing", "third_party_sdk"],
+      "recommendation": "盘点 MapView/MapFragment、GoogleMap、Marker/Overlay、Camera/Viewport、API key、地图加载失败和无 GMS/地图服务设备；迁移前确认鸿蒙 Map Kit 或替代地图方案、SDK 披露和目标真机地图矩阵。"
+    },
+    {
+      "id": "google-play-services-location",
+      "name": "Google Play services Location",
+      "vendor": "Google Play services",
+      "packagePatterns": ["com.google.android.gms:play-services-location", "play-services-location", "FusedLocationProviderClient"],
+      "kind": "location",
+      "riskKind": "fused_location_runtime",
+      "topics": ["location", "device_testing", "third_party_sdk"],
+      "recommendation": "盘点 FusedLocationProviderClient、精确/粗略/后台定位权限、provider 不可用、无 GMS、停止订阅、耗电治理和真机定位矩阵；迁移前确认鸿蒙定位能力、隐私披露和目标设备定位验收。"
+    },
+    {
+      "id": "huawei-map-kit",
+      "name": "Huawei Map Kit",
+      "vendor": "Huawei",
+      "packagePatterns": ["com.huawei.hms:maps", "hms-map", "huawei-map-kit"],
+      "kind": "map",
+      "riskKind": "map_sdk_runtime",
+      "topics": ["map", "location", "device_testing", "third_party_sdk"],
+      "recommendation": "核对华为地图 SDK 的服务开通、API key、MapView/Fragment、Marker/Overlay、Camera/Viewport、隐私披露和目标真机加载表现。"
+    },
+    {
+      "id": "amap-map",
+      "name": "Amap Map SDK",
+      "vendor": "Amap",
+      "packagePatterns": ["com.amap.api:3dmap", "com.amap.api:map", "amap-map", "3dmap"],
+      "kind": "map",
+      "riskKind": "map_sdk_runtime",
+      "topics": ["map", "location", "device_testing", "third_party_sdk"],
+      "recommendation": "盘点 AMap 地图渲染、Marker/Overlay、Camera/Viewport、地图加载失败、隐私披露和鸿蒙侧 Map Kit 或业务替代方案。"
+    },
+    {
+      "id": "jpush",
+      "name": "JPush SDK",
+      "vendor": "Jiguang",
+      "packagePatterns": ["jpush", "jpush-harmony", "cn.jiguang.sdk", "jpush-android"],
+      "kind": "push",
+      "riskKind": "notification_push",
+      "topics": ["push", "third_party_sdk"],
+      "recommendation": "核对推送权限、通知开关、离线消息、点击跳转和第三方 SDK 信息披露。"
+    },
+    {
+      "id": "amap",
+      "name": "Amap SDK",
+      "vendor": "Amap",
+      "packagePatterns": ["amap-jsapi-loader", "com.amap.api:location", "amap-location"],
+      "kind": "location",
+      "riskKind": "location_map",
+      "topics": ["location", "third_party_sdk"],
+      "recommendation": "核对定位用途、地图 SDK 替代方案、隐私政策披露和真机定位行为。"
+    },
+    {
+      "id": "webview-flutter",
+      "name": "Flutter WebView",
+      "vendor": "Flutter",
+      "packagePatterns": ["webview_flutter"],
+      "kind": "webview",
+      "riskKind": "hybrid_webview",
+      "topics": ["webview"],
+      "recommendation": "验证白屏、跳转、文件上传、登录态、JSBridge 和支付回调行为。"
+    },
+    {
+      "id": "androidx-webkit",
+      "name": "AndroidX WebKit",
+      "vendor": "AndroidX",
+      "packagePatterns": ["androidx.webkit:webkit"],
+      "kind": "webview",
+      "riskKind": "hybrid_webview",
+      "topics": ["webview"],
+      "recommendation": "验证 Android WebView 迁移到鸿蒙 WebView 后的白屏、跳转、登录态、文件上传、JSBridge 和支付回调行为。"
+    },
+    {
+      "id": "androidx-camerax",
+      "name": "AndroidX CameraX",
+      "vendor": "AndroidX",
+      "packagePatterns": ["androidx.camera:", "camera-core", "camera-camera2", "camera-lifecycle", "camera-view", "camerax"],
+      "kind": "file_media",
+      "riskKind": "camera_runtime_media",
+      "topics": ["camera", "media", "device_testing", "third_party_sdk"],
+      "recommendation": "盘点 CameraX Preview/ImageCapture/VideoCapture/ImageAnalysis、生命周期绑定、权限和设备兼容；迁移前对照鸿蒙相机能力、真机拍摄和异常路径验证。"
+    },
+    {
+      "id": "image-picker",
+      "name": "Image Picker",
+      "vendor": "Flutter",
+      "packagePatterns": ["image_picker", "imagepicker"],
+      "kind": "file_media",
+      "riskKind": "media_file_access",
+      "topics": ["media", "file"],
+      "recommendation": "验证相册授权、图片选择、用户取消、文件路径和隐私材料披露。"
+    },
+    {
+      "id": "mlkit-barcode",
+      "name": "ML Kit Barcode Scanning",
+      "vendor": "Google ML Kit",
+      "packagePatterns": ["com.google.mlkit:barcode-scanning", "com.google.android.gms:play-services-mlkit-barcode-scanning", "barcode-scanning"],
+      "kind": "device_capability",
+      "riskKind": "barcode_camera_runtime",
+      "topics": ["barcode", "camera", "device_testing", "third_party_sdk"],
+      "recommendation": "盘点扫码取景、相机权限、离线模型、弱光/对焦、横竖屏、取消和失败重试；迁移前确认鸿蒙侧扫码或相机替代方案。"
+    },
+    {
+      "id": "zxing-android",
+      "name": "ZXing Android Barcode",
+      "vendor": "ZXing / JourneyApps",
+      "packagePatterns": ["com.journeyapps:zxing-android-embedded", "com.google.zxing:core", "zxing-android-embedded", "zxing"],
+      "kind": "device_capability",
+      "riskKind": "barcode_camera_runtime",
+      "topics": ["barcode", "camera", "device_testing", "third_party_sdk"],
+      "recommendation": "盘点 ZXing 扫码页面、取景器、权限、横竖屏、解码性能和错误回调；迁移前确认鸿蒙侧替代或重写成本。"
+    },
+    {
+      "id": "android-ble-libraries",
+      "name": "Android BLE Libraries",
+      "vendor": "Android / Third party",
+      "packagePatterns": ["rxandroidble", "nordic", "no.nordicsemi.android", "androidx.bluetooth:bluetooth", "bluetooth-le"],
+      "kind": "device_capability",
+      "riskKind": "bluetooth_ble_runtime",
+      "topics": ["bluetooth", "ble", "device_testing", "third_party_sdk"],
+      "recommendation": "盘点 BLE 扫描、过滤、GATT 连接、服务发现、特征读写、通知订阅、断线重连和外设矩阵；迁移前确认鸿蒙侧 BLE 能力或替代库。"
+    },
+    {
+      "id": "androidx-biometric",
+      "name": "AndroidX Biometric",
+      "vendor": "AndroidX",
+      "packagePatterns": ["androidx.biometric:biometric", "androidx.biometric"],
+      "kind": "security_auth",
+      "riskKind": "biometric_prompt_auth",
+      "topics": ["biometric", "authentication", "security", "third_party_sdk"],
+      "recommendation": "盘点 BiometricPrompt、CryptoObject、设备凭据回退、取消/锁定/无生物特征路径；迁移前确认鸿蒙侧用户认证能力和目标真机行为。"
+    },
+    {
+      "id": "androidx-security-crypto",
+      "name": "AndroidX Security Crypto",
+      "vendor": "AndroidX",
+      "packagePatterns": ["androidx.security:security-crypto", "security-crypto", "EncryptedSharedPreferences"],
+      "kind": "security_auth",
+      "riskKind": "encrypted_local_storage",
+      "topics": ["secure_storage", "keystore", "security", "third_party_sdk"],
+      "recommendation": "盘点 EncryptedSharedPreferences、MasterKey、token/账号/业务密钥保存范围、升级和清除路径；迁移前确认鸿蒙侧安全存储和密钥管理替代。"
+    },
+    {
+      "id": "tink-android",
+      "name": "Tink Android",
+      "vendor": "Google",
+      "packagePatterns": ["com.google.crypto.tink:tink-android", "tink-android"],
+      "kind": "security_auth",
+      "riskKind": "tink_keyset_crypto",
+      "topics": ["crypto", "keyset", "security", "third_party_sdk"],
+      "recommendation": "盘点 Tink keyset、AEAD/签名 primitive、Android Keystore 包裹密钥和算法测试向量；迁移前确认鸿蒙侧 keyset 解封装和加密兼容。"
+    },
+    {
+      "id": "firebase-messaging",
+      "name": "Firebase Cloud Messaging",
+      "vendor": "Google Firebase",
+      "packagePatterns": ["com.google.firebase:firebase-messaging", "firebase-messaging"],
+      "kind": "push",
+      "riskKind": "notification_push",
+      "topics": ["push", "third_party_sdk"],
+      "recommendation": "评估推送服务替代方案，验证通知权限、离线消息、点击跳转和第三方 SDK 披露。"
+    },
+    {
+      "id": "androidx-workmanager",
+      "name": "AndroidX WorkManager",
+      "vendor": "AndroidX",
+      "packagePatterns": ["androidx.work:work-runtime", "androidx.work:work-runtime-ktx", "androidx.work:work-multiprocess", "androidx.work:work-rxjava", "workmanager", "work-runtime"],
+      "kind": "background_task",
+      "riskKind": "background_task_scheduling",
+      "topics": ["background", "battery", "scheduler", "third_party_sdk"],
+      "recommendation": "盘点 WorkManager 一次性/周期/唯一任务、约束、重试、退避、加急任务和 Worker 输入输出；迁移前对照鸿蒙后台任务、提醒、长时任务或服务端补偿方案。"
+    }
+  ]
+}

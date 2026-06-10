@@ -1,0 +1,12 @@
+{
+  "module": {
+    "name": "extra",
+    "type": "feature",
+    "abilities": [
+      {
+        "name": "ExtraAbility",
+        "srcEntry": "./ets/ExtraAbility.ets"
+      }
+    ]
+  }
+}

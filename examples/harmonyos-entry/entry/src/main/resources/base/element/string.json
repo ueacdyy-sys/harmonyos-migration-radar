@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "HarmonyOS Entry Sample"
+    },
+    {
+      "name": "module_desc",
+      "value": "Entry module"
+    },
+    {
+      "name": "location_reason",
+      "value": "Used for map and nearby service testing"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  // JSON5 style config: comments and trailing commas must be accepted.
+  "name": "harmonyos-entry-sample",
+  "version": "1.0.0",
+  "dependencies": {
+    "@ohos/axios": "2.2.0",
+    "@cashier_alipay/cashiersdk": "15.8.32",
+  },
+}

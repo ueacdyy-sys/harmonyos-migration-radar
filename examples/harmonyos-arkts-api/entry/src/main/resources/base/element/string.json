@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "ArkTS API Sample"
+    },
+    {
+      "name": "module_desc",
+      "value": "ArkTS API inventory sample"
+    },
+    {
+      "name": "location_reason",
+      "value": "Used when the user opens nearby services."
+    },
+    {
+      "name": "camera_reason",
+      "value": "Used when the user scans or captures a photo."
+    },
+    {
+      "name": "media_reason",
+      "value": "Used when the user selects images for upload."
+    },
+    {
+      "name": "microphone_reason",
+      "value": "Used when the user starts voice recording."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  dependencies: {
+    "@ohos/axios": "1.0.0"
+  }
+}

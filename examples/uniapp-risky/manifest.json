@@ -1,0 +1,25 @@
+{
+  "name": "uniapp-risky-sample",
+  "appid": "__UNI__RISKY",
+  "app-plus": {
+    "modules": {
+      "Maps": {},
+      "Push": {},
+      "Camera": {}
+    },
+    "distribute": {
+      "sdkConfigs": {
+        "maps": {
+          "amap": {
+            "appkey_android": "demo"
+          }
+        },
+        "push": {
+          "jpush": {
+            "appkey": "demo"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+name: dependency_lockfile_missing
+dependencies:
+  webview_flutter: ^4.0.0

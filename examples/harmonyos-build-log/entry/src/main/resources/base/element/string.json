@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Build Log Sample"
+    },
+    {
+      "name": "module_desc",
+      "value": "Build log sample module"
+    }
+  ]
+}

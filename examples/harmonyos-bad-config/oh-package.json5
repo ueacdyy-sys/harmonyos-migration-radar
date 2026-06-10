@@ -1,0 +1,7 @@
+{
+  "name": "harmonyos-bad-config-sample",
+  "version": "0.1.0",
+  "dependencies": {
+    "@ohos/axios": "2.2.0",
+  },
+}

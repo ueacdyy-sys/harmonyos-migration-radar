@@ -1,0 +1,6 @@
+[2026-05-31 10:13:00] Hvigor ERROR: BUILD FAILED in 4s
+[2026-05-31 10:13:01] ERROR: Cannot find module.json5 under feature/src/main/module.json5
+[2026-05-31 10:13:02] ERROR: Cannot find module.json5 under feature/src/main/module.json5
+[2026-05-31 10:13:03] ERROR: ArkTS compile failed: entry/src/main/ets/pages/Index.ets:12:5 TypeScript syntax error TS1005 ';' expected
+[2026-05-31 10:13:04] ERROR: ArkTS compile failed: entry/src/main/ets/pages/Index.ets:12:5 TypeScript syntax error TS1005 ';' expected
+[2026-05-31 10:13:05] ERROR: HAP packaging failed: failed to generate entry-default-signed.hap in build output directory

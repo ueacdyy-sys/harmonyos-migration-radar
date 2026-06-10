@@ -1,0 +1,11 @@
+{
+  "failOn": "critical",
+  "rules": {
+    "dependency.sdk_matrix_risk": {
+      "enabled": false
+    },
+    "config.build_profile_signing": {
+      "severity": "medium"
+    }
+  }
+}

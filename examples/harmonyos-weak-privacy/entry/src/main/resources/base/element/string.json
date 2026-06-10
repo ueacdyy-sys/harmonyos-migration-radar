@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Weak Privacy Sample"
+    },
+    {
+      "name": "module_desc",
+      "value": "Entry module"
+    },
+    {
+      "name": "album_reason",
+      "value": "Used for album selection"
+    }
+  ]
+}
