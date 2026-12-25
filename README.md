@@ -435,3 +435,7 @@ JSON 错误契约：
 发布前还必须更新 `CHANGELOG.md`，按 `RELEASE_CHECKLIST.md` 跑完语法检查、CLI 测试、来源注册表审计、pack dry-run、tarball 安装烟测和根目录副产物清理。
 
 每条规则必须带来源。官方文档、开发者社区反馈、开源仓库 issue 和内置 SDK 风险矩阵会进入 `sourceRefs`/`sources`，并汇总成 `sourceSummary`，方便团队判断某个风险是官方约束、社区高频摩擦，还是工具内置经验。
+
+## 许可证
+
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
